@@ -4,8 +4,6 @@ import Foundation
 /// Extensions compile this file too. It stays free of UIKit and of any network call.
 enum SessionShield {
     static let appGroupID = "group.org.woodfieldfoundation.remainfaithful"
-    /// Previous container. The main app copies it once when it is still readable.
-    static let previousAppGroupID = "group.com.remainfaithful.app"
     static let broadcastExtensionID = "com.remainfaithful.app.screenshare"
     static let deviceActivityExtensionID = "com.remainfaithful.app.activitymonitor"
     static let shieldConfigExtensionID = "com.remainfaithful.app.blockscreen"
@@ -71,6 +69,18 @@ enum CheckInReminder {
     static let notificationType = "DAILY_CHECK_IN"
     static let enabledKey = "dailyCheckInReminderOn"
     static let identifier = "com.remainfaithful.dailyCheckIn"
+}
+
+enum ProtectionSetupPrompt {
+    static let shownKey = "protectionCarryoverPromptShown"
+    static let title = "Choose your apps again"
+    static let body = "Remain Faithful is ready for this phone. Choose the apps you want help with, and turn Blocking, Alerts, and Session Shield back on."
+    static let primary = "Choose apps"
+    static let later = "I'll set this up later"
+
+    static func shouldShow(onboardingComplete: Bool, hasSelection: Bool, alreadyShown: Bool) -> Bool {
+        onboardingComplete && !hasSelection && !alreadyShown
+    }
 }
 
 enum DeepScanConsent {

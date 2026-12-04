@@ -9,6 +9,7 @@ struct SettingsView: View {
     @AppStorage("userName")             private var userName             = ""
     @AppStorage("userEmail")            private var userEmail            = ""
 
+    @EnvironmentObject private var appState: AppState
     @Environment(\.openURL)       private var openURL
     @Environment(\.requestReview) private var requestReview
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -124,6 +125,11 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showScreenTime) {
             NavigationStack { ScreenTimeMonitoringView() }
+        }
+        .onChange(of: appState.openBlockingSetup) { _, open in
+            guard open else { return }
+            showScreenTime = true
+            appState.openBlockingSetup = false
         }
         .sheet(isPresented: $showCovenant)        { SettingsCovenantSheet() }
         .sheet(isPresented: $showActivityLog)     { ActivityLogSheet() }
@@ -2663,4 +2669,5 @@ struct EmailConfirmBanner: View {
 
 #Preview {
     SettingsView()
+        .environmentObject(AppState.shared)
 }

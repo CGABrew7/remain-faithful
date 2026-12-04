@@ -8,7 +8,7 @@ enum CoachCopy {
     static let primaryButton = "Check in now"
     static let secondaryButton = "Not now"
     static let partnerTitle = "Ask your partner to reach out"
-    static let partnerBody = "If a hard stretch is starting, Remain Faithful can ask your partner to send you a word of support. They will not see what was on your screen, and they will not see which app you opened."
+    static let partnerBody = "If a hard stretch is starting, Remain Faithful can ask your partner to send you a word of support. Your partner sees the time, and they see the words Your partner would welcome a word from you today."
     static let partnerButton = "Turn on partner check-ins"
     static let partnerSentence = "Your partner would welcome a word from you today."
     static let awayTitle = "I'm away"

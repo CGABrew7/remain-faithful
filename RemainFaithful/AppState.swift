@@ -42,6 +42,7 @@ final class AppState: ObservableObject {
     @Published var blockedOpenAt: Date?
     @Published var showCheckIn = false
     @Published var showCoachCheckIn = false
+    @Published var openBlockingSetup = false
     /// Simulator-only: bypass auth and show the dashboard with sample data.
     @Published var isDemoMode: Bool = false
 

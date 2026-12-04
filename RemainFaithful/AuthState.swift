@@ -15,10 +15,7 @@ struct StoredUser: Codable {
 /// Singleton observable that owns the session token stored in Keychain.
 /// SwiftUI views observe `isAuthenticated`; all token reads/writes go through here.
 final class AuthState: ObservableObject {
-    static let shared: AuthState = {
-        AppGroupMigration.migrateIfNeeded()
-        return AuthState(keychain: .shared)
-    }()
+    static let shared = AuthState(keychain: .shared)
 
     @Published private(set) var isAuthenticated: Bool
     @Published private(set) var currentUser: StoredUser?
@@ -34,7 +31,11 @@ final class AuthState: ObservableObject {
 
     init(keychain: KeychainHelper = .shared) {
         self.keychain = keychain
-        inMemoryToken = keychain.get("authToken") ?? sharedDefaults?.string(forKey: "authToken")
+        let storedToken = keychain.get("authToken")
+        inMemoryToken = storedToken ?? sharedDefaults?.string(forKey: "authToken")
+        if let storedToken {
+            sharedDefaults?.set(storedToken, forKey: "authToken")
+        }
         isAuthenticated = inMemoryToken != nil
         if let data = keychain.getData("currentUser"),
            let user = try? JSONDecoder().decode(StoredUser.self, from: data) {

@@ -106,7 +106,7 @@ object Copy {
     const val checkInNow = "Check in now"
     const val notNow = "Not now"
     const val partnerTitle = "Ask your partner to reach out"
-    const val partnerBody = "If a hard stretch is starting, Remain Faithful can ask your partner to send you a word of support. They will not see what was on your screen, and they will not see which app you opened."
+    const val partnerBody = "If a hard stretch is starting, Remain Faithful can ask your partner to send you a word of support. Your partner sees the time, and they see the words Your partner would welcome a word from you today."
     const val partnerButton = "Turn on partner check-ins"
     const val partnerSentence = "Your partner would welcome a word from you today."
     const val awayTitle = "I'm away"

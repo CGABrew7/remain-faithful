@@ -156,6 +156,16 @@ final class CoachEngineTests: XCTestCase {
         XCTAssertFalse(kept.contains { $0.type == CoachCopy.alertType })
     }
 
+    func testProtectionSetupShowsOnceForAFinishedAccountWithoutApps() {
+        XCTAssertTrue(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: false))
+        XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: false, hasSelection: false, alreadyShown: false))
+        XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: true, alreadyShown: false))
+        XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: true))
+        XCTAssertFalse(ProtectionSetupPrompt.body.contains("\u{2014}"))
+        XCTAssertFalse(ProtectionSetupPrompt.body.contains("\u{2013}"))
+        XCTAssertTrue(ProtectionSetupPrompt.body.contains("Blocking, Alerts, and Session Shield"))
+    }
+
     func testHourLabelsStayPlain() {
         XCTAssertEqual(CoachEngine.hourLabel(23), "11 PM")
         XCTAssertEqual(CoachEngine.hourLabel(0), "12 AM")

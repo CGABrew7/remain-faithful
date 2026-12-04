@@ -11,7 +11,6 @@ struct RemainFaithfulApp: App {
     @StateObject private var authState = AuthState.shared
 
     init() {
-        AppGroupMigration.migrateIfNeeded()
         // Invalidate expired tokens. Keychain persists across app reinstalls on
         // iOS so a stale token would otherwise skip onboarding forever. If the
         // JWT is present but past its expiry date, clear the entire session so

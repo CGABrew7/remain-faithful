@@ -74,51 +74,47 @@ Remain Faithful
 Free peer accountability
 
 ### Promotional text (170 characters, optional)
-Always-on app blocking. Partners get a category and time, never screenshots. Free forever.
+Always-on app blocking for the apps you choose. Partners receive a category, and the time. Free forever.
 
 ### Description
 
-Remain Faithful is free peer accountability for adults who want to stay faithful — spouses, friends, mentors, and church groups.
-
-Most accountability apps either send screenshots of your screen to another person, or they depend on you telling the truth at the worst moment. Remain Faithful does neither.
+Remain Faithful is free peer accountability for adults who want to stay faithful, with a spouse, a friend, or a mentor.
 
 HOW IT WORKS
 
-1. Invite a trusted partner or a small group (up to 12).
-2. Turn on always-on filtering with Apple Screen Time. Chosen apps and categories stay blocked even if you force-quit the app or restart the phone.
-3. If a blocked app is opened, your partner gets a discreet alert: category, severity, time, and a short system summary. Not the app name. Not a screenshot. Not the page you were on.
+1. Invite a trusted partner, or a small group of up to 12.
+2. Turn on Apple Screen Time. The apps you choose stay covered, and your partner stands with you.
+3. When you open a blocked app, you can tell your partner. They receive the time, and the words a blocked app was opened.
 
-PRIVACY, BY DESIGN
+YOUR PHONE KEEPS THE DETAILS
 
-• Screenshots, OCR text, and raw screen content never leave the device.
-• Optional Deep Scan uses Apple Vision and Sensitive Content Analysis on-device only.
-• You choose your partners. You can pause or remove access instantly.
-• Source is public: github.com/CGABrew7/remain-faithful
+Screenshots, screen text, and the picture on your phone stay on this phone. Deep Scan is a session you start, with the system recording indicator on, and classification stays on the phone.
 
-PROTECTION THAT HOLDS
+You choose your partners. You can pause protection, and your partners are told.
 
-• Always-on Family Controls blocking
-• DeviceActivity usage signals
-• Optional time-window shielding
-• Optional Deep Scan for high-risk windows
-• Partner PIN so settings cannot be quietly changed
-• Alerts if Screen Time permission is revoked or the device goes silent
+WHAT 1.0.5 ADDS
 
-FREE FOREVER
+A check-in can reach you before a hard stretch. You can record a short message to yourself, and you can hear it when a blocked app opens. Partner check-ins are yours to turn on. Your partner then sees the time, and one warm sentence.
 
-No subscription. No premium tier. No ads.
+PROTECTION
+
+Apple Screen Time shields the apps you chose. Alerts tell your partner when you turn the schedule off. Session Shield keeps those apps covered until you start Deep Scan. A Partner PIN lets your partner hold the gate for setting changes.
+
+FREE
+
+No subscription, no premium tier, and no ads.
 
 Remain Faithful is free, and supported by gifts to Woodfield Foundation, Inc.
 
-Remain Faithful is for adults 18+. It is a covenant tool, not surveillance, and not a substitute for pastoral care or counseling.
+Remain Faithful is for adults 18 and older.
 
 ### Keywords (100 characters max, comma-separated, no spaces after commas if tight)
-accountability,purity,faithful,christian,screen time,blocker,partner,church,marriage,recovery
+accountability,purity,faithful,christian,screen time,blocker,partner,marriage,recovery
 
-Count check: accountability,purity,faithful,christian,screen time,blocker,partner,church,marriage,recovery = 99 characters.
+Count check: accountability,purity,faithful,christian,screen time,blocker,partner,marriage,recovery = 85 characters.
 
-### What’s New (1.0.0)
-First public release. Always-on Screen Time blocking, partner and group alerts, on-device Deep Scan, and Partner PIN.
+### What’s New (1.0.5)
+Check in with Remain Faithful before a hard stretch. Record a short message to yourself, and you can hear it when a blocked app opens. Turn on partner check-ins, and your partner receives one warm sentence, and the time.
 
 ### Support URL
 https://www.remainfaithful.com
@@ -135,7 +131,7 @@ Secondary: Health & Fitness
 
 ### Age rating
 18+  
-Reason: frequent/intense mature/suggestive themes discussed in the context of avoiding them. No pornography is shown in the app.
+Reason: frequent/intense mature/suggestive themes, discussed as part of staying faithful. The app is for adults 18 and older.
 
 ### Pricing
 Free. No In-App Purchases.

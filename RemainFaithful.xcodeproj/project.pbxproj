@@ -12,8 +12,6 @@
 		CK1000000000000000000002 /* CoachCheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CK1000000000000000000001 /* CoachCheckInView.swift */; };
 		CW1000000000000000000002 /* CoachWarmth.swift in Sources */ = {isa = PBXBuildFile; fileRef = CW1000000000000000000001 /* CoachWarmth.swift */; };
 		FS1000000000000000000002 /* FutureSelfStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FS1000000000000000000001 /* FutureSelfStore.swift */; };
-		AG1000000000000000000002 /* AppGroupMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = AG1000000000000000000001 /* AppGroupMigration.swift */; };
-		T1100000000000000000000A /* AppGroupMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T11000000000000000000009 /* AppGroupMigrationTests.swift */; };
 		T11000000000000000000006 /* CoachEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T11000000000000000000005 /* CoachEngineTests.swift */; };
 		T11000000000000000000008 /* FutureSelfStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = T11000000000000000000007 /* FutureSelfStoreTests.swift */; };
 		CI1000000000000000000002 /* CheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CI1000000000000000000001 /* CheckInView.swift */; };
@@ -26,6 +24,7 @@
 		SS1000000000000000000003 /* SessionShield.swift in Sources */ = {isa = PBXBuildFile; fileRef = SS1000000000000000000001 /* SessionShield.swift */; };
 		SS1000000000000000000004 /* SessionShield.swift in Sources */ = {isa = PBXBuildFile; fileRef = SS1000000000000000000001 /* SessionShield.swift */; };
 		SS1000000000000000000005 /* SessionShield.swift in Sources */ = {isa = PBXBuildFile; fileRef = SS1000000000000000000001 /* SessionShield.swift */; };
+		SS1000000000000000000006 /* SessionShield.swift in Sources */ = {isa = PBXBuildFile; fileRef = SS1000000000000000000001 /* SessionShield.swift */; };
 		239AB3000C53658EEC810727 /* FamilyControlsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E4CAD23CFD4AD96CC364AE3 /* FamilyControlsManager.swift */; };
 		2665C2D9BF6D50BC7D667208 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53205080DD5CB66E93B07EAD /* UIKit.framework */; };
 		369BCD23691CBB84AD8E1C63 /* ActivitySelectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E7BC25A552140467191F7 /* ActivitySelectionManager.swift */; };
@@ -160,8 +159,6 @@
 		SA1000000000000000000007 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		SA1000000000000000000008 /* RemainFaithfulShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RemainFaithfulShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		SS1000000000000000000001 /* SessionShield.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SessionShield.swift; sourceTree = "<group>"; };
-		AG1000000000000000000001 /* AppGroupMigration.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppGroupMigration.swift; sourceTree = "<group>"; };
-		T11000000000000000000009 /* AppGroupMigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroupMigrationTests.swift; sourceTree = "<group>"; };
 		062B769C6E838506C4886555 /* RemainFaithfulDeviceActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RemainFaithfulDeviceActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1449106D2018917FAF7D08EE /* ManagedSettingsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettingsUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/ManagedSettingsUI.framework; sourceTree = DEVELOPER_DIR; };
 		1EA28F59B5D27D9AABFBD64F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -383,7 +380,6 @@
 				LA1000000000000000000001 /* RFLaunch.swift */,
 				B10D00000000000000000006 /* ProtectionAlerts.swift */,
 				SS1000000000000000000001 /* SessionShield.swift */,
-				AG1000000000000000000001 /* AppGroupMigration.swift */,
 				BO1000000000000000000001 /* BlockedOpenView.swift */,
 				CE1000000000000000000001 /* CoachEngine.swift */,
 				CK1000000000000000000001 /* CoachCheckInView.swift */,
@@ -426,7 +422,6 @@
 				B10D00000000000000000008 /* Build10Tests.swift */,
 				T11000000000000000000005 /* CoachEngineTests.swift */,
 				T11000000000000000000007 /* FutureSelfStoreTests.swift */,
-				T11000000000000000000009 /* AppGroupMigrationTests.swift */,
 			);
 			path = RemainFaithfulTests;
 			sourceTree = "<group>";
@@ -713,6 +708,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				650ED6E8E1562A9E6F7B8DFD /* ShieldConfigurationExtension.swift in Sources */,
+				SS1000000000000000000006 /* SessionShield.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -763,7 +759,6 @@
 				CK1000000000000000000002 /* CoachCheckInView.swift in Sources */,
 				CW1000000000000000000002 /* CoachWarmth.swift in Sources */,
 				FS1000000000000000000002 /* FutureSelfStore.swift in Sources */,
-				AG1000000000000000000002 /* AppGroupMigration.swift in Sources */,
 				CI1000000000000000000002 /* CheckInView.swift in Sources */,
 				DC1000000000000000000002 /* DeepScanConsentView.swift in Sources */,
 			);
@@ -790,7 +785,6 @@
 				B10D00000000000000000007 /* Build10Tests.swift in Sources */,
 				T11000000000000000000006 /* CoachEngineTests.swift in Sources */,
 				T11000000000000000000008 /* FutureSelfStoreTests.swift in Sources */,
-				T1100000000000000000000A /* AppGroupMigrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
