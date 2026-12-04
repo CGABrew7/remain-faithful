@@ -96,7 +96,7 @@ enum FutureSelfStore {
     static func protect(_ url: URL) {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
-        values.protectionKey = .completeUnlessOpen
+        values.fileProtection = .completeUnlessOpen
         var stored = url
         do {
             try stored.setResourceValues(values)
