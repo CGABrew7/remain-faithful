@@ -104,6 +104,10 @@ object Copy {
     const val termsUrl = "https://remainfaithful.com/terms"
     const val privacyUrl = "https://remainfaithful.com/privacy"
     const val supportEmail = "support@remainfaithful.com"
+    const val supportProject = "Support Remain Faithful"
+    const val supportProjectBody = "Remain Faithful is free, and supported by gifts to Woodfield Foundation, Inc."
+    const val supportUrl = "https://www.remainfaithful.com/#donate"
+    const val operatorLine = "Remain Faithful is a project of Woodfield Foundation, Inc."
 
     fun howSteps(includeDeepScan: Boolean = true): List<Pair<String, String>> = listOf(
         "Choose Your Partners" to "Invite a trusted friend or join a small group of men who will walk with you. Accountability works because you choose people who care.",
@@ -147,7 +151,8 @@ object Copy {
         }
         val howLines = howSteps(true).flatMap { listOf(it.first, it.second) } +
             howSteps(false).flatMap { listOf(it.first, it.second) }
-        return base + verses + starters + tour + howLines
+        return base + verses + starters + tour + howLines +
+            listOf(supportProject, supportProjectBody, operatorLine)
     }
 }
 

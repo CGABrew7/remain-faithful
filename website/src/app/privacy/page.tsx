@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         <div className="mb-12">
           <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-3">Legal</p>
           <h1 className="font-serif text-4xl font-bold text-ink mb-4">Privacy Policy</h1>
-          <p className="text-ink-soft text-sm">Last updated: November 2026</p>
+          <p className="text-ink-soft text-sm">Last updated: December 2026</p>
         </div>
 
         <div className="prose-content space-y-12">
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
               We do not sell your name or email. People you accept as partners, and members of a group you join, can see the name and email on your account, plus alert metadata. Apple or Google may receive a device token so alerts can be delivered. This website counts pages without cookies. Google Analytics and Microsoft Clarity load only after you allow them.
             </p>
             <p>
-              Remain Faithful is an accountability app for adults. This policy describes what the iPhone app, the Android app, the desktop app, and this website collect today, what stays on your device, and what a partner can see.
+              Remain Faithful is an accountability app for adults, and a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit. This policy describes what the iPhone app, the Android app, the desktop app, and this website collect today, what stays on your device, and what a partner can see.
             </p>
             <p>
               If you have any questions about this policy, contact us at{' '}
@@ -192,6 +192,7 @@ export default function PrivacyPage() {
 
           <Section title="Contact">
             <p>
+              Woodfield Foundation, Inc.<br />
               Remain Faithful<br />
               Email: <a href="mailto:support@remainfaithful.com" className="text-wax hover:underline">support@remainfaithful.com</a><br />
               GitHub: <a href="https://github.com/CGABrew7/remain-faithful" className="text-wax hover:underline" target="_blank" rel="noopener noreferrer">github.com/CGABrew7/remain-faithful</a>

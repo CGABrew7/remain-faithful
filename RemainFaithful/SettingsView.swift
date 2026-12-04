@@ -421,6 +421,16 @@ struct SettingsView: View {
 
     private var supportSection: some View {
         SettingsSection(title: "SUPPORT") {
+            SRow(icon: "heart.fill",
+                 tint: Color.rfGold,
+                 label: "Support Remain Faithful",
+                 detail: "Remain Faithful is free, and supported by gifts to Woodfield Foundation, Inc.",
+                 opensInBrowser: true) {
+                if let url = URL(string: "https://www.remainfaithful.com/#donate") {
+                    openURL(url)
+                }
+            }
+            rowDivider
             SRow(icon: "questionmark.circle.fill",
                  tint: Color(red: 0.28, green: 0.56, blue: 0.95),
                  label: "How It Works") { showHowItWorks = true }
@@ -575,27 +585,58 @@ private struct SRow: View {
     let tint:   Color
     let label:  String
     var value:  String? = nil
+    var detail: String? = nil
+    var opensInBrowser: Bool = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: 14) {
                 iconBadge(icon, tint: tint)
-                Text(label)
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(.white)
-                Spacer()
-                if let value {
-                    Text(value)
-                        .font(.system(size: 14))
-                        .foregroundStyle(Color.white.opacity(0.40))
+                if let detail {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(label)
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(.white)
+                            .multilineTextAlignment(.leading)
+                        Text(detail)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Color.white.opacity(0.72))
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(label)
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(.white)
+                    Spacer()
+                    if let value {
+                        Text(value)
+                            .font(.system(size: 14))
+                            .foregroundStyle(Color.white.opacity(0.40))
+                    }
                 }
-                Image(systemName: "chevron.right")
+                Image(systemName: opensInBrowser ? "arrow.up.right" : "chevron.right")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Color.white.opacity(0.20))
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
+        }
+        .modifier(ExternalBrowserHint(enabled: opensInBrowser))
+    }
+}
+
+private struct ExternalBrowserHint: ViewModifier {
+    let enabled: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if enabled {
+            content.accessibilityHint("Opens in Safari")
+        } else {
+            content
         }
     }
 }
