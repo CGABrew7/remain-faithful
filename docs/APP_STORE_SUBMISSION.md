@@ -46,7 +46,7 @@ This file is the paste-ready App Store Connect package plus the steps only Jeff 
    Scheme: `RemainFaithful`  
    Destination: Any iOS Device (arm64)  
    Product → Archive → Distribute App → App Store Connect → Upload  
-   Include all extensions: screenshare (`com.remainfaithful.app.screenshare`), activity monitor (`com.remainfaithful.app.activitymonitor`), shield config (`com.remainfaithful.app.shieldconfig`), and Shield Action (`com.remainfaithful.app.shieldaction`). Team ID `JM3RX5M7J9`.
+   Include all extensions: screenshare (`com.remainfaithful.app.screenshare`), activity monitor (`com.remainfaithful.app.activitymonitor`), shield config (`com.remainfaithful.app.blockscreen`), and Shield Action (`com.remainfaithful.app.blockaction`). Team ID `JM3RX5M7J9`.
 
 4. **TestFlight internal**  
    Add Jeff + 1–2 partners as internal testers. Walk the protection checklist below on a real iPhone before submitting.
@@ -225,13 +225,13 @@ Main app (`RemainFaithful.entitlements`)
 - App Group `group.org.woodfieldfoundation.remainfaithful`
 - `com.apple.developer.family-controls`
 
-Device Activity (`com.remainfaithful.app.activitymonitor`) and Shield Config (`com.remainfaithful.app.shieldconfig`)
+Device Activity (`com.remainfaithful.app.activitymonitor`) and Shield Config (`com.remainfaithful.app.blockscreen`)
 - Family Controls + App Group
 
 Broadcast (`com.remainfaithful.app.screenshare`)
 - App Group only (no Family Controls; writes `isBroadcasting` to the group)
 
-Shield Action (`com.remainfaithful.app.shieldaction`)
+Shield Action (`com.remainfaithful.app.blockaction`)
 - Family Controls + App Group. This bundle ID is unchanged.
 
 ---
