@@ -38,7 +38,7 @@ func (h *H) deliverAndroid(ctx context.Context, userID int64, n *apns.Notificati
 			if errors.As(err, &invalid) {
 				h.markTokenInactive(ctx, token)
 				if reportRemoval {
-					h.notifyAppRemoved(ctx, userID)
+					h.notifyAppRemovedIfLastIOSToken(ctx, userID)
 				}
 				continue
 			}

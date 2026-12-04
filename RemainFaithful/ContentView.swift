@@ -12,6 +12,9 @@ struct ContentView: View {
     @State private var tourVisible  = false
     @State private var tourStep     = 0
     @State private var tourSteps: [TourStep] = []
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    @AppStorage(ProtectionSetupPrompt.shownKey) private var protectionPromptShown = false
+    @State private var showProtectionSetup = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -53,6 +56,31 @@ struct ContentView: View {
             set: { appState.showCheckIn = $0 }
         )) {
             CheckInView()
+        }
+        .sheet(isPresented: Binding(
+            get: { appState.showCoachCheckIn },
+            set: { appState.showCoachCheckIn = $0 }
+        )) {
+            CoachCheckInView {
+                appState.showCheckIn = true
+            }
+        }
+        .sheet(isPresented: $showProtectionSetup) {
+            ProtectionSetupSheet(
+                onChoose: {
+                    protectionPromptShown = true
+                    showProtectionSetup = false
+                    selectedTab = 2
+                    appState.openBlockingSetup = true
+                    CoachScheduler.evaluate()
+                },
+                onLater: {
+                    protectionPromptShown = true
+                    showProtectionSetup = false
+                    Task { await presentTourIfNeeded(replay: false) }
+                    CoachScheduler.evaluate()
+                }
+            )
         }
         .overlayPreferenceValue(TourAnchorKey.self) { anchors in
             if tourVisible, tourSteps.indices.contains(tourStep) {
@@ -105,6 +133,7 @@ struct ContentView: View {
             }
         }
         .onAppear {
+            presentProtectionSetupIfNeeded()
             Task { await presentTourIfNeeded(replay: false) }
         }
         .onChange(of: tourStep) { _, _ in focusTourStep() }
@@ -119,6 +148,17 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: .notificationPermissionResolved)) { _ in
             Task { await presentTourIfNeeded(replay: false) }
         }
+    }
+
+    private func presentProtectionSetupIfNeeded() {
+        let hasSelection = ActivitySelectionManager.hasChosenApps(
+            UserDefaults(suiteName: SessionShield.appGroupID)
+        )
+        showProtectionSetup = ProtectionSetupPrompt.shouldShow(
+            onboardingComplete: hasCompletedOnboarding,
+            hasSelection: hasSelection,
+            alreadyShown: protectionPromptShown
+        )
     }
 
     private func finishTour() {
@@ -136,6 +176,7 @@ struct ContentView: View {
 
     @MainActor
     private func presentTourIfNeeded(replay: Bool) async {
+        guard !showProtectionSetup else { return }
         let force = CommandLine.arguments.contains("-forceTour")
         let wants = replay || TourContent.shouldAutoPresent(
             completedVersion: tourCompletedVersion,
@@ -187,6 +228,32 @@ struct ContentView: View {
             selectedTab = 1
         case .dashboard:
             selectedTab = 0
+        }
+    }
+}
+
+private struct ProtectionSetupSheet: View {
+    let onChoose: () -> Void
+    let onLater: () -> Void
+
+    var body: some View {
+        ZStack {
+            Color.rfNavy.ignoresSafeArea()
+            VStack(alignment: .leading, spacing: 20) {
+                Text(ProtectionSetupPrompt.title)
+                    .font(.system(size: 28, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(ProtectionSetupPrompt.body)
+                    .font(.body)
+                    .foregroundStyle(Color.white.opacity(0.78))
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer()
+                RFButton(title: ProtectionSetupPrompt.primary, action: onChoose)
+                    .accessibilityIdentifier("protection-setup-choose")
+                RFButton(title: ProtectionSetupPrompt.later, role: .secondary, action: onLater)
+            }
+            .padding(24)
         }
     }
 }

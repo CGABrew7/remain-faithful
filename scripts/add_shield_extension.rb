@@ -4,12 +4,12 @@ PROJECT_PATH = File.expand_path('../../RemainFaithful.xcodeproj', __FILE__)
 project = Xcodeproj::Project.open(PROJECT_PATH)
 
 TARGET_NAME   = 'RemainFaithfulShieldConfig'
-BUNDLE_ID     = 'com.remainfaithful.app.ShieldConfig'
+BUNDLE_ID     = 'com.remainfaithful.app.blockscreen'
 EXTENSION_DIR = File.expand_path('../../RemainFaithfulShieldConfig', __FILE__)
 
 # ── Check if already added ──────────────────────────────────────────────────
 if project.targets.any? { |t| t.name == TARGET_NAME }
-  puts "Target #{TARGET_NAME} already exists — skipping"
+  puts "Target #{TARGET_NAME} already exists, skipping"
   exit 0
 end
 
@@ -49,6 +49,9 @@ ext_group = groups_root.new_group(TARGET_NAME, TARGET_NAME)
 # ── Source file ───────────────────────────────────────────────────────────────
 swift_ref = ext_group.new_file('ShieldConfigurationExtension.swift')
 ext_target.source_build_phase.add_file_reference(swift_ref)
+session_ref = project.main_group.find_file_by_path('RemainFaithful/SessionShield.swift')
+session_ref ||= ext_group.new_reference('../RemainFaithful/SessionShield.swift')
+ext_target.source_build_phase.add_file_reference(session_ref)
 
 # ── Info.plist (no build phase — just a file reference for Xcode to display) ─
 ext_group.new_file('Info.plist')

@@ -168,7 +168,7 @@ private struct Tier1Rules {
     /// A non-empty server list replaces the bundled hosts. A missing or empty
     /// list keeps the bundled fallback.
     private static func serverRules() -> [(host: String, category: ContentCategory)]? {
-        guard let data = UserDefaults(suiteName: "group.com.remainfaithful.app")?.data(forKey: "serverDomainBlocklist"),
+        guard let data = UserDefaults(suiteName: "\(SessionShield.appGroupID)")?.data(forKey: "serverDomainBlocklist"),
               let raw = try? JSONDecoder().decode([ServerDomainRule].self, from: data),
               !raw.isEmpty else { return nil }
         let rules = raw.compactMap { rule -> (String, ContentCategory)? in
@@ -268,12 +268,12 @@ private func availableMemoryMB() -> Int {
 // UI or when we call finishBroadcastWithError(_:). We never call that method
 // outside of a genuine error, so monitoring is never tied to app lifecycle.
 
-private let logger = Logger(subsystem: "com.remainfaithful.app.broadcast",
+private let logger = Logger(subsystem: SessionShield.broadcastExtensionID,
                             category: "classification")
 
 class SampleHandler: RPBroadcastSampleHandler {
 
-    private let appGroupID = "group.com.remainfaithful.app"
+    private let appGroupID = "\(SessionShield.appGroupID)"
     private lazy var sharedDefaults: UserDefaults? = UserDefaults(suiteName: appGroupID)
 
     // var so they can be recreated during the periodic resource reset.

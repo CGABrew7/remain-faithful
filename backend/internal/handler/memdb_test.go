@@ -71,6 +71,7 @@ type memAlert struct {
 	alertType string
 	summary   string
 	subject   int64
+	created   time.Time
 }
 
 type memRel struct {
@@ -264,6 +265,11 @@ func asString(v any) string {
 	return s
 }
 
+func asTime(v any) time.Time {
+	t, _ := v.(time.Time)
+	return t
+}
+
 func (m *memDB) apply(q string, args []any) ([]string, [][]driver.Value) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -279,6 +285,16 @@ func (m *memDB) apply(q string, args []any) ([]string, [][]driver.Value) {
 	case containsAll(q, "INSERT INTO device_tokens"):
 		m.upsertToken(asInt64(args[0]), asString(args[1]), asString(args[2]), asString(args[3]))
 		return []string{"ok"}, nil
+
+	case containsAll(q, "SELECT COUNT(*) FROM device_tokens", "platform = 'ios'"):
+		userID := asInt64(args[0])
+		n := int64(0)
+		for _, row := range m.tokens {
+			if row.userID == userID && row.active && row.platform == "ios" {
+				n++
+			}
+		}
+		return []string{"count"}, [][]driver.Value{{n}}
 
 	case containsAll(q, "UPDATE device_tokens", "user_id <>"):
 		token, userID := asString(args[0]), asInt64(args[1])
@@ -379,6 +395,17 @@ func (m *memDB) apply(q string, args []any) ([]string, [][]driver.Value) {
 	case containsAll(q, "INSERT INTO check_ins"):
 		return []string{"id"}, [][]driver.Value{{int64(7)}}
 
+	case containsAll(q, "COUNT(*) FROM alerts", "subject_user_id", "alert_type"):
+		userID := asInt64(args[0])
+		since := asTime(args[1])
+		var n int64
+		for _, row := range m.alerts {
+			if row.subject == userID && row.alertType == "coach_nudge" && !row.created.Before(since) {
+				n++
+			}
+		}
+		return []string{"count"}, [][]driver.Value{{n}}
+
 	case containsAll(q, "INSERT INTO alerts"):
 		m.alerts = append(m.alerts, memAlert{
 			id:        m.nextAlert,
@@ -387,6 +414,7 @@ func (m *memDB) apply(q string, args []any) ([]string, [][]driver.Value) {
 			summary:   asString(args[2]),
 			subject:   asInt64(args[3]),
 			kind:      "protection",
+			created:   time.Now(),
 		})
 		m.nextAlert++
 		return []string{"ok"}, nil

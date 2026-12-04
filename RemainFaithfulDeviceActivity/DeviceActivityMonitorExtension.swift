@@ -5,7 +5,7 @@ import ManagedSettings
 import os
 
 private let logger = Logger(
-    subsystem: "com.remainfaithful.app.DeviceActivityMonitor",
+    subsystem: SessionShield.deviceActivityExtensionID,
     category: "monitor"
 )
 
@@ -13,7 +13,7 @@ private let logger = Logger(
 // It applies or clears shields on this phone. It does not open a network connection.
 class DeviceActivityMonitorExtension: DeviceActivityMonitor {
 
-    private let appGroupID = "group.com.remainfaithful.app"
+    private let appGroupID = "\(SessionShield.appGroupID)"
     private lazy var defaults = UserDefaults(suiteName: appGroupID)
     private let store = ManagedSettingsStore()
 
@@ -34,6 +34,7 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         activity: DeviceActivityName
     ) {
         super.eventDidReachThreshold(event, activity: activity)
+        defaults?.set(Date().timeIntervalSince1970, forKey: "coachThresholdReachedAt")
         syncShields()
     }
 
@@ -59,7 +60,9 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
             }
             return
         }
-        if blocking {
+        if !hasChosenApps() {
+            clearShields()
+        } else if blocking {
             applyShields()
         }
     }
@@ -82,6 +85,11 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     private func loadSelection() -> FamilyActivitySelection? {
         guard let data = defaults?.data(forKey: "screenTimeSelection") else { return nil }
         return try? JSONDecoder().decode(FamilyActivitySelection.self, from: data)
+    }
+
+    private func hasChosenApps() -> Bool {
+        guard let selection = loadSelection() else { return false }
+        return !selection.applicationTokens.isEmpty || !selection.categoryTokens.isEmpty
     }
 }
 

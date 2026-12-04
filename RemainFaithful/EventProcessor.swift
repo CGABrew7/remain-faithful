@@ -40,10 +40,10 @@ final class EventProcessor {
 
     private convenience init() {
         self.init(
-            appGroupID: "group.com.remainfaithful.app",
+            appGroupID: "\(SessionShield.appGroupID)",
             eventSender: APIClient.shared,
             accountID: {
-                let stored = UserDefaults(suiteName: "group.com.remainfaithful.app")?.integer(forKey: "authUserID") ?? 0
+                let stored = UserDefaults(suiteName: "\(SessionShield.appGroupID)")?.integer(forKey: "authUserID") ?? 0
                 if stored > 0 { return stored }
                 return AuthState.shared.currentUser?.id ?? 0
             }

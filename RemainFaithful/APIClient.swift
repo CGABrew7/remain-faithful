@@ -289,7 +289,7 @@ final class APIClient {
 
     /// Writes the API host into the app group so extensions can upload and heartbeat.
     func publishSharedConfig() {
-        UserDefaults(suiteName: "group.com.remainfaithful.app")?
+        UserDefaults(suiteName: "\(SessionShield.appGroupID)")?
             .set(apiBase, forKey: "apiBaseURL")
     }
 
@@ -359,7 +359,12 @@ final class APIClient {
     /// The server pushes this to the primary partner with notification_type: "PROTECTION_ALERT".
     func sendProtectionAlert(type: String, detail: String) async throws {
         guard isAuthenticated else { return }
-        try await postVoid("/protection/alerts", body: ["type": type, "detail": detail])
+        var path = "/protection/alerts"
+        if type == CoachCopy.alertType {
+            let minutes = TimeZone.current.secondsFromGMT() / 60
+            path += "?offset_minutes=\(minutes)"
+        }
+        try await postVoid(path, body: ["type": type, "detail": detail])
     }
 
     /// Returns true if any accountability partner has set a protection PIN for the current user.
@@ -478,7 +483,7 @@ final class APIClient {
             let body: Body = try await get("/protection/domain-blocklist")
             guard !body.domains.isEmpty else { return }
             let data = try JSONEncoder().encode(body.domains)
-            UserDefaults(suiteName: "group.com.remainfaithful.app")?.set(data, forKey: "serverDomainBlocklist")
+            UserDefaults(suiteName: "\(SessionShield.appGroupID)")?.set(data, forKey: "serverDomainBlocklist")
         } catch {
             return
         }

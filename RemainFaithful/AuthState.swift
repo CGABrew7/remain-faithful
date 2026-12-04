@@ -22,7 +22,7 @@ final class AuthState: ObservableObject {
 
     let keychain: KeychainHelper
     private var inMemoryToken: String?
-    private let sharedDefaults = UserDefaults(suiteName: "group.com.remainfaithful.app")
+    private let sharedDefaults = UserDefaults(suiteName: SessionShield.appGroupID)
 
     /// UserDefaults key for the Group tab's selected group (`@AppStorage` in GroupView
     /// and SettingsView). It belongs to the signed-in account, so it is cleared
@@ -31,7 +31,11 @@ final class AuthState: ObservableObject {
 
     init(keychain: KeychainHelper = .shared) {
         self.keychain = keychain
-        inMemoryToken = keychain.get("authToken") ?? sharedDefaults?.string(forKey: "authToken")
+        let storedToken = keychain.get("authToken")
+        inMemoryToken = storedToken ?? sharedDefaults?.string(forKey: "authToken")
+        if let storedToken {
+            sharedDefaults?.set(storedToken, forKey: "authToken")
+        }
         isAuthenticated = inMemoryToken != nil
         if let data = keychain.getData("currentUser"),
            let user = try? JSONDecoder().decode(StoredUser.self, from: data) {
@@ -54,6 +58,9 @@ final class AuthState: ObservableObject {
         if currentUser?.id != user.id {
             UserDefaults.standard.removeObject(forKey: Self.primaryGroupIDKey)
             clearQueuedEvents()
+            ProtectionAlerts.dropCurrentUser()
+            CoachStore.wipe()
+            FutureSelfStore.wipe()
         }
         inMemoryToken = token
         keychain.set(token, for: "authToken")
@@ -179,6 +186,9 @@ final class AuthState: ObservableObject {
         // Extensions read this copy. Sign-out and account deletion both come through here.
         sharedDefaults?.removeObject(forKey: "authToken")
         sharedDefaults?.removeObject(forKey: "authUserID")
+        ProtectionAlerts.dropCurrentUser()
+        CoachStore.wipe()
+        FutureSelfStore.wipe()
         clearQueuedEvents()
         UserDefaults.standard.removeObject(forKey: Self.primaryGroupIDKey)
         DispatchQueue.main.async {

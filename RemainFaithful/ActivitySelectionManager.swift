@@ -20,7 +20,7 @@ final class ActivitySelectionManager: ObservableObject {
 
     private let store          = ManagedSettingsStore()
     private let activityCenter = DeviceActivityCenter()
-    private let defaults       = UserDefaults(suiteName: "group.com.remainfaithful.app")
+    private let defaults       = UserDefaults(suiteName: "\(SessionShield.appGroupID)")
 
     @Published var selection         = FamilyActivitySelection()
     @Published var isShieldingEnabled:  Bool = false
@@ -30,13 +30,36 @@ final class ActivitySelectionManager: ObservableObject {
         isShieldingEnabled  = defaults?.bool(forKey: "screenTimeShieldingEnabled")  ?? false
         isMonitoringEnabled = defaults?.bool(forKey: "deviceActivityMonitoringEnabled") ?? false
 
-        if let data  = defaults?.data(forKey: "screenTimeSelection"),
-           let saved = try? JSONDecoder().decode(FamilyActivitySelection.self, from: data) {
+        if let saved = Self.chosenSelection(defaults), Self.hasTokens(saved) {
             selection = saved
+        } else {
+            // Shields live with the system and can outlast a saved selection.
+            // With no apps chosen, the phone matches the switches.
+            clearShielding()
+            activityCenter.stopMonitoring([.daily])
+            isShieldingEnabled = false
+            isMonitoringEnabled = false
+            defaults?.set(false, forKey: "screenTimeShieldingEnabled")
+            defaults?.set(false, forKey: "deviceActivityMonitoringEnabled")
         }
 
         if isShieldingEnabled  { applyShielding() }
         if isMonitoringEnabled { startMonitoringIfCurrent() }
+    }
+
+    /// A saved selection counts when it decodes and names at least one app or category.
+    static func hasChosenApps(_ defaults: UserDefaults?) -> Bool {
+        guard let saved = chosenSelection(defaults) else { return false }
+        return hasTokens(saved)
+    }
+
+    private static func chosenSelection(_ defaults: UserDefaults?) -> FamilyActivitySelection? {
+        guard let data = defaults?.data(forKey: "screenTimeSelection") else { return nil }
+        return try? JSONDecoder().decode(FamilyActivitySelection.self, from: data)
+    }
+
+    private static func hasTokens(_ selection: FamilyActivitySelection) -> Bool {
+        !selection.applicationTokens.isEmpty || !selection.categoryTokens.isEmpty
     }
 
     // MARK: - Selection

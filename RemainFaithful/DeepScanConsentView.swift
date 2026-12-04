@@ -78,7 +78,7 @@ struct DeepScanConsentView: View {
 struct SystemBroadcastPicker: UIViewRepresentable {
     func makeUIView(context: Context) -> RPSystemBroadcastPickerView {
         let picker = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 52, height: 52))
-        picker.preferredExtension = "com.remainfaithful.app.broadcast"
+        picker.preferredExtension = SessionShield.broadcastExtensionID
         picker.showsMicrophoneButton = false
         return picker
     }
