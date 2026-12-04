@@ -91,7 +91,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 pt-8 text-sm text-ink-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Remain Faithful. Free forever. Open source.</p>
+          <p>© 2026 Woodfield Foundation, Inc. Remain Faithful is free, and supported by gifts. Open source.</p>
         </div>
       </div>
     </footer>

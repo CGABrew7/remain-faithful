@@ -7,7 +7,7 @@ import { donationsEnabled } from '@/lib/donations'
 
 export const metadata: Metadata = {
   title: 'About Remain Faithful | Built by Jeff Brewer',
-  description: 'Remain Faithful was built by Jeff Brewer to provide free, privacy-first accountability for Christians. Learn why we built it, how it is funded, and the team behind it.',
+  description: 'Remain Faithful is a project of Woodfield Foundation, Inc. Jeff Brewer built it to provide free, privacy-first accountability for Christians.',
   alternates: { canonical: 'https://www.remainfaithful.com/about' },
 }
 
@@ -30,6 +30,9 @@ export default function AboutPage() {
               </h1>
               <p className="text-ink-soft text-lg leading-relaxed">
                 We built Remain Faithful because the tools for accountability were either expensive, invasive, or ineffective. And because every person struggling deserved something better.
+              </p>
+              <p className="text-ink-soft leading-relaxed mt-4">
+                Remain Faithful is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit.
               </p>
             </div>
             <div className="rounded-sm p-8" style={{ boxShadow: 'var(--shadow-border)' }}>
@@ -229,7 +232,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="text-sm text-ink-faint mb-8">
-            Donations are made through the Woodfield Foundation Inc., a registered 501(c)(3) nonprofit organization. All donations are tax-deductible.
+            Donations are made through Woodfield Foundation, Inc., a 501(c)(3) nonprofit organization, and are tax-deductible to the extent allowed by law. Processed securely via Stripe.
           </p>
           <Link
             href="/#donate"
@@ -246,7 +249,7 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <h2 className="font-serif text-3xl font-bold text-ink mb-4">Get in Touch</h2>
             <p className="text-ink-soft">
-              Questions, feedback, bug reports, or partnership inquiries: we read everything.
+              Questions, feedback, bug reports, or partnership inquiries: we read everything. Remain Faithful is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit.
             </p>
           </div>
           <ContactForm />

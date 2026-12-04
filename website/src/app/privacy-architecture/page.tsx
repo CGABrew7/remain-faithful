@@ -20,7 +20,8 @@ export default function PrivacyArchitecturePage() {
     author: { '@type': 'Person', name: 'Jeff Brewer' },
     publisher: {
       '@type': 'Organization',
-      name: 'Remain Faithful',
+      name: 'Woodfield Foundation, Inc.',
+      legalName: 'Woodfield Foundation, Inc.',
       url: 'https://www.remainfaithful.com',
     },
   }

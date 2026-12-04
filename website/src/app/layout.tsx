@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Jeff Brewer' }],
   creator: 'Jeff Brewer',
+  publisher: 'Woodfield Foundation, Inc.',
   metadataBase: new URL(SITE_ORIGIN),
   openGraph: {
     type: 'website',

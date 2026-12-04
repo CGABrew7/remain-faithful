@@ -208,6 +208,7 @@ private fun CreateAccount(model: AppModel) {
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Copy.privacyUrl)))
         }.padding(top = 8.dp, bottom = 8.dp))
     }
+    Text(Copy.operatorLine, color = RfColors.textTertiary, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
     RfButton(if (model.busy) Copy.creating else Copy.getStarted, onClick = { model.register() }, enabled = !model.busy)
     OrDivider()
     GoogleButton(Copy.googleContinue, enabled = model.adult && !model.busy) {
@@ -638,6 +639,28 @@ private fun SettingsScreen(model: AppModel) {
         item { SectionLabel("PRIVACY") }
         item { SettingsRow("View My Activity Log") { model.sheet = Sheet.Activity } }
         item { SectionLabel("APP") }
+        item {
+            val context = LocalContext.current
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = RfMetrics.minTap)
+                    .rfCard()
+                    .clickable {
+                        val view = Intent(Intent.ACTION_VIEW, Uri.parse(Copy.supportUrl))
+                        runCatching { context.startActivity(view) }
+                    }
+                    .padding(16.dp),
+            ) {
+                Text(Copy.supportProject, color = RfColors.textPrimary)
+                Text(
+                    Copy.supportProjectBody,
+                    color = RfColors.textSecondary,
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+        }
         item { SettingsRow(Copy.how) { model.sheet = Sheet.How } }
         item { SettingsRow(Copy.replay) { model.replayTour() } }
         item {
