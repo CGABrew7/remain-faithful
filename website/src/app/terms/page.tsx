@@ -43,7 +43,7 @@ export default function TermsPage() {
           {donationsEnabled() && (
             <Section title="Donations">
               <p>
-                Donations are voluntary and non-refundable. Donations are made through the Woodfield Foundation Inc., a registered 501(c)(3) nonprofit organization. All donations are tax-deductible. Payment processing is handled by Stripe, Inc. We do not store payment card information.
+                Donations are voluntary and non-refundable. Donations are made through Woodfield Foundation, Inc., a 501(c)(3) nonprofit organization, and are tax-deductible to the extent allowed by law. Payment processing is handled by Stripe, Inc. We do not store payment card information.
               </p>
             </Section>
           )}

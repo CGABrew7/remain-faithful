@@ -229,7 +229,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="text-sm text-ink-faint mb-8">
-            Donations are made through the Woodfield Foundation Inc., a registered 501(c)(3) nonprofit organization. All donations are tax-deductible.
+            Donations are made through Woodfield Foundation, Inc., a 501(c)(3) nonprofit organization, and are tax-deductible to the extent allowed by law. Processed securely via Stripe.
           </p>
           <Link
             href="/#donate"
