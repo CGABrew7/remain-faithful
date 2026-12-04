@@ -96,10 +96,17 @@ enum FutureSelfStore {
     static func protect(_ url: URL) {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
-        values.fileProtection = .completeUnlessOpen
         var stored = url
         do {
             try stored.setResourceValues(values)
+        } catch {
+            futureSelfLog.error("File protection could not be set")
+        }
+        do {
+            try FileManager.default.setAttributes(
+                [.protectionKey: FileProtectionType.completeUnlessOpen],
+                ofItemAtPath: url.path
+            )
         } catch {
             futureSelfLog.error("File protection could not be set")
         }
