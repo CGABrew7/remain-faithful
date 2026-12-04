@@ -144,6 +144,13 @@ final class CoachEngineTests: XCTestCase {
         for key in CoachKeys.all {
             XCTAssertNil(defaults.object(forKey: key), key)
         }
+        defaults.set(true, forKey: CoachKeys.enabled)
+        defaults.set(false, forKey: CoachKeys.writing)
+        defaults.set(true, forKey: CoachKeys.away)
+        CoachStore.wipe(defaults)
+        XCTAssertEqual(defaults.object(forKey: CoachKeys.enabled) as? Bool, true)
+        XCTAssertEqual(defaults.object(forKey: CoachKeys.writing) as? Bool, false)
+        XCTAssertNil(defaults.object(forKey: CoachKeys.away))
     }
 
     func testQueueDoesNotCrossAccounts() {
@@ -158,12 +165,19 @@ final class CoachEngineTests: XCTestCase {
 
     func testProtectionSetupShowsOnceForAFinishedAccountWithoutApps() {
         ProtectionSetupPrompt.onboardedAtLaunch = true
-        defer { ProtectionSetupPrompt.onboardedAtLaunch = false }
+        UserDefaults.standard.set(true, forKey: "coachUpdateDefaults")
+        defer {
+            ProtectionSetupPrompt.onboardedAtLaunch = false
+            UserDefaults.standard.removeObject(forKey: "coachUpdateDefaults")
+        }
         XCTAssertTrue(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: false))
         XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: false, hasSelection: false, alreadyShown: false))
         XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: true, alreadyShown: false))
         XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: true))
         ProtectionSetupPrompt.onboardedAtLaunch = false
+        XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: false))
+        ProtectionSetupPrompt.onboardedAtLaunch = true
+        UserDefaults.standard.set(false, forKey: "coachUpdateDefaults")
         XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: false))
         XCTAssertFalse(ProtectionSetupPrompt.body.contains("\u{2014}"))
         XCTAssertFalse(ProtectionSetupPrompt.body.contains("\u{2013}"))

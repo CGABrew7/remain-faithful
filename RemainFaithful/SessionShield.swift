@@ -81,7 +81,11 @@ enum ProtectionSetupPrompt {
     static var onboardedAtLaunch = false
 
     static func shouldShow(onboardingComplete: Bool, hasSelection: Bool, alreadyShown: Bool) -> Bool {
-        onboardedAtLaunch && onboardingComplete && !hasSelection && !alreadyShown
+        onboardedAtLaunch
+            && UserDefaults.standard.bool(forKey: "coachUpdateDefaults")
+            && onboardingComplete
+            && !hasSelection
+            && !alreadyShown
     }
 }
 

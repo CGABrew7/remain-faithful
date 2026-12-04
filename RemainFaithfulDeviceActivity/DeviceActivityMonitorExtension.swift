@@ -60,10 +60,10 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
             }
             return
         }
-        if blocking {
-            applyShields()
-        } else if loadSelection() == nil {
+        if !hasChosenApps() {
             clearShields()
+        } else if blocking {
+            applyShields()
         }
     }
 
@@ -85,6 +85,11 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     private func loadSelection() -> FamilyActivitySelection? {
         guard let data = defaults?.data(forKey: "screenTimeSelection") else { return nil }
         return try? JSONDecoder().decode(FamilyActivitySelection.self, from: data)
+    }
+
+    private func hasChosenApps() -> Bool {
+        guard let selection = loadSelection() else { return false }
+        return !selection.applicationTokens.isEmpty || !selection.categoryTokens.isEmpty
     }
 }
 

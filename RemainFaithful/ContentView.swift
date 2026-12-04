@@ -72,7 +72,6 @@ struct ContentView: View {
                     showProtectionSetup = false
                     selectedTab = 2
                     appState.openBlockingSetup = true
-                    Task { await presentTourIfNeeded(replay: false) }
                     CoachScheduler.evaluate()
                 },
                 onLater: {
@@ -152,8 +151,9 @@ struct ContentView: View {
     }
 
     private func presentProtectionSetupIfNeeded() {
-        let stored = UserDefaults(suiteName: SessionShield.appGroupID)?.data(forKey: "screenTimeSelection")
-        let hasSelection = stored?.isEmpty == false
+        let hasSelection = ActivitySelectionManager.hasChosenApps(
+            UserDefaults(suiteName: SessionShield.appGroupID)
+        )
         showProtectionSetup = ProtectionSetupPrompt.shouldShow(
             onboardingComplete: hasCompletedOnboarding,
             hasSelection: hasSelection,

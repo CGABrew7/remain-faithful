@@ -29,24 +29,44 @@ jobs:
           set -euo pipefail
           # ShieldActionResponse.openParentalControlsApp is type-checked at compile time.
           # Keep this job on an Xcode whose iOS SDK is 26.5 or later.
+          version_gt() {
+            awk -v a="$1" -v b="$2" 'BEGIN {
+              split(a, aa, "."); split(b, bb, ".")
+              n = (length(aa) > length(bb) ? length(aa) : length(bb))
+              for (i = 1; i <= n; i++) {
+                av = aa[i] + 0; bv = bb[i] + 0
+                if (av > bv) exit 0
+                if (av < bv) exit 1
+              }
+              exit 1
+            }'
+          }
           pick=""
+          best=""
           for app in /Applications/Xcode*.app; do
             [ -d "$app/Contents/Developer" ] || continue
             sdk="$(DEVELOPER_DIR="$app/Contents/Developer" xcrun --sdk iphoneos --show-sdk-version 2>/dev/null || true)"
             echo "$app sdk=${sdk:-unknown}"
-            if [ -n "$sdk" ]; then
-              major="${sdk%%.*}"
-              rest="${sdk#*.}"
-              minor="${rest%%.*}"
-              if [ "$major" -gt 26 ] || { [ "$major" -eq 26 ] && [ "$minor" -ge 5 ]; }; then
+            if [ -z "$sdk" ]; then
+              continue
+            fi
+            major="${sdk%%.*}"
+            rest="${sdk#*.}"
+            minor="${rest%%.*}"
+            if [ "$major" -gt 26 ] || { [ "$major" -eq 26 ] && [ "$minor" -ge 5 ]; }; then
+              if [ -z "$best" ] || version_gt "$sdk" "$best"; then
+                best="$sdk"
                 pick="$app"
               fi
             fi
           done
-          if [ -n "$pick" ]; then
-            sudo xcode-select -s "$pick/Contents/Developer"
-            echo "Selected $pick"
+          if [ -z "$pick" ]; then
+            echo "This job needs an Xcode whose iPhoneOS SDK is 26.5 or later."
+            xcodebuild -version || true
+            exit 1
           fi
+          sudo xcode-select -s "$pick/Contents/Developer"
+          echo "Selected $pick sdk=$best"
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 

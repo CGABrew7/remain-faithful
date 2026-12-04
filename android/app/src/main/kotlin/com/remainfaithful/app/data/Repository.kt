@@ -228,12 +228,18 @@ class Repository private constructor(context: Context) {
     }
 
     fun wipePersonal() {
+        val hadCoach = prefs.contains(KEY_COACH)
+        val coach = prefs.getBoolean(KEY_COACH, false)
         val editor = prefs.edit()
         CoachKeys.all.forEach { editor.remove(it) }
         editor.remove(KEY_BLUR)
         editor.apply()
         FutureSelfFiles.wipe(app.filesDir)
-        applyCoachInstallDefaults()
+        if (hadCoach) {
+            prefs.edit().putBoolean(KEY_COACH, coach).apply()
+        } else {
+            applyCoachInstallDefaults()
+        }
     }
 
     fun coachSignals(now: ZonedDateTime = ZonedDateTime.now()): CoachSignals {

@@ -176,10 +176,17 @@ enum CoachStore {
     }
 
     static func wipe(_ defaults: UserDefaults) {
+        let enabled = defaults.object(forKey: CoachKeys.enabled)
+        let writing = defaults.object(forKey: CoachKeys.writing)
         for key in CoachKeys.all {
             defaults.removeObject(forKey: key)
         }
-        restoreUpdaterDefaults(into: defaults)
+        if let enabled {
+            defaults.set(enabled, forKey: CoachKeys.enabled)
+        }
+        if let writing {
+            defaults.set(writing, forKey: CoachKeys.writing)
+        }
     }
 
     static func wipe() {

@@ -4,8 +4,9 @@ import UserNotifications
 enum CoachScheduler {
     static func evaluate(now: Date = Date()) {
         guard AuthState.shared.isAuthenticated else { return }
-        let stored = UserDefaults(suiteName: SessionShield.appGroupID)?.data(forKey: "screenTimeSelection")
-        let hasSelection = stored?.isEmpty == false
+        let hasSelection = ActivitySelectionManager.hasChosenApps(
+            UserDefaults(suiteName: SessionShield.appGroupID)
+        )
         let shown = UserDefaults.standard.bool(forKey: ProtectionSetupPrompt.shownKey)
         if ProtectionSetupPrompt.shouldShow(
             onboardingComplete: UserDefaults.standard.bool(forKey: "hasCompletedOnboarding"),
@@ -193,7 +194,7 @@ struct FutureSelfRecordView: View {
             if showsSkip {
                 RFButton(title: "Skip for now", role: .secondary) {
                     player.stop()
-                    if recorder.recording { recorder.stopForBackground() }
+                    recorder.discardInProgress()
                     onDone()
                 }
                 .accessibilityIdentifier("future-self-skip")

@@ -21,6 +21,17 @@ func (s scriptedAPNS) Send(context.Context, *apns.Notification) error { return s
 func (s scriptedAPNS) IsNoop() bool                                   { return false }
 func (s scriptedAPNS) Environment() string                            { return "sandbox" }
 
+type tokenAPNS struct{ fail string }
+
+func (s tokenAPNS) Send(_ context.Context, n *apns.Notification) error {
+	if n != nil && n.DeviceToken == s.fail {
+		return &apns.ErrInvalidToken{Reason: "Unregistered"}
+	}
+	return nil
+}
+func (s tokenAPNS) IsNoop() bool        { return false }
+func (s tokenAPNS) Environment() string { return "sandbox" }
+
 func authed(method, path, body string, userID int64) *http.Request {
 	req := httptest.NewRequest(method, path, strings.NewReader(body))
 	return req.WithContext(rfauth.ContextWithUser(req.Context(), userID))
@@ -102,6 +113,35 @@ func TestRejectedTokenUsesSendTargetAsSubject(t *testing.T) {
 	}
 	if strings.Contains(summaries[0], "Bea") || !strings.Contains(summaries[0], "Ada") {
 		t.Fatalf("summary = %q, want Ada and not Bea", summaries[0])
+	}
+}
+
+func TestRejectedTokenLeavesASecondIOSDeviceActive(t *testing.T) {
+	db := newMemDB()
+	db.addUser(memUser{id: 1, name: "Ada", email: "ada@example.com", verified: true})
+	db.addUser(memUser{id: 3, name: "Cam", email: "cam@example.com", verified: true})
+	db.mu.Lock()
+	db.tokens = append(db.tokens,
+		memToken{userID: 1, token: "old-phone", platform: "ios", environment: "sandbox", active: true},
+		memToken{userID: 1, token: "live-phone", platform: "ios", environment: "sandbox", active: true},
+	)
+	db.rels = append(db.rels, memRel{id: 1, userID: 1, partnerID: 3, typ: "partner", status: "accepted"})
+	db.mu.Unlock()
+
+	h := &H{DB: db.open(t), APNS: tokenAPNS{fail: "old-phone"}, SyncPush: true}
+	h.notifyPartnerByID(context.Background(), 1, "someone", &apns.Notification{})
+
+	active := map[string]bool{}
+	for _, tok := range db.tokens {
+		active[tok.token] = tok.active
+	}
+	if active["old-phone"] || !active["live-phone"] {
+		t.Fatalf("tokens %+v", db.tokens)
+	}
+	for _, a := range db.alertRows() {
+		if a.alertType == "app_removed" {
+			t.Fatalf("app_removed while a phone is still registered: %+v", a)
+		}
 	}
 }
 

@@ -223,7 +223,7 @@ func TestDeviceTokenAndCampaignLimits(t *testing.T) {
 	for _, tok := range db.tokens {
 		active[tok.token] = tok.active
 	}
-	if !active["new-ios-token"] || active["old-ios-token"] || !active["android-token"] || !active["other-ios-token"] {
+	if !active["new-ios-token"] || !active["old-ios-token"] || !active["android-token"] || !active["other-ios-token"] {
 		t.Fatalf("tokens %+v", db.tokens)
 	}
 

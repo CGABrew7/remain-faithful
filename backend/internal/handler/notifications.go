@@ -65,16 +65,6 @@ func (h *H) RegisterDeviceToken(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "failed to register device token")
 		return
 	}
-	if req.Platform == "ios" {
-		if _, err := h.DB.ExecContext(r.Context(), `
-			UPDATE device_tokens
-			SET is_active = FALSE, updated_at = NOW()
-			WHERE user_id = $1 AND platform = 'ios' AND token <> $2
-		`, userID, req.Token); err != nil {
-			writeError(w, http.StatusInternalServerError, "failed to register device token")
-			return
-		}
-	}
 
 	log.Printf("[push] registered token %.8s... user=%d platform=%s env=%s", req.Token, userID, req.Platform, req.Environment)
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
@@ -396,7 +386,7 @@ func (h *H) notifyPartners(ctx context.Context, userID int64, callerName string,
 			var invalidErr *apns.ErrInvalidToken
 			if errors.As(err, &invalidErr) {
 				h.markTokenInactive(ctx, token)
-				h.notifyAppRemoved(ctx, ownerID)
+				h.notifyAppRemovedIfLastIOSToken(ctx, ownerID)
 				continue
 			}
 			log.Printf("notifyPartners: send to %s: %v", token, err)
@@ -455,7 +445,7 @@ func (h *H) notifyPartnerByID(ctx context.Context, partnerID int64, callerName s
 				var invalidErr *apns.ErrInvalidToken
 				if errors.As(err, &invalidErr) {
 					h.markTokenInactive(ctx, token)
-					h.notifyAppRemoved(ctx, partnerID)
+					h.notifyAppRemovedIfLastIOSToken(ctx, partnerID)
 					continue
 				}
 				log.Printf("[push] notifyPartnerByID: send to user=%d token=%.8s...: %v", partnerID, token, err)
@@ -466,6 +456,24 @@ func (h *H) notifyPartnerByID(ctx context.Context, partnerID int64, callerName s
 		log.Printf("[push] notifyPartnerByID: user=%d env=%s sent=%d", partnerID, env, sent)
 	}
 	h.deliverAndroid(ctx, partnerID, n, true)
+}
+
+// notifyAppRemovedIfLastIOSToken tells partners only when this account has no
+// active iOS token left. Another iPhone that is still registered stays quiet.
+func (h *H) notifyAppRemovedIfLastIOSToken(ctx context.Context, ownerID int64) {
+	var left int
+	err := h.DB.QueryRowContext(ctx, `
+		SELECT COUNT(*) FROM device_tokens
+		WHERE user_id = $1 AND is_active = TRUE AND platform = 'ios'
+	`, ownerID).Scan(&left)
+	if err != nil {
+		log.Printf("notifyAppRemoved: count tokens user=%d: %v", ownerID, err)
+		return
+	}
+	if left > 0 {
+		return
+	}
+	h.notifyAppRemoved(ctx, ownerID)
 }
 
 // notifyAppRemoved tells the people who watch ownerID that a device token for

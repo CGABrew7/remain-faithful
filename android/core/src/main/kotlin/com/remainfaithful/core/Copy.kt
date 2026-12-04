@@ -121,7 +121,7 @@ object Copy {
     const val voiceRemember = "What you want to remember"
     const val voiceLater = "You can record this later in Settings."
     const val voiceShort = "Hold a little longer, then save."
-    const val voiceDelete = "Delete recording"
+    const val voiceDelete = "Delete both recordings"
     const val voiceSaved = "Saved on this phone."
     const val blurTitle = "Blur what should stay hidden"
     const val blurBody = "While Deep Scan is on, Remain Faithful can look at this screen on the phone and blur sensitive images. The screen is not uploaded. You will see the system capture notice the whole time."

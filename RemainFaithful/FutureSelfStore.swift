@@ -1,5 +1,8 @@
 import AVFoundation
 import Foundation
+import os
+
+private let futureSelfLog = Logger(subsystem: "com.remainfaithful.app", category: "FutureSelf")
 
 enum FutureSelfCopy {
     static let title = "Record why you started"
@@ -14,7 +17,7 @@ enum FutureSelfCopy {
     static let later = "You can record this later in Settings."
     static let shortTake = "Hold a little longer, then save."
     static let preview = "Preview"
-    static let delete = "Delete recording"
+    static let delete = "Delete both recordings"
     static let saved = "Saved on this phone."
 
     static var userFacing: [String] {
@@ -69,10 +72,7 @@ enum FutureSelfStore {
     static func prepare(base: URL = defaultBase()) throws -> URL {
         let folder = directory(base: base)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        var mutable = folder
-        try? mutable.setResourceValues(values)
+        protect(folder)
         return folder
     }
 
@@ -88,12 +88,21 @@ enum FutureSelfStore {
             try FileManager.default.removeItem(at: destination)
         }
         try FileManager.default.moveItem(at: source, to: destination)
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        var stored = destination
-        try? stored.setResourceValues(values)
+        protect(destination)
         noteCount(base: base)
         return true
+    }
+
+    static func protect(_ url: URL) {
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        values.protectionKey = .completeUnlessOpen
+        var stored = url
+        do {
+            try stored.setResourceValues(values)
+        } catch {
+            futureSelfLog.error("File protection could not be set")
+        }
     }
 
     static func delete(_ clip: FutureSelfClip, base: URL = defaultBase()) {
@@ -192,6 +201,23 @@ final class FutureSelfRecorder: NSObject, ObservableObject, AVAudioRecorderDeleg
         stop()
     }
 
+    /// Skip drops the take that is still recording, including a take long enough to keep.
+    func discardInProgress() {
+        guard recording || file != nil else { return }
+        stopping = true
+        defer { stopping = false }
+        recording = false
+        started = nil
+        recorder?.stop()
+        recorder = nil
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        if let file {
+            try? FileManager.default.removeItem(at: file)
+        }
+        self.file = nil
+        message = nil
+    }
+
     private func startRecorder() {
         do {
             let session = AVAudioSession.sharedInstance()
@@ -210,6 +236,7 @@ final class FutureSelfRecorder: NSObject, ObservableObject, AVAudioRecorderDeleg
             recorder.record(forDuration: FutureSelfRules.maxSeconds)
             self.recorder = recorder
             self.file = target
+            FutureSelfStore.protect(target)
             self.started = Date()
             self.recording = true
         } catch {
