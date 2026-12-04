@@ -1,16 +1,16 @@
-# Remain Faithful — App Store Submission Package
+# Remain Faithful App Store Submission Package
 
-**Version:** 1.0.0  
+**Version:** 1.0.5 (148)  
 **Bundle ID:** `com.remainfaithful.app`  
 **Target:** iOS 17+ iPhone  
-**Account:** Jeff Brewer / CGABrew7 Apple Developer Team  
-**EOW goal:** TestFlight internal → Submit for Review
+**Account:** Woodfield Foundation, Inc., team JM3RX5M7J9  
+**EOW goal:** TestFlight internal, then Submit for Review
 
 This file is the paste-ready App Store Connect package plus the steps only Jeff can perform. Agents cannot click Submit in App Store Connect, cannot approve the Family Controls distribution entitlement, and cannot archive from Xcode.
 
 ---
 
-## Honest status (2026-09-22)
+## Current status (2026-09-22)
 
 | Item | Status |
 |---|---|
@@ -35,12 +35,11 @@ This file is the paste-ready App Store Connect package plus the steps only Jeff 
    - **Family Controls** (distribution, not just development)
    If Family Controls shows “Development only,” request the distribution entitlement from Apple *today*. Without it, TestFlight external and App Store will fail signing.
 
-2. **App Store Connect → New App**  
+2. **Open the existing app (Apple ID 6774615426) and add version 1.0.5.**  
    Name: Remain Faithful  
    Primary language: English (US)  
    Bundle ID: `com.remainfaithful.app`  
-   SKU: `remainfaithful-ios-001`  
-   User access: Full Access for Jeff
+   The live app record stays in place. Add version 1.0.5 on that record.
 
 3. **Archive in Xcode**  
    Scheme: `RemainFaithful`  
@@ -49,7 +48,7 @@ This file is the paste-ready App Store Connect package plus the steps only Jeff 
    Include all extensions: screenshare (`com.remainfaithful.app.screenshare`), activity monitor (`com.remainfaithful.app.activitymonitor`), shield config (`com.remainfaithful.app.blockscreen`), and Shield Action (`com.remainfaithful.app.blockaction`). Team ID `JM3RX5M7J9`.
 
 4. **TestFlight internal**  
-   Add Jeff + 1–2 partners as internal testers. Walk the protection checklist below on a real iPhone before submitting.
+   Add Jeff and one or two partners as internal testers. Walk the protection checklist below on a real iPhone before submitting.
 
 5. **Confirm Woodfield Stripe account name**  
    Open any Payment Link. The Stripe Checkout header must show Woodfield Foundation, Inc. Receipts that will be called tax-deductible must show the 501(c)(3) legal name and EIN.
@@ -157,24 +156,25 @@ NSPrivacyTracking = false.
 
 ## Review notes (paste into App Store Connect)
 
-Remain Faithful is an adult self-accountability app. It is not parental control for children.
+Paste the text of `docs/app-store/1.0.5-review-notes.md`.
 
-Screen Time / Family Controls
-We request the Family Controls entitlement in individual (self) mode so an adult can block apps and categories on their own iPhone. Authorization is requested in-app via AuthorizationCenter.requestAuthorization(for: .individual). Shields use ManagedSettingsStore. Usage signals use DeviceActivityMonitor. Revoking Screen Time in iOS Settings clears shields and notifies the user’s chosen partners that protection is off.
+Remain Faithful 1.0.5 is an update to our live app (Apple ID 6774615426, bundle com.remainfaithful.app), now published by Woodfield Foundation, Inc. after an App Store Connect app transfer. People who update sign in once and choose their apps again.
 
-Broadcast / Deep Scan
-The ReplayKit Broadcast Upload extension (“Remain Faithful Deep Scan”) is optional and user-started every session. Frames are classified on-device with Vision OCR and SensitiveContentAnalysis. Screenshots, OCR text, and raw frames are never uploaded. Partners receive only category, severity, timestamp, and a short system-generated summary. DRM video frames are black and are not classified.
+New in 1.0.5:
 
-Demo account
-Email: review@remainfaithful.com
-Password: (Jeff: set a review account before submit and paste it here)
+1. Daily check-ins. A gentle local prompt invites the adult to reflect, and an optional partner check-in sends one fixed sentence once a day after the person turns it on and taps Check in now.
+2. Future Self recording. The person records a short message to themselves, the clip stays on the phone, and it plays after a blocked app is opened.
+3. On supported iPhones, the phone's own model can warm the wording of the local check-in.
+4. On iOS 26.5 and later, the shield button brings the adult back to Remain Faithful on their own phone.
+5. Support Remain Faithful in Settings opens our website in Safari for optional gifts to our nonprofit.
 
-How to test the core flow
-1. Sign in with the demo account.
-2. Settings → App Restrictions → Enable Screen Time Access → approve individual Family Controls.
-3. Choose a harmless category or app, enable Block Selected Apps.
-4. Confirm the iOS shield appears if that app is opened.
-5. Invite flow: Group tab → New Group or partner invite. Alerts show metadata only.
+Family Controls uses individual authorization for adults 18 and older who choose their own accountability partners.
+
+After this update the person signs in once and chooses their apps again.
+
+The Shield Action extension handles the primary button. On iOS 26.5 and later, the response is ShieldActionResponse.openParentalControlsApp. That response returns the adult to Remain Faithful on their own phone. Authorization is FamilyControlsMember.individual, for adults who choose their own partners. There is no child account and no parent pairing.
+
+Server calls from the main app, in addition to the live 1.0 app: POST /protection/alerts with type coach_nudge after the user turns on partner check-ins and taps Check in now. Detail is the fixed sentence "Your partner would welcome a word from you today."
 
 Contact for review questions: support@remainfaithful.com
 
@@ -186,8 +186,8 @@ Run this on a physical iPhone before Submit.
 
 - [ ] Family Controls individual authorization succeeds
 - [ ] Selected apps show the system Screen Time shield
-- [ ] Force-quit Remain Faithful — shield still holds
-- [ ] Reboot — shield still holds
+- [ ] Force-quit Remain Faithful. The shield still holds
+- [ ] Reboot. The shield still holds
 - [ ] Turning blocking off sends `shielding_disabled` to partner
 - [ ] Revoking Screen Time in iOS Settings sends `family_controls_revoked`
 - [ ] Deep Scan starts only after system broadcast permission
@@ -195,7 +195,7 @@ Run this on a physical iPhone before Submit.
 - [ ] Partner PIN required to change protected settings; wrong PIN alerts partner
 - [ ] Heartbeat posts while Deep Scan / monitoring is active
 - [ ] After HEARTBEAT_SILENCE_MINUTES (default 30) of no heartbeat, partner receives `heartbeat_silence`
-- [ ] Alert detail in partner UI shows category / severity / time / summary — never a screenshot
+- [ ] Alert detail in partner UI shows category, severity, time, and summary
 - [ ] Sign in with Apple works
 - [ ] Delete Account in Settings cascades server-side
 
@@ -203,13 +203,13 @@ Run this on a physical iPhone before Submit.
 
 ## Screenshot shot list (6.7" and 6.1")
 
-1. Hero — Onboarding covenant line + “Free forever”
-2. Dashboard — protection ON, streak, partner count
-3. App Restrictions — Screen Time approved, apps selected, Block enabled
-4. Group — invite code + member list (3–12)
-5. Alert — metadata card, no screenshot, “Start a conversation” prompt
+1. Hero. Onboarding covenant line, and "Free forever"
+2. Dashboard. Protection on, streak, partner count
+3. App Restrictions. Screen Time approved, apps selected, Block enabled
+4. Group. Invite code and member list (3 to 12)
+5. Alert. Metadata card, and a prompt to start a conversation
 
-Do not show explicit content, blocked-site pages, or any real person’s alert about adult content in screenshots. Use a generic “Restricted app opened” fixture if needed.
+Screenshots use a generic "Restricted app opened" fixture. They show the app, the group, and the alert card.
 
 ---
 
@@ -228,19 +228,19 @@ Broadcast (`com.remainfaithful.app.screenshare`)
 - App Group only (no Family Controls; writes `isBroadcasting` to the group)
 
 Shield Action (`com.remainfaithful.app.blockaction`)
-- Family Controls + App Group. This bundle ID is unchanged.
+- Family Controls + App Group.
 
 ---
 
-## Known review risks (do not hide these)
+## Review items to confirm
 
-1. Family Controls distribution entitlement missing → signing / upload failure.
-2. Reviewer treats Deep Scan as surveillance → rejection under 5.1.1 / 2.5.14. Mitigate with review notes above and the privacy site.
-3. Donations called tax-deductible if Stripe account legal name / EIN is wrong → legal risk, not just review.
-4. 18+ rating required. Do not market as a kids’ Screen Time app.
+1. Family Controls distribution entitlement is approved before archive. The upload needs it on the signing profile.
+2. Review notes and the privacy site describe Deep Scan as a session the user starts.
+3. Receipts for gifts show Woodfield Foundation, Inc. as the legal name, with the EIN.
+4. The age rating is 18 and older. The listing speaks to adults.
 
 ---
 
 ## After upload
 
-Typical first-review window: 24–48 hours, longer if Family Controls is new on the account. If Apple asks for a screen recording of Deep Scan, record a session on Settings or Safari home — never on adult content — and show the partner alert metadata card.
+Typical first-review window is 24 to 48 hours, and longer when Family Controls is new on the account. If Apple asks for a screen recording of Deep Scan, record a session on Settings or the Safari home page, and show the partner alert metadata card.

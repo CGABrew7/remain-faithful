@@ -62,6 +62,8 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         }
         if blocking {
             applyShields()
+        } else if loadSelection() == nil {
+            clearShields()
         }
     }
 

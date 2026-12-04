@@ -72,10 +72,14 @@ struct ContentView: View {
                     showProtectionSetup = false
                     selectedTab = 2
                     appState.openBlockingSetup = true
+                    Task { await presentTourIfNeeded(replay: false) }
+                    CoachScheduler.evaluate()
                 },
                 onLater: {
                     protectionPromptShown = true
                     showProtectionSetup = false
+                    Task { await presentTourIfNeeded(replay: false) }
+                    CoachScheduler.evaluate()
                 }
             )
         }
@@ -172,6 +176,7 @@ struct ContentView: View {
 
     @MainActor
     private func presentTourIfNeeded(replay: Bool) async {
+        guard !showProtectionSetup else { return }
         let force = CommandLine.arguments.contains("-forceTour")
         let wants = replay || TourContent.shouldAutoPresent(
             completedVersion: tourCompletedVersion,

@@ -286,6 +286,16 @@ func (m *memDB) apply(q string, args []any) ([]string, [][]driver.Value) {
 		m.upsertToken(asInt64(args[0]), asString(args[1]), asString(args[2]), asString(args[3]))
 		return []string{"ok"}, nil
 
+	case containsAll(q, "UPDATE device_tokens", "platform = 'ios'", "token <>"):
+		userID := asInt64(args[0])
+		keep := asString(args[1])
+		for i := range m.tokens {
+			if m.tokens[i].userID == userID && m.tokens[i].platform == "ios" && m.tokens[i].token != keep {
+				m.tokens[i].active = false
+			}
+		}
+		return []string{"ok"}, nil
+
 	case containsAll(q, "UPDATE device_tokens", "user_id <>"):
 		token, userID := asString(args[0]), asInt64(args[1])
 		for i := range m.tokens {

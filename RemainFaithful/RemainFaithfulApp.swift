@@ -11,19 +11,24 @@ struct RemainFaithfulApp: App {
     @StateObject private var authState = AuthState.shared
 
     init() {
+        // Read this before anything else. A later step can clear the flag in
+        // debug builds, and the update prompt needs the value from this launch.
+        let finishedSetup = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+        ProtectionSetupPrompt.onboardedAtLaunch = finishedSetup
         // Invalidate expired tokens. Keychain persists across app reinstalls on
-        // iOS so a stale token would otherwise skip onboarding forever. If the
-        // JWT is present but past its expiry date, clear the entire session so
-        // the user must sign in (or onboard) again.
+        // iOS, so a stale token would otherwise skip onboarding. If the JWT is
+        // present and past its expiry date, clear the session so the person signs in again.
         if let expiry = AuthState.shared.tokenExpiresAt, expiry < Date() {
             AuthState.shared.clearSession()
         }
-        // Clear stale onboarding flag when no valid account exists in Keychain.
-        // UserDefaults (AppStorage) persists across simulator installs but
-        // Keychain does not — so Keychain is the authoritative "has account" signal.
+        CoachStore.applyUpdateDefaults(onboardingCompleteAtLaunch: finishedSetup)
+        // Release builds keep hasCompletedOnboarding. People updating from 1.0
+        // sign in on LoginView, and the same account comes back.
+        #if DEBUG
         if AuthState.shared.currentUser == nil && !AuthState.shared.isAuthenticated {
             UserDefaults.standard.removeObject(forKey: "hasCompletedOnboarding")
         }
+        #endif
     }
 
     // In DEBUG builds, `xcrun simctl spawn <id> defaults write com.remainfaithful.app
@@ -126,6 +131,7 @@ struct RemainFaithfulApp: App {
             // Detect FamilyControls authorization revocation and notify the partner.
             .onChange(of: authState.isAuthenticated) { _, signedIn in
                 if signedIn {
+                    NotificationService.shared.ensureRegisteredIfAuthorized()
                     FamilyControlsManager.shared.noteRevocationIfNeeded()
                     Task {
                         await sendPhoneSignals()

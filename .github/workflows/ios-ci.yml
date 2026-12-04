@@ -7,6 +7,7 @@ on:
       - 'RemainFaithfulBroadcast/**'
       - 'RemainFaithfulDeviceActivity/**'
       - 'RemainFaithfulShieldConfig/**'
+      - 'RemainFaithfulShieldAction/**'
       - 'RemainFaithfulTests/**'
       - 'RemainFaithfulUITests/**'
       - 'RemainFaithful.xcodeproj/**'
@@ -22,6 +23,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Select an Xcode with the iOS 26.5 SDK
+        run: |
+          set -euo pipefail
+          # ShieldActionResponse.openParentalControlsApp is type-checked at compile time.
+          # Keep this job on an Xcode whose iOS SDK is 26.5 or later.
+          pick=""
+          for app in /Applications/Xcode*.app; do
+            [ -d "$app/Contents/Developer" ] || continue
+            sdk="$(DEVELOPER_DIR="$app/Contents/Developer" xcrun --sdk iphoneos --show-sdk-version 2>/dev/null || true)"
+            echo "$app sdk=${sdk:-unknown}"
+            if [ -n "$sdk" ]; then
+              major="${sdk%%.*}"
+              rest="${sdk#*.}"
+              minor="${rest%%.*}"
+              if [ "$major" -gt 26 ] || { [ "$major" -eq 26 ] && [ "$minor" -ge 5 ]; }; then
+                pick="$app"
+              fi
+            fi
+          done
+          if [ -n "$pick" ]; then
+            sudo xcode-select -s "$pick/Contents/Developer"
+            echo "Selected $pick"
+          fi
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
 
       - name: Select simulator
         id: sim

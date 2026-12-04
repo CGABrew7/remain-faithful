@@ -8,7 +8,7 @@ enum CoachCopy {
     static let primaryButton = "Check in now"
     static let secondaryButton = "Not now"
     static let partnerTitle = "Ask your partner to reach out"
-    static let partnerBody = "If a hard stretch is starting, Remain Faithful can ask your partner to send you a word of support. Your partner sees the time, and they see the words Your partner would welcome a word from you today."
+    static let partnerBody = "If a hard stretch is starting, Remain Faithful can ask your partner to send you a word of support. Your partner receives the time and one sentence: \"Your partner would welcome a word from you today.\""
     static let partnerButton = "Turn on partner check-ins"
     static let partnerSentence = "Your partner would welcome a word from you today."
     static let awayTitle = "I'm away"
@@ -179,6 +179,7 @@ enum CoachStore {
         for key in CoachKeys.all {
             defaults.removeObject(forKey: key)
         }
+        restoreUpdaterDefaults(into: defaults)
     }
 
     static func wipe() {
@@ -249,6 +250,35 @@ enum CoachStore {
 
     static var writingHelperOn: Bool {
         defaults?.object(forKey: CoachKeys.writing) as? Bool ?? true
+    }
+
+    /// People who already finished setup keep check-ins and the writing helper off until they turn them on.
+    /// A new install leaves both keys unset, and the unset value is on.
+    static func applyUpdateDefaults(
+        onboardingCompleteAtLaunch: Bool,
+        standard: UserDefaults = .standard,
+        group: UserDefaults? = nil
+    ) {
+        let decidedKey = "coachInstallDefaultsApplied"
+        let updaterKey = "coachUpdateDefaults"
+        if !standard.bool(forKey: decidedKey) {
+            if onboardingCompleteAtLaunch {
+                standard.set(true, forKey: updaterKey)
+            }
+            standard.set(true, forKey: decidedKey)
+        }
+        guard let store = group ?? UserDefaults(suiteName: SessionShield.appGroupID) else { return }
+        restoreUpdaterDefaults(into: store, standard: standard)
+    }
+
+    private static func restoreUpdaterDefaults(into store: UserDefaults, standard: UserDefaults = .standard) {
+        guard standard.bool(forKey: "coachUpdateDefaults") else { return }
+        if store.object(forKey: CoachKeys.enabled) == nil {
+            store.set(false, forKey: CoachKeys.enabled)
+        }
+        if store.object(forKey: CoachKeys.writing) == nil {
+            store.set(false, forKey: CoachKeys.writing)
+        }
     }
 
     /// One count per shield-open stamp, for the local day only.

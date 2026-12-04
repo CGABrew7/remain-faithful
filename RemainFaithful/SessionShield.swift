@@ -77,9 +77,11 @@ enum ProtectionSetupPrompt {
     static let body = "Remain Faithful is ready for this phone. Choose the apps you want help with, and turn Blocking, Alerts, and Session Shield back on."
     static let primary = "Choose apps"
     static let later = "I'll set this up later"
+    /// True when this launch already had a finished setup, before any debug reset.
+    static var onboardedAtLaunch = false
 
     static func shouldShow(onboardingComplete: Bool, hasSelection: Bool, alreadyShown: Bool) -> Bool {
-        onboardingComplete && !hasSelection && !alreadyShown
+        onboardedAtLaunch && onboardingComplete && !hasSelection && !alreadyShown
     }
 }
 

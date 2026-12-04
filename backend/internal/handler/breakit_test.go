@@ -208,6 +208,25 @@ func TestDeviceTokenAndCampaignLimits(t *testing.T) {
 		t.Fatalf("platform %d %s", rr.Code, rr.Body.String())
 	}
 
+	db.tokens = []memToken{
+		{userID: 1, token: "old-ios-token", platform: "ios", environment: "sandbox", active: true},
+		{userID: 1, token: "android-token", platform: "android", environment: "sandbox", active: true},
+		{userID: 2, token: "other-ios-token", platform: "ios", environment: "sandbox", active: true},
+	}
+	rr = httptest.NewRecorder()
+	h.RegisterDeviceToken(rr, authed(http.MethodPost, "/users/device-token",
+		`{"token":"new-ios-token","platform":"ios"}`, 1))
+	if rr.Code != http.StatusOK {
+		t.Fatalf("register %d %s", rr.Code, rr.Body.String())
+	}
+	active := map[string]bool{}
+	for _, tok := range db.tokens {
+		active[tok.token] = tok.active
+	}
+	if !active["new-ios-token"] || active["old-ios-token"] || !active["android-token"] || !active["other-ios-token"] {
+		t.Fatalf("tokens %+v", db.tokens)
+	}
+
 	if got := cleanUTM("hello\u202eworld" + strings.Repeat("x", 100)); strings.ContainsRune(got, '\u202e') || utf8.RuneCountInString(got) > 80 {
 		t.Fatalf("utm = %q", got)
 	}

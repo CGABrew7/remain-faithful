@@ -157,13 +157,55 @@ final class CoachEngineTests: XCTestCase {
     }
 
     func testProtectionSetupShowsOnceForAFinishedAccountWithoutApps() {
+        ProtectionSetupPrompt.onboardedAtLaunch = true
+        defer { ProtectionSetupPrompt.onboardedAtLaunch = false }
         XCTAssertTrue(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: false))
         XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: false, hasSelection: false, alreadyShown: false))
         XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: true, alreadyShown: false))
         XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: true))
+        ProtectionSetupPrompt.onboardedAtLaunch = false
+        XCTAssertFalse(ProtectionSetupPrompt.shouldShow(onboardingComplete: true, hasSelection: false, alreadyShown: false))
         XCTAssertFalse(ProtectionSetupPrompt.body.contains("\u{2014}"))
         XCTAssertFalse(ProtectionSetupPrompt.body.contains("\u{2013}"))
         XCTAssertTrue(ProtectionSetupPrompt.body.contains("Blocking, Alerts, and Session Shield"))
+    }
+
+    func testUpdateLeavesCheckInsOffAndANewInstallLeavesThemUnset() {
+        let returningStandard = UserDefaults(suiteName: "coach-defaults-returning-standard")!
+        let returningGroup = UserDefaults(suiteName: "coach-defaults-returning-group")!
+        returningStandard.removeObject(forKey: "coachInstallDefaultsApplied")
+        returningGroup.removeObject(forKey: CoachKeys.enabled)
+        returningGroup.removeObject(forKey: CoachKeys.writing)
+        CoachStore.applyUpdateDefaults(
+            onboardingCompleteAtLaunch: true,
+            standard: returningStandard,
+            group: returningGroup
+        )
+        XCTAssertEqual(returningGroup.object(forKey: CoachKeys.enabled) as? Bool, false)
+        XCTAssertEqual(returningGroup.object(forKey: CoachKeys.writing) as? Bool, false)
+        returningGroup.removeObject(forKey: CoachKeys.enabled)
+        returningGroup.removeObject(forKey: CoachKeys.writing)
+        CoachStore.applyUpdateDefaults(
+            onboardingCompleteAtLaunch: false,
+            standard: returningStandard,
+            group: returningGroup
+        )
+        XCTAssertEqual(returningGroup.object(forKey: CoachKeys.enabled) as? Bool, false)
+        XCTAssertEqual(returningGroup.object(forKey: CoachKeys.writing) as? Bool, false)
+
+        let freshStandard = UserDefaults(suiteName: "coach-defaults-fresh-standard")!
+        let freshGroup = UserDefaults(suiteName: "coach-defaults-fresh-group")!
+        freshStandard.removeObject(forKey: "coachInstallDefaultsApplied")
+        freshGroup.removeObject(forKey: CoachKeys.enabled)
+        freshGroup.removeObject(forKey: CoachKeys.writing)
+        CoachStore.applyUpdateDefaults(
+            onboardingCompleteAtLaunch: false,
+            standard: freshStandard,
+            group: freshGroup
+        )
+        XCTAssertNil(freshGroup.object(forKey: CoachKeys.enabled))
+        XCTAssertNil(freshGroup.object(forKey: CoachKeys.writing))
+        XCTAssertTrue(freshStandard.bool(forKey: "coachInstallDefaultsApplied"))
     }
 
     func testHourLabelsStayPlain() {

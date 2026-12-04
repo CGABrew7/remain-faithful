@@ -4,6 +4,14 @@ import UserNotifications
 enum CoachScheduler {
     static func evaluate(now: Date = Date()) {
         guard AuthState.shared.isAuthenticated else { return }
+        let stored = UserDefaults(suiteName: SessionShield.appGroupID)?.data(forKey: "screenTimeSelection")
+        let hasSelection = stored?.isEmpty == false
+        let shown = UserDefaults.standard.bool(forKey: ProtectionSetupPrompt.shownKey)
+        if ProtectionSetupPrompt.shouldShow(
+            onboardingComplete: UserDefaults.standard.bool(forKey: "hasCompletedOnboarding"),
+            hasSelection: hasSelection,
+            alreadyShown: shown
+        ) { return }
         if let id = AuthState.shared.currentUser?.id {
             CoachStore.prepareForUser(id)
         }
@@ -13,7 +21,6 @@ enum CoachScheduler {
             reply: .pending
         )
         guard decision.showPrompt else { return }
-        CoachStore.markPrompt(at: now)
         let content = UNMutableNotificationContent()
         content.title = CoachCopy.checkInTitle
         content.body = CoachCopy.checkInBody
@@ -69,6 +76,9 @@ struct CoachCheckInView: View {
         }
         .task {
             bodyText = await CoachWarmth.checkInBody()
+        }
+        .onAppear {
+            CoachStore.markPrompt()
         }
     }
 

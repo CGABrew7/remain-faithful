@@ -33,6 +33,15 @@ final class ActivitySelectionManager: ObservableObject {
         if let data  = defaults?.data(forKey: "screenTimeSelection"),
            let saved = try? JSONDecoder().decode(FamilyActivitySelection.self, from: data) {
             selection = saved
+        } else if defaults?.data(forKey: "screenTimeSelection") == nil {
+            // Shields live with the system and can outlast a saved selection.
+            // With no apps chosen, the phone matches the switches.
+            clearShielding()
+            activityCenter.stopMonitoring([.daily])
+            isShieldingEnabled = false
+            isMonitoringEnabled = false
+            defaults?.set(false, forKey: "screenTimeShieldingEnabled")
+            defaults?.set(false, forKey: "deviceActivityMonitoringEnabled")
         }
 
         if isShieldingEnabled  { applyShielding() }

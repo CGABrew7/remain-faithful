@@ -120,7 +120,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var tourForced by mutableStateOf(false)
     var pendingAfterPin: (() -> Unit)? = null
 
-    var coachOn by mutableStateOf(true)
+    var coachOn by mutableStateOf(false)
     var partnerOn by mutableStateOf(false)
     var awayOn by mutableStateOf(false)
     var lateStart by mutableIntStateOf(CoachPolicy.defaultLateStart)

@@ -39,12 +39,12 @@ struct SettingsView: View {
     @State private var showDeepScanConsent  = false
     @State private var showCheckIn          = false
     @State private var showFutureSelf       = false
-    @State private var coachOn              = true
+    @State private var coachOn              = false
     @State private var partnerCheckInsOn    = false
     @State private var awayOn               = false
     @State private var lateStartHour        = CoachEngine.defaultLateStart
     @State private var lateEndHour          = CoachEngine.defaultLateEnd
-    @State private var writingHelperOn      = true
+    @State private var writingHelperOn      = false
 
     private var initials: String {
         let parts = userName.components(separatedBy: " ").filter { !$0.isEmpty }
@@ -85,6 +85,7 @@ struct SettingsView: View {
             await AuthState.shared.refreshFromAPI()
             loadCoach()
         }
+        .onAppear { openBlockingSetupIfRequested() }
         .sheet(isPresented: $showFutureSelf) {
             NavigationStack {
                 ZStack {
@@ -127,9 +128,7 @@ struct SettingsView: View {
             NavigationStack { ScreenTimeMonitoringView() }
         }
         .onChange(of: appState.openBlockingSetup) { _, open in
-            guard open else { return }
-            showScreenTime = true
-            appState.openBlockingSetup = false
+            if open { openBlockingSetupIfRequested() }
         }
         .sheet(isPresented: $showCovenant)        { SettingsCovenantSheet() }
         .sheet(isPresented: $showActivityLog)     { ActivityLogSheet() }
@@ -341,6 +340,12 @@ struct SettingsView: View {
     }
     private var writingBinding: Binding<Bool> {
         Binding(get: { writingHelperOn }, set: { writingHelperOn = $0; CoachStore.setWritingHelper($0) })
+    }
+
+    private func openBlockingSetupIfRequested() {
+        guard appState.openBlockingSetup else { return }
+        showScreenTime = true
+        appState.openBlockingSetup = false
     }
 
     private func loadCoach() {

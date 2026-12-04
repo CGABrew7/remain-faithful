@@ -65,6 +65,16 @@ func (h *H) RegisterDeviceToken(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "failed to register device token")
 		return
 	}
+	if req.Platform == "ios" {
+		if _, err := h.DB.ExecContext(r.Context(), `
+			UPDATE device_tokens
+			SET is_active = FALSE, updated_at = NOW()
+			WHERE user_id = $1 AND platform = 'ios' AND token <> $2
+		`, userID, req.Token); err != nil {
+			writeError(w, http.StatusInternalServerError, "failed to register device token")
+			return
+		}
+	}
 
 	log.Printf("[push] registered token %.8s... user=%d platform=%s env=%s", req.Token, userID, req.Platform, req.Environment)
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})

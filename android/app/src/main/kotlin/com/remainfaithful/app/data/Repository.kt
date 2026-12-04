@@ -233,6 +233,7 @@ class Repository private constructor(context: Context) {
         editor.remove(KEY_BLUR)
         editor.apply()
         FutureSelfFiles.wipe(app.filesDir)
+        applyCoachInstallDefaults()
     }
 
     fun coachSignals(now: ZonedDateTime = ZonedDateTime.now()): CoachSignals {
@@ -260,6 +261,17 @@ class Repository private constructor(context: Context) {
     }
 
     fun setCoach(on: Boolean) { prefs.edit().putBoolean(KEY_COACH, on).apply() }
+
+    private fun applyCoachInstallDefaults() {
+        if (!prefs.getBoolean(KEY_COACH_APPLIED, false)) {
+            val existingAccount = onboardingDone || userId != 0L || !token.isNullOrBlank()
+            if (existingAccount) prefs.edit().putBoolean(KEY_COACH_UPDATER, true).apply()
+            prefs.edit().putBoolean(KEY_COACH_APPLIED, true).apply()
+        }
+        if (prefs.getBoolean(KEY_COACH_UPDATER, false) && !prefs.contains(KEY_COACH)) {
+            prefs.edit().putBoolean(KEY_COACH, false).apply()
+        }
+    }
     fun setPartnerNudge(on: Boolean) { prefs.edit().putBoolean(KEY_PARTNER, on).apply() }
     fun setAway(on: Boolean) { prefs.edit().putBoolean(KEY_AWAY, on).apply() }
     fun setLateStart(hour: Int) { prefs.edit().putInt(KEY_LATE_START, hour).apply() }
@@ -306,6 +318,10 @@ class Repository private constructor(context: Context) {
         get() = prefs.getFloat(KEY_BLUR, 0.55f)
         set(value) { prefs.edit().putFloat(KEY_BLUR, value).apply() }
 
+    init {
+        applyCoachInstallDefaults()
+    }
+
     companion object {
         @Volatile private var instance: Repository? = null
 
@@ -337,6 +353,8 @@ class Repository private constructor(context: Context) {
         private const val KEY_DEVICE = "device_id"
         private const val KEY_REMOVED = "device_removed_notice"
         private const val KEY_COACH = "coachEnabled"
+        private const val KEY_COACH_APPLIED = "coachInstallDefaultsApplied"
+        private const val KEY_COACH_UPDATER = "coachUpdateDefaults"
         private const val KEY_PARTNER = "coachPartnerNudgeEnabled"
         private const val KEY_LATE_START = "coachLateNightStart"
         private const val KEY_LATE_END = "coachLateNightEnd"
