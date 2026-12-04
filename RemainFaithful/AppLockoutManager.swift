@@ -21,7 +21,7 @@ private let lockoutLogger = Logger(subsystem: "com.remainfaithful.app", category
 final class AppLockoutManager: ObservableObject {
     static let shared = AppLockoutManager()
 
-    private let appGroupID = "group.com.remainfaithful.app"
+    private let appGroupID = "\(SessionShield.appGroupID)"
     private let defaults: UserDefaults?
 
     @Published private(set) var isEnabled: Bool = false

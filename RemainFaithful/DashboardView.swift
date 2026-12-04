@@ -537,7 +537,7 @@ struct DashboardView: View {
     private var monitoring: MonitoringPresentation {
         let selected = selection.selection.applicationTokens.count
             + selection.selection.categoryTokens.count
-        let signedOut = UserDefaults(suiteName: "group.com.remainfaithful.app")?
+        let signedOut = UserDefaults(suiteName: "\(SessionShield.appGroupID)")?
             .bool(forKey: "extensionAuthFailed") ?? false
         return MonitoringPresentation.make(
             authorizationApproved: familyControls.authorizationStatus.isMonitoringAllowed,

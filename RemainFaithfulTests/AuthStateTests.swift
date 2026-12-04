@@ -37,7 +37,7 @@ final class AuthStateTests: XCTestCase {
     /// Session state also lives in the app group. A previous test must not
     /// leave a token there, or a new AuthState looks signed in.
     private func clearSharedSession() {
-        let shared = UserDefaults(suiteName: "group.com.remainfaithful.app")
+        let shared = UserDefaults(suiteName: "\(SessionShield.appGroupID)")
         shared?.removeObject(forKey: "authToken")
         shared?.removeObject(forKey: "authUserID")
     }

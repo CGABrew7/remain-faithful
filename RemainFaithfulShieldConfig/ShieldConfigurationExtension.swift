@@ -30,7 +30,7 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
         let gold = UIColor(red: 240.0/255.0, green: 208.0/255.0, blue: 48.0/255.0, alpha: 1.0)
         let dim = UIColor(white: 0.65, alpha: 1.0)
 
-        let sessionShield = UserDefaults(suiteName: "group.com.remainfaithful.app")?
+        let sessionShield = UserDefaults(suiteName: "\(SessionShield.appGroupID)")?
             .bool(forKey: "appLockoutEnabled") ?? false
 
         let subtitleText = sessionShield

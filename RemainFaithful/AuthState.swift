@@ -15,14 +15,17 @@ struct StoredUser: Codable {
 /// Singleton observable that owns the session token stored in Keychain.
 /// SwiftUI views observe `isAuthenticated`; all token reads/writes go through here.
 final class AuthState: ObservableObject {
-    static let shared = AuthState(keychain: .shared)
+    static let shared: AuthState = {
+        AppGroupMigration.migrateIfNeeded()
+        return AuthState(keychain: .shared)
+    }()
 
     @Published private(set) var isAuthenticated: Bool
     @Published private(set) var currentUser: StoredUser?
 
     let keychain: KeychainHelper
     private var inMemoryToken: String?
-    private let sharedDefaults = UserDefaults(suiteName: "group.com.remainfaithful.app")
+    private let sharedDefaults = UserDefaults(suiteName: SessionShield.appGroupID)
 
     /// UserDefaults key for the Group tab's selected group (`@AppStorage` in GroupView
     /// and SettingsView). It belongs to the signed-in account, so it is cleared

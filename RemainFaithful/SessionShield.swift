@@ -3,7 +3,12 @@ import Foundation
 /// Shared rules for Session Shield and for the fields a Deep Scan notice may carry.
 /// Extensions compile this file too. It stays free of UIKit and of any network call.
 enum SessionShield {
-    static let appGroupID = "group.com.remainfaithful.app"
+    static let appGroupID = "group.org.woodfieldfoundation.remainfaithful"
+    /// Previous container. The main app copies it once when it is still readable.
+    static let previousAppGroupID = "group.com.remainfaithful.app"
+    static let broadcastExtensionID = "com.remainfaithful.app.screenshare"
+    static let deviceActivityExtensionID = "com.remainfaithful.app.activitymonitor"
+    static let shieldConfigExtensionID = "com.remainfaithful.app.shieldconfig"
     /// Existing storage key. The shield reads the same flag.
     static let enabledKey = "appLockoutEnabled"
     static let broadcastingKey = "isBroadcasting"

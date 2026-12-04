@@ -31,7 +31,7 @@ This file is the paste-ready App Store Connect package plus the steps only Jeff 
    Confirm App ID `com.remainfaithful.app` has:
    - Push Notifications
    - Sign in with Apple
-   - App Groups `group.com.remainfaithful.app`
+   - App Groups `group.org.woodfieldfoundation.remainfaithful`
    - **Family Controls** (distribution, not just development)
    If Family Controls shows “Development only,” request the distribution entitlement from Apple *today*. Without it, TestFlight external and App Store will fail signing.
 
@@ -46,7 +46,7 @@ This file is the paste-ready App Store Connect package plus the steps only Jeff 
    Scheme: `RemainFaithful`  
    Destination: Any iOS Device (arm64)  
    Product → Archive → Distribute App → App Store Connect → Upload  
-   Include all extensions: Broadcast, DeviceActivity, ShieldConfig.
+   Include all extensions: screenshare (`com.remainfaithful.app.screenshare`), activity monitor (`com.remainfaithful.app.activitymonitor`), shield config (`com.remainfaithful.app.shieldconfig`), and Shield Action (`com.remainfaithful.app.ShieldAction`). Team ID `JM3RX5M7J9`.
 
 4. **TestFlight internal**  
    Add Jeff + 1–2 partners as internal testers. Walk the protection checklist below on a real iPhone before submitting.
@@ -222,14 +222,17 @@ Do not show explicit content, blocked-site pages, or any real person’s alert a
 Main app (`RemainFaithful.entitlements`)
 - `aps-environment` production
 - Sign in with Apple
-- App Group `group.com.remainfaithful.app`
+- App Group `group.org.woodfieldfoundation.remainfaithful`
 - `com.apple.developer.family-controls`
 
-DeviceActivity + ShieldConfig extensions
+Device Activity (`com.remainfaithful.app.activitymonitor`) and Shield Config (`com.remainfaithful.app.shieldconfig`)
 - Family Controls + App Group
 
-Broadcast extension
+Broadcast (`com.remainfaithful.app.screenshare`)
 - App Group only (no Family Controls; writes `isBroadcasting` to the group)
+
+Shield Action (`com.remainfaithful.app.ShieldAction`)
+- Family Controls + App Group. This bundle ID is unchanged.
 
 ---
 

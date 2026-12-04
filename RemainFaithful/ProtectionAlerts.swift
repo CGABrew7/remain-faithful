@@ -11,7 +11,7 @@ enum DeliveryResult {
 
 enum ProtectionAlerts {
     private static let queueKey = "pendingProtectionAlerts"
-    private static let defaults = UserDefaults(suiteName: "group.com.remainfaithful.app")
+    private static let defaults = UserDefaults(suiteName: "\(SessionShield.appGroupID)")
 
     struct Item: Codable {
         let userID: Int

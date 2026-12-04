@@ -20,7 +20,7 @@ final class ActivitySelectionManager: ObservableObject {
 
     private let store          = ManagedSettingsStore()
     private let activityCenter = DeviceActivityCenter()
-    private let defaults       = UserDefaults(suiteName: "group.com.remainfaithful.app")
+    private let defaults       = UserDefaults(suiteName: "\(SessionShield.appGroupID)")
 
     @Published var selection         = FamilyActivitySelection()
     @Published var isShieldingEnabled:  Bool = false

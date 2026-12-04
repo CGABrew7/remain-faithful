@@ -4,7 +4,7 @@ PROJECT_PATH = File.expand_path('../../RemainFaithful.xcodeproj', __FILE__)
 project = Xcodeproj::Project.open(PROJECT_PATH)
 
 TARGET_NAME   = 'RemainFaithfulShieldConfig'
-BUNDLE_ID     = 'com.remainfaithful.app.ShieldConfig'
+BUNDLE_ID     = 'com.remainfaithful.app.shieldconfig'
 EXTENSION_DIR = File.expand_path('../../RemainFaithfulShieldConfig', __FILE__)
 
 # ── Check if already added ──────────────────────────────────────────────────

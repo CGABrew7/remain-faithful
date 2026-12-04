@@ -5,7 +5,7 @@ import ManagedSettings
 import os
 
 private let logger = Logger(
-    subsystem: "com.remainfaithful.app.DeviceActivityMonitor",
+    subsystem: SessionShield.deviceActivityExtensionID,
     category: "monitor"
 )
 
@@ -13,7 +13,7 @@ private let logger = Logger(
 // It applies or clears shields on this phone. It does not open a network connection.
 class DeviceActivityMonitorExtension: DeviceActivityMonitor {
 
-    private let appGroupID = "group.com.remainfaithful.app"
+    private let appGroupID = "\(SessionShield.appGroupID)"
     private lazy var defaults = UserDefaults(suiteName: appGroupID)
     private let store = ManagedSettingsStore()
 

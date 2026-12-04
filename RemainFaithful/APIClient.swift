@@ -289,7 +289,7 @@ final class APIClient {
 
     /// Writes the API host into the app group so extensions can upload and heartbeat.
     func publishSharedConfig() {
-        UserDefaults(suiteName: "group.com.remainfaithful.app")?
+        UserDefaults(suiteName: "\(SessionShield.appGroupID)")?
             .set(apiBase, forKey: "apiBaseURL")
     }
 
@@ -483,7 +483,7 @@ final class APIClient {
             let body: Body = try await get("/protection/domain-blocklist")
             guard !body.domains.isEmpty else { return }
             let data = try JSONEncoder().encode(body.domains)
-            UserDefaults(suiteName: "group.com.remainfaithful.app")?.set(data, forKey: "serverDomainBlocklist")
+            UserDefaults(suiteName: "\(SessionShield.appGroupID)")?.set(data, forKey: "serverDomainBlocklist")
         } catch {
             return
         }
