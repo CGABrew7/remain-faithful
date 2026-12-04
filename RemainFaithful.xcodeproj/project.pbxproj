@@ -1223,7 +1223,7 @@
 				INFOPLIST_FILE = RemainFaithfulShieldAction/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.5;
-				PRODUCT_BUNDLE_IDENTIFIER = com.remainfaithful.app.ShieldAction;
+				PRODUCT_BUNDLE_IDENTIFIER = com.remainfaithful.app.shieldaction;
 				PRODUCT_NAME = RemainFaithfulShieldAction;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1244,7 +1244,7 @@
 				INFOPLIST_FILE = RemainFaithfulShieldAction/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 1.0.5;
-				PRODUCT_BUNDLE_IDENTIFIER = com.remainfaithful.app.ShieldAction;
+				PRODUCT_BUNDLE_IDENTIFIER = com.remainfaithful.app.shieldaction;
 				PRODUCT_NAME = RemainFaithfulShieldAction;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

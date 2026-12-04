@@ -9,6 +9,7 @@ enum SessionShield {
     static let broadcastExtensionID = "com.remainfaithful.app.screenshare"
     static let deviceActivityExtensionID = "com.remainfaithful.app.activitymonitor"
     static let shieldConfigExtensionID = "com.remainfaithful.app.shieldconfig"
+    static let shieldActionExtensionID = "com.remainfaithful.app.shieldaction"
     /// Existing storage key. The shield reads the same flag.
     static let enabledKey = "appLockoutEnabled"
     static let broadcastingKey = "isBroadcasting"
