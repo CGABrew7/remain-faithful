@@ -52,7 +52,7 @@ This file is the paste-ready App Store Connect package plus the steps only Jeff 
    Add Jeff + 1–2 partners as internal testers. Walk the protection checklist below on a real iPhone before submitting.
 
 5. **Confirm Woodfield Stripe account name**  
-   Open any Payment Link. The Stripe Checkout header must show the Woodfield Foundation legal name, not a personal name. Receipts that will be called tax-deductible must show the 501(c)(3) legal name + EIN.
+   Open any Payment Link. The Stripe Checkout header must show Woodfield Foundation, Inc. Receipts that will be called tax-deductible must show the 501(c)(3) legal name and EIN.
 
 6. **Paste listing copy** from this file into App Store Connect (name, subtitle, description, keywords, what’s new, review notes, privacy nutrition).
 
@@ -107,6 +107,8 @@ PROTECTION THAT HOLDS
 FREE FOREVER
 
 No subscription. No premium tier. No ads.
+
+Remain Faithful is free, and supported by gifts to Woodfield Foundation, Inc.
 
 Remain Faithful is for adults 18+. It is a covenant tool, not surveillance, and not a substitute for pastoral care or counseling.
 

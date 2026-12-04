@@ -21,7 +21,7 @@ const faqSchema = {
       name: 'Why is Remain Faithful free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Remain Faithful is funded by voluntary donations through the Woodfield Foundation, a registered 501(c)(3) nonprofit. The founder believes no one should face a financial barrier to accountability. Donors who find the app valuable choose to support it; those who cannot afford to donate use it free of charge.',
+        text: 'Remain Faithful is funded by voluntary donations through Woodfield Foundation, Inc., a 501(c)(3) nonprofit. The founder believes no one should face a financial barrier to accountability. Donors who find the app valuable choose to support it; those who cannot afford to donate use it free of charge.',
       },
     },
     {
@@ -101,7 +101,7 @@ export default function FreeAccountabilityApp() {
           {donationsEnabled() && <section className="mb-14">
             <h2 className="font-serif text-2xl font-bold text-ink mb-5">How Remain Faithful Is Funded</h2>
             <p className="text-ink-soft leading-relaxed mb-4">
-              Remain Faithful is a project of the Woodfield Foundation, a registered 501(c)(3) nonprofit organization. Donations are tax-deductible to the extent allowed by law. The model is simple: people who find the app valuable donate voluntarily. People who cannot afford to donate use it free.
+              Remain Faithful is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit organization. Donations are tax-deductible to the extent allowed by law. The model is simple: people who find the app valuable donate voluntarily. People who cannot afford to donate use it free.
             </p>
             <div className="grid sm:grid-cols-3 gap-4 mb-6">
               {[
@@ -179,7 +179,7 @@ export default function FreeAccountabilityApp() {
             <h2 className="font-serif text-2xl font-bold text-ink mb-6">Common Questions About the Free Model</h2>
             <div className="space-y-4">
               {[
-                { q: 'Why is Remain Faithful free?', a: 'Remain Faithful is funded by voluntary donations through the Woodfield Foundation, a registered 501(c)(3) nonprofit. The founder believes no one should face a financial barrier to accountability. Donors who find the app valuable choose to support it; those who cannot afford to donate use it free of charge.' },
+                { q: 'Why is Remain Faithful free?', a: 'Remain Faithful is funded by voluntary donations through Woodfield Foundation, Inc., a 501(c)(3) nonprofit. The founder believes no one should face a financial barrier to accountability. Donors who find the app valuable choose to support it; those who cannot afford to donate use it free of charge.' },
                 { q: 'Will Remain Faithful stay free?', a: 'Yes. The commitment is indefinite. There will never be a subscription tier, a premium version, or paywalled features. The donation model is designed specifically to avoid creating financial incentives that would conflict with keeping the app free.' },
                 { q: 'How does Remain Faithful make money if it is free?', a: 'It does not make money. Remain Faithful is a nonprofit project sustained by voluntary donations. Server costs run approximately $80 per month. Donors who find the app valuable contribute to cover those costs. The founder personally funds any shortfall.' },
                 { q: 'Is there a catch?', a: 'No. No ads, no data selling, no premium upsells. The codebase is open source so anyone can verify this. The only ask is an optional voluntary donation if you find the app valuable.' },

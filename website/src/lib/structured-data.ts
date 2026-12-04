@@ -13,6 +13,7 @@ export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Remain Faithful',
+  legalName: 'Woodfield Foundation, Inc.',
   url: 'https://www.remainfaithful.com',
   description: 'Free peer accountability for Christians committed to purity. Always-on filtering, optional Deep Scan, privacy-first, open source.',
   founder: {
@@ -24,6 +25,12 @@ export const organizationSchema = {
     'https://github.com/CGABrew7/remain-faithful',
   ],
   nonprofitStatus: 'Nonprofit501c3',
+  parentOrganization: {
+    '@type': 'NGO',
+    name: 'Woodfield Foundation, Inc.',
+    legalName: 'Woodfield Foundation, Inc.',
+    nonprofitStatus: 'Nonprofit501c3',
+  },
 }
 
 export const softwareApplicationSchema = {
@@ -50,7 +57,8 @@ export const softwareApplicationSchema = {
   ],
   author: {
     '@type': 'Organization',
-    name: 'Remain Faithful',
+    name: 'Woodfield Foundation, Inc.',
+    legalName: 'Woodfield Foundation, Inc.',
   },
 }
 
@@ -188,7 +196,8 @@ export function blogPostSchema(post: {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Remain Faithful',
+      name: 'Woodfield Foundation, Inc.',
+      legalName: 'Woodfield Foundation, Inc.',
       url: 'https://www.remainfaithful.com',
     },
     mainEntityOfPage: {

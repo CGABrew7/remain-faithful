@@ -10,14 +10,14 @@
   "wailsjsdir": "frontend",
   "version": "2",
   "author": {
-    "name": "Remain Faithful",
+    "name": "Woodfield Foundation, Inc.",
     "email": "support@remainfaithful.com"
   },
   "info": {
-    "companyName": "Remain Faithful",
+    "companyName": "Woodfield Foundation, Inc.",
     "productName": "Remain Faithful",
     "productVersion": "1.0.0",
-    "copyright": "Copyright 2026 Remain Faithful",
+    "copyright": "Copyright 2026 Woodfield Foundation, Inc.",
     "comments": "Accountability between trusted friends"
   },
   "nsisType": "multiple"

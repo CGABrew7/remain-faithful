@@ -359,6 +359,10 @@ private struct CreateAccountStep: View {
                         .foregroundStyle(Color.white.opacity(0.72))
                     Link("Privacy Policy", destination: URL(string: "https://remainfaithful.com/privacy")!)
                 }
+                Text("Remain Faithful is a project of Woodfield Foundation, Inc.")
+                    .foregroundStyle(Color.white.opacity(0.72))
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 6)
             }
             .font(.footnote)
             .tint(Color.rfGold)
