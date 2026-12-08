@@ -7,7 +7,7 @@ import { COMPARE_UPDATED_ON } from '@/lib/competitor-pricing'
 
 export const metadata: Metadata = {
   title: 'Compare Remain Faithful with Other Accountability Apps',
-  description: 'Side-by-side comparisons of Remain Faithful with Covenant Eyes, Ever Accountable, and Accountable2You. Prices and features rechecked on 2026-11-10.',
+  description: `Side-by-side comparisons of Remain Faithful with Covenant Eyes, Ever Accountable, and Accountable2You. Prices and features rechecked on ${COMPARE_UPDATED_ON}.`,
   alternates: { canonical: 'https://www.remainfaithful.com/compare' },
 }
 
@@ -24,12 +24,12 @@ const pages = [
   {
     href: '/compare/covenant-eyes',
     title: 'Remain Faithful vs Covenant Eyes',
-    body: 'Free on-device accountability on iPhone, compared with Victory by Covenant Eyes. Their Victory page lists $18 a month, $198 a year, or $950 once, and Screen Accountability sends screenshots to an ally.',
+    body: 'Free on-device accountability on iPhone, compared with Victory by Covenant Eyes. Their Victory page lists $19 a month, $209 a year, or $950 once, and Screen Accountability sends screenshots to an ally.',
   },
   {
     href: '/compare/ever-accountable',
     title: 'Remain Faithful vs Ever Accountable',
-    body: 'Their plans page lists $14.99 a month or $129 a year for one reporting user. Partners are described as receiving browsing history, and the device table includes Screenshot Accountability.',
+    body: 'Their plans page lists $14.99 a month or $129 a year for one reporting user. A Lifetime card at $799 once is in the page source and shows only in the lifetime test. Partners are described as receiving browsing history, and the device table includes Screenshot Accountability.',
   },
   {
     href: '/compare/accountable2you',
@@ -54,7 +54,7 @@ export default function CompareIndexPage() {
               Compare Remain Faithful
             </h1>
             <p className="text-ink-soft text-lg leading-relaxed text-pretty">
-              Remain Faithful is free on iPhone. Optional Deep Scan classifies on the phone, and screenshots stay on the device. The pages below compare that with three paid accountability products. Prices and features were rechecked on their public sites on {COMPARE_UPDATED_ON}.
+              Remain Faithful is free on iPhone. The current app is version 1.0.5 (build 148), a project of Woodfield Foundation, Inc. Optional Session Shield holds chosen apps until you start Deep Scan. Optional Deep Scan classifies on the phone, and screenshots stay on the device. Check-ins run on the phone, and a voice note you record stays on the phone. The pages below compare that with three paid accountability products. Prices and features were rechecked on their public sites on {COMPARE_UPDATED_ON}.
             </p>
           </div>
 
