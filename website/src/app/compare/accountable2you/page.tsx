@@ -2,21 +2,21 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { JsonLd } from '@/components/JsonLd'
 import { comparisonSchema } from '@/lib/structured-data'
-import { COMPARE_PRICING_NOTE } from '@/lib/competitor-pricing'
+import { COMPARE_PRICING_NOTE, COMPARE_UPDATED_ON } from '@/lib/competitor-pricing'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { UpdatedStamp } from '@/components/UpdatedStamp'
 import { CheckedSources, WhatRemainFaithfulDoes } from '../what-rf-does'
 
 export const metadata: Metadata = {
   title: 'Remain Faithful vs Accountable2You: Direct Comparison (2026)',
-  description: 'Remain Faithful is free on iPhone and does not send browsing history or screenshots to a partner. Accountable2You lists Personal at $11/month and Family at $16/month. Rechecked 2026-11-10.',
+  description: `Remain Faithful is free on iPhone. Screenshots and browsing history stay on the phone. Accountable2You lists Personal at $11/month and Family at $16/month. Rechecked ${COMPARE_UPDATED_ON}.`,
   alternates: { canonical: 'https://www.remainfaithful.com/compare/accountable2you' },
 }
 
 const faqs = [
   {
     q: 'What is the main difference?',
-    a: 'Remain Faithful is free on iPhone. It blocks apps you choose, and optional Deep Scan classifies on the phone. A partner gets a short summary, not a screenshot, a page title, or a browsing history. Accountable2You’s pricing page lists Personal at $11 a month or $121 a year, and Family at $16 a month or $176 a year. They say they do not capture screenshots. They do report browsing history, including Incognito, and full web page titles.',
+    a: 'Remain Faithful is free on iPhone. It blocks apps you choose. Optional Session Shield holds those apps until you start Deep Scan, and optional Deep Scan classifies on the phone. A partner gets a fixed summary. Screenshots, page titles, and browsing history stay off that report. Accountable2You’s pricing page lists Personal at $11 a month or $121 a year, and Family at $16 a month or $176 a year. They say they do not capture screenshots. They do report browsing history, including Incognito, and full web page titles.',
   },
   {
     q: 'Does Accountable2You block websites?',
@@ -24,11 +24,11 @@ const faqs = [
   },
   {
     q: 'Can I switch from Accountable2You to Remain Faithful?',
-    a: 'You can set up Remain Faithful on an iPhone running iOS 17 or later and invite your partners. Remain Faithful’s current app is iPhone only. Accountable2You’s iOS page covers iPhone and iPad, and the site also lists Windows, Mac, Android, Chromebook, and Linux. Their public pages checked on 2026-11-10 do not describe a required VPN-profile removal step. End the Accountable2You plan from their own account.',
+    a: `You can set up Remain Faithful on an iPhone running iOS 17 or later and invite your partners. Remain Faithful’s current app is iPhone only. Accountable2You’s iOS page covers iPhone and iPad, and the site also lists Windows, Mac, Android, Chromebook, and Linux. Their public pages checked on ${COMPARE_UPDATED_ON} do not describe a required VPN-profile removal step. End the Accountable2You plan from their own account.`,
   },
   {
     q: 'Does Remain Faithful send web page titles the way Accountable2You does?',
-    a: 'No. Remain Faithful does not log or transmit web page titles or browsing history. A partner can receive time, category, severity, and a short summary. The privacy page says that summary does not name the app. Accountable2You’s features page says reports include full web page titles, and that Incognito and private browsing are visible to partners.',
+    a: 'Remain Faithful keeps web page titles and browsing history on the phone. A partner can receive time, category, severity, a confidence level when Deep Scan sends one, and a fixed summary or a check-in note you write. Those fixed summaries do not name the app. The privacy page lists the fields. Accountable2You’s features page says reports include full web page titles, and that Incognito and private browsing are visible to partners.',
   },
 ]
 
@@ -46,10 +46,10 @@ const rows = [
   ['Price', 'Free. No subscription.', 'Personal: $11/month or $121/year ($10.08/month, billed annually). Family: $16/month or $176/year ($14.67/month, billed annually).'],
   ['Who that covers', 'You, plus the partners you invite. A group holds up to 12.', 'Personal: up to 6 active installs and unlimited partners. Family: up to 20 active installs, parent and child accounts, and time-monitoring alerts.'],
   ['Devices', 'iPhone (iOS 17+)', 'iOS page: iPhone and iPad. Site list: Windows, Mac, Android, iOS (iPhone), Chromebook, and Linux.'],
-  ['How it watches', 'Apple Family Controls for apps and categories you choose. Optional Deep Scan classifies on the phone. No VPN.', 'iOS page: VPN technology records browser activity in Safari, Chrome, or any browser. They say iOS cannot reliably monitor activity inside non-browser apps.'],
-  ['Browsing history and page titles', 'Not sent. Not collected.', 'Yes. Browsing history, including Incognito, and full web page titles. Features page: stored 15 days, with export after that.'],
-  ['Screenshots', 'Never leave the phone.', 'Their pricing FAQ says they do not capture screenshots.'],
-  ['What a partner receives', 'Time, category, severity, and a short summary. Not a page title.', 'Activity reports and alerts. You can set full reports, alerts only, or specific devices.'],
+  ['How it watches', 'Apple Family Controls for apps and categories you choose. Optional Session Shield keeps those apps shielded until you start Deep Scan. Optional Deep Scan classifies on the phone. No VPN.', 'iOS page: VPN technology records browser activity in Safari, Chrome, or any browser. They say iOS cannot reliably monitor activity inside non-browser apps.'],
+  ['Browsing history and page titles', 'Not collected, stored, or transmitted.', 'Yes. Browsing history, including Incognito, and full web page titles. Features page: stored 15 days, with export after that.'],
+  ['Screenshots', 'Stay on the phone.', 'Their pricing FAQ says they do not capture screenshots.'],
+  ['What a partner receives', 'Time, category, severity, a confidence level when Deep Scan sends one, and a fixed summary. Page titles stay off that report.', 'Activity reports and alerts. You can set full reports, alerts only, or specific devices.'],
   ['Blocking', 'Chosen apps and categories, with Apple’s Screen Time shield.', 'Pricing FAQ: they do not block websites or filter content.'],
   ['Source you can read', 'iOS app, backend, and website on GitHub.', 'Not published as open source on the pricing, features, or iOS pages.'],
 ]
@@ -119,7 +119,7 @@ export default function Accountable2YouCompare() {
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
                 <h3 className="font-semibold text-ink mb-2">Personal, Family, and the other plans</h3>
                 <p className="text-sm text-ink-soft leading-relaxed">
-                  The individual pricing page offers a 10-day free trial. Annual cards say GET 1 MONTH FREE. Personal is $11 per month or $121 per year, shown as $10.08 per month billed annually, with up to 6 active installs and unlimited partners. Family is $16 per month or $176 per year, shown as $14.67 per month billed annually, with up to 20 active installs, parent and child accounts, and time-monitoring alerts. The same site lists more plans. The business page lists an organization plan at $50 per month plus $2 per active installation per month, and says the $50 base fee does not include installs. The ministry page lists Foundation at 25 credits for $155 per month, Launch at 40 credits for $240, Growth at 60 credits for $345, and Impact at 100 credits for $550. A personal account uses 1 credit and up to 6 devices. A family account uses 2 credits and up to 20 devices. The school page does not list a price.
+                  The individual pricing page offers a 10-day free trial. Annual cards say GET 1 MONTH FREE. The page does not show an end date for that line. Personal is $11 per month or $121 per year, shown as $10.08 per month billed annually, with up to 6 active installs and unlimited partners. Family is $16 per month or $176 per year, shown as $14.67 per month billed annually, with up to 20 active installs, parent and child accounts, and time-monitoring alerts. The same site lists more plans. The business page lists an organization plan at $50 per month plus $2 per active installation per month, and says the $50 base fee does not include installs. The ministry page lists Foundation at 25 credits for $155 per month ($6.20 per credit), Launch at 40 credits for $240 ($6.00 per credit), Growth at 60 credits for $345 ($5.75 per credit), and Impact at 100 credits for $550 ($5.50 per credit). A personal account uses 1 credit and up to 6 devices. A family account uses 2 credits and up to 20 devices. The school page does not list a price. It includes the line “No sharing URLs or screenshots.”
                 </p>
               </article>
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
@@ -131,7 +131,7 @@ export default function Accountable2YouCompare() {
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
                 <h3 className="font-semibold text-ink mb-2">iPhone, in their words</h3>
                 <p className="text-sm text-ink-soft leading-relaxed">
-                  The iOS page says VPN technology records internet activity in Safari, Chrome, or any browser, and shows the title of each web page. It says that, because of iOS limits, they cannot reliably monitor activity inside non-browser apps, including Facebook, Instagram, and TikTok. Alerts on that page are Reports app notifications and email. The monitoring table marks iOS app usage as limited, YouTube as limited, and social media as in the browser only. Calls and texts are not marked for iOS on that table.
+                  The iOS page says VPN technology records internet activity in Safari, Chrome, or any browser, and shows the title of each web page. It says that, because of iOS limits, they cannot reliably monitor activity inside non-browser apps, including Facebook, Instagram, and TikTok. Alerts on that page are Reports app notifications and email. The monitoring table marks iOS app usage as limited, YouTube as limited, and social media as in the browser only. The calls and texts cell for iOS is a dash. The note says call and text monitoring on Android requires an enhanced app from support.
                 </p>
               </article>
             </div>
@@ -159,8 +159,8 @@ export default function Accountable2YouCompare() {
                 <ul className="space-y-2">
                   {[
                     'You are on iPhone and want on-device classification at no cost',
-                    'You do not want browsing history or page titles sent to a partner',
-                    'You do not want screenshots sent to a partner',
+                    'You want Session Shield, optional Deep Scan, and check-ins on the phone',
+                    'You want browsing history, page titles, and screenshots to stay on the phone',
                     'You want to read the source',
                     'You want a group of up to 12 people included',
                   ].map((item) => (

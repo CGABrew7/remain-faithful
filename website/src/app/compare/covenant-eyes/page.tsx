@@ -2,21 +2,21 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { JsonLd } from '@/components/JsonLd'
 import { comparisonSchema } from '@/lib/structured-data'
-import { COMPARE_PRICING_NOTE } from '@/lib/competitor-pricing'
+import { COMPARE_PRICING_NOTE, COMPARE_UPDATED_ON } from '@/lib/competitor-pricing'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { UpdatedStamp } from '@/components/UpdatedStamp'
 import { CheckedSources, WhatRemainFaithfulDoes } from '../what-rf-does'
 
 export const metadata: Metadata = {
   title: 'Remain Faithful vs Covenant Eyes: Direct Comparison (2026)',
-  description: 'Remain Faithful is free on iPhone and keeps screenshots on the device. Covenant Eyes Victory lists $18/month, $198/year, or $950 once, and sends screenshots to an ally. Rechecked 2026-11-10.',
+  description: `Remain Faithful is free on iPhone and keeps screenshots on the device. Covenant Eyes Victory lists $19/month, $209/year, or $950 once, and sends screenshots to an ally. Rechecked ${COMPARE_UPDATED_ON}.`,
   alternates: { canonical: 'https://www.remainfaithful.com/compare/covenant-eyes' },
 }
 
 const faqs = [
   {
     q: 'What is the main difference?',
-    a: 'Remain Faithful is free on iPhone. You choose a partner or a group. It can block apps you pick, and optional Deep Scan classifies on the phone. Screenshots stay on the device. Covenant Eyes, on its Victory page, lists $18 a month, $198 a year, or $950 once, and Screen Accountability sends screenshots to an ally. On iPhone, those screenshots are listed for Safari only.',
+    a: 'Remain Faithful is free on iPhone. You choose a partner or a group. It can block apps you pick. Optional Session Shield holds those apps until you start Deep Scan, and optional Deep Scan classifies on the phone. Screenshots stay on the device. Covenant Eyes, on its Victory page, lists $19 a month, $209 a year, or $950 once, and Screen Accountability sends screenshots to an ally. On iPhone, those screenshots are listed for Safari only.',
   },
   {
     q: 'Can I switch from Covenant Eyes to Remain Faithful?',
@@ -39,11 +39,11 @@ const pageFaqSchema = {
 }
 
 const rows = [
-  ['Price', 'Free. No subscription.', '$18/month, $198/year, or $950 once, on the Victory page web checkout'],
+  ['Price', 'Free. No subscription.', '$19/month, $209/year, or $950 once, on the Victory page web checkout'],
   ['Who that covers', 'You, plus the partners you invite. A group holds up to 12.', 'Unlimited devices for up to 10 users in a family. Allies install the Victory app free.'],
   ['Devices', 'iPhone (iOS 17+)', 'iOS 15.1+, Mac 11+, Android 11+, Windows 10+. Not Chromebooks, Kindle devices and tablets, Smart TVs, VR headsets, or Linux.'],
-  ['How it watches', 'Apple Family Controls for apps and categories you choose. Optional Deep Scan classifies on the phone.', 'Screen Accountability sends screenshots to an ally. On iOS, screenshots are listed for Safari only. The same iOS list also says it reviews, reports, and blocks explicit domains across apps.'],
-  ['What a partner receives', 'Time, category, severity, and a short summary. Not a screenshot. The summary does not name the app.', 'Screenshots. Under the heading "Confident Security," the Victory page says, "Screenshots are blurred, distorted, and encrypted with AES 256-bit security." The page does not say how long those images are kept.'],
+  ['How it watches', 'Apple Family Controls for apps and categories you choose. Optional Session Shield keeps those apps shielded until you start Deep Scan. Optional Deep Scan classifies on the phone.', 'Screen Accountability sends screenshots to an ally. On iOS, screenshots are listed for Safari only. The same iOS list also says it reviews, reports, and blocks explicit domains across apps.'],
+  ['What a partner receives', 'Time, category, severity, a confidence level when Deep Scan sends one, and a fixed summary. Not a screenshot. The summary does not name the app.', 'Screenshots sent to an ally. The Victory page does not say how long those images are kept.'],
   ['Blocking', 'Chosen apps and categories, with Apple’s Screen Time shield. You can open Remain Faithful from the shield and tap Tell my partner.', 'Explicit domains, plus custom block and allow lists. On iOS they say to add Screen Time limits and app restrictions.'],
   ['Source you can read', 'iOS app, backend, and website on GitHub.', 'Not published as open source on the Victory page.'],
 ]
@@ -113,7 +113,7 @@ export default function CovenantEyesCompare() {
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
                 <h3 className="font-semibold text-ink mb-2">Price, trial, and guarantee</h3>
                 <p className="text-sm text-ink-soft leading-relaxed">
-                  The Victory page lists $18 per month, $198 per year, and a $950 one-time lifetime payment. Monthly and yearly show 7 days free. A 30-day money-back line sits under the prices. Its tooltip says to cancel within the first 30 days and request a refund, and that in-app purchases and reactivated accounts are not eligible. These are the web checkout amounts. This page does not add a separate in-app price.
+                  The Victory page lists $19 per month, $209 per year, and a $950 one-time lifetime payment. The yearly card is marked One Month Free. The lifetime card is marked Best Value. The monthly and yearly buttons say Try Victory Free. The page structured data also lists a 7-Day Free Trial offer at $0, and the visible buttons do not say 7 days. This page keeps those as separate statements. A 30-day money-back line sits under the prices. Its tooltip says to cancel within the first 30 days and request a refund, and that in-app purchases and reactivated accounts are not eligible. The page does not show an end date for One Month Free. These are the web checkout amounts. This page does not add a separate in-app price.
                 </p>
               </article>
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
@@ -125,7 +125,7 @@ export default function CovenantEyesCompare() {
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
                 <h3 className="font-semibold text-ink mb-2">Screenshots and devices</h3>
                 <p className="text-sm text-ink-soft leading-relaxed">
-                  Screen Accountability takes screenshots and sends them to an ally on iOS, Mac, Android, and Windows. On iOS, the screenshot line says Safari only. The same iOS list says it reviews, reports, and blocks explicit domain activity across apps, with a custom block and allow list, and tells people to couple that with Screen Time limits and app restrictions. Mac, Android, and Windows list screenshots, explicit-domain blocking, and custom block and allow lists. Under the heading &quot;Confident Security,&quot; the Victory page says, &quot;Screenshots are blurred, distorted, and encrypted with AES 256-bit security.&quot; The Victory page does not say when those images are deleted. Allies install Victory for free. The page says blocking and Screen Accountability are not provided on Chromebooks, Kindle devices and tablets, Smart TVs, VR headsets, or Linux.
+                  Screen Accountability takes screenshots and sends them to an ally on iOS, Mac, Android, and Windows. On iOS, the screenshot line says Safari only. The same iOS list says it reviews, reports, and blocks explicit domain activity across apps, with a custom block and allow list, and tells people to couple that with Screen Time limits and app restrictions. Mac, Android, and Windows list screenshots, explicit-domain blocking, and custom block and allow lists. The Victory page does not say when those images are deleted. Allies install Victory for free. The page says blocking and Screen Accountability are not provided on Chromebooks, Kindle devices and tablets, Smart TVs, VR headsets, or Linux.
                 </p>
               </article>
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
@@ -160,8 +160,9 @@ export default function CovenantEyesCompare() {
                 <ul className="space-y-2">
                   {[
                     'You are on iPhone and want protection with no subscription',
+                    'You want Session Shield, optional Deep Scan, and check-ins on the phone',
                     'You want screenshots to stay on the phone',
-                    'You want a partner alert, not an image of the screen',
+                    'You want a partner alert that is a summary, with the screenshot staying on the phone',
                     'You want to read the iOS app, backend, and website source',
                     'You want a group of up to 12 people included',
                   ].map((item) => (
