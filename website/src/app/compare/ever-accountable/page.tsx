@@ -2,25 +2,25 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { JsonLd } from '@/components/JsonLd'
 import { comparisonSchema } from '@/lib/structured-data'
-import { COMPARE_PRICING_NOTE } from '@/lib/competitor-pricing'
+import { COMPARE_PRICING_NOTE, COMPARE_UPDATED_ON } from '@/lib/competitor-pricing'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { UpdatedStamp } from '@/components/UpdatedStamp'
 import { CheckedSources, WhatRemainFaithfulDoes } from '../what-rf-does'
 
 export const metadata: Metadata = {
   title: 'Remain Faithful vs Ever Accountable: Direct Comparison (2026)',
-  description: 'Remain Faithful is free on iPhone and keeps screenshots on the device. Ever Accountable lists $14.99/month or $129/year for one reporting user. Rechecked 2026-11-10.',
+  description: `Remain Faithful is free on iPhone and keeps screenshots on the device. Ever Accountable lists $14.99/month or $129/year for one reporting user, and a $799 lifetime card in a page test. Rechecked ${COMPARE_UPDATED_ON}.`,
   alternates: { canonical: 'https://www.remainfaithful.com/compare/ever-accountable' },
 }
 
 const faqs = [
   {
     q: 'What is the main difference?',
-    a: 'Remain Faithful is free on iPhone. Optional Deep Scan classifies on the phone, and screenshots stay on the device. A partner gets a short summary, not a screenshot and not a browsing history. Ever Accountable’s plans page lists $14.99 a month or $129 a year for one reporting user. Their how-it-works page says partners have access to browsing history. Their plans table checks Screenshot Accountability on every platform they list. A June 6, 2026 post says an AI on the iPhone looks at the screen. Those statements describe different sharing, and this page does not merge them into one claim.',
+    a: 'Remain Faithful is free on iPhone. Optional Session Shield holds chosen apps until you start Deep Scan. Optional Deep Scan classifies on the phone, and screenshots stay on the device. A partner gets a fixed summary. Screenshots and browsing history stay off that report. Ever Accountable’s plans page lists $14.99 a month or $129 a year for one reporting user. The same page includes a Lifetime card at $799 once that shows only in the lifetime test. Their how-it-works page says partners have access to browsing history. Their plans table checks Screenshot Accountability on every platform they list. A June 6, 2026 post says an AI on the iPhone looks at the screen. Those statements describe different sharing, and this page keeps them separate.',
   },
   {
     q: 'Does Ever Accountable also classify on the iPhone?',
-    a: 'Their June 6, 2026 post says they use the iPhone’s screen-recording feature, not to make a video anyone watches, but so an AI on the phone can look at the screen. Their iOS explainer says App Unlock uses an AI to watch the screen for sexualized content, and that it is not recording a video. Their plans table still checks Screenshot Accountability for iPhone and iPad. Their how-it-works page still says partners have browsing history. Remain Faithful is free, does not transmit screenshots, and publishes the iOS app, backend, and website source.',
+    a: 'Their June 6, 2026 post says they use the iPhone’s screen-recording feature so an AI on the phone can look at the screen, and that it is not a video anyone watches. Their iOS explainer says App Unlock uses an AI to watch the screen for sexualized content, and that it is not recording a video. The founder note on that page says a partner can see when something sexualized shows up. Their plans table still checks Screenshot Accountability for iPhone and iPad. Their how-it-works page still says partners have browsing history. Remain Faithful is free, keeps screenshots on the phone, and publishes the iOS app, backend, and website source.',
   },
   {
     q: 'Can I switch from Ever Accountable to Remain Faithful?',
@@ -39,13 +39,13 @@ const pageFaqSchema = {
 }
 
 const rows = [
-  ['Price', 'Free. No subscription.', '$14.99/month or $129/year. The annual card says $10.75/month and a 28% discount.'],
-  ['Who that covers', 'You, plus the partners you invite. A group holds up to 12.', 'The plan card says one reporting user, unlimited monitored devices, and unlimited accountability partners.'],
+  ['Price', 'Free. No subscription.', '$14.99/month or $129/year on the default view. The annual card says $10.75/month and a 28% discount. A Lifetime card at $799 once is in the page source and shows only in the lifetime test.'],
+  ['Who that covers', 'You, plus the partners you invite. A group holds up to 12.', 'The plan card says one reporting user, unlimited monitored devices, and unlimited accountability partners. The lifetime card uses the same one-reporting-user line.'],
   ['Devices', 'iPhone (iOS 17+)', 'Plans table: Android, iPhone/iPad, Windows, Mac, ChromeOS, and Kindle. The FAQ also names Chromebook.'],
-  ['How it watches', 'Apple Family Controls for apps and categories you choose. Optional Deep Scan classifies on the phone.', 'How-it-works says partners have browsing history. The plans table checks Screenshot Accountability on each listed platform. A June 6, 2026 post describes on-phone AI for iPhone.'],
-  ['What a partner receives', 'Time, category, severity, and a short summary. Not a screenshot and not a browsing history.', 'How-it-works says partners see blacklisted or questionable content and have browsing history. The plans table checks Screenshot Accountability. The June 6 post says the iPhone AI is not a video anyone watches.'],
-  ['Blocking', 'Chosen apps and categories, with Apple’s Screen Time shield.', 'Plans table: checked for Android, iPhone/iPad, and Mac. Not checked for Windows, ChromeOS, or Kindle. Their FAQ says filtering on Android and iOS can be turned on at no extra charge, and that blocking is off by default.'],
-  ['Coaching', 'No coached plan. Peer accountability.', 'Optional. Essential is $99/month. Premium is $197/month.'],
+  ['How it watches', 'Apple Family Controls for apps and categories you choose. Optional Session Shield keeps those apps shielded until you start Deep Scan. Optional Deep Scan classifies on the phone.', 'How-it-works says partners have browsing history. The plans table checks Screenshot Accountability on each listed platform. A June 6, 2026 post describes on-phone AI for iPhone.'],
+  ['What a partner receives', 'Time, category, severity, a confidence level when Deep Scan sends one, and a fixed summary. Screenshots and browsing history stay off that report.', 'How-it-works says partners see blacklisted or questionable content and have browsing history. The plans table checks Screenshot Accountability. The June 6 post says the iPhone AI is not a video anyone watches.'],
+  ['Blocking', 'Chosen apps and categories, with Apple’s Screen Time shield. Optional Session Shield holds those apps until Deep Scan is running.', 'Plans table: checked for Android, iPhone/iPad, and Mac. Not checked for Windows, ChromeOS, or Kindle. Their FAQ says filtering on Android and iOS can be turned on at no extra charge, and that blocking is off by default.'],
+  ['Coaching', 'Check-ins on the phone, and a voice note that stays on the phone. No paid coaching plan.', 'Optional. Essential is $99/month. Premium is $197/month.'],
   ['Source you can read', 'iOS app, backend, and website on GitHub.', 'Not published as open source on the plans or how-it-works pages.'],
 ]
 
@@ -114,19 +114,19 @@ export default function EverAccountableCompare() {
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
                 <h3 className="font-semibold text-ink mb-2">Price, trial, and coaching</h3>
                 <p className="text-sm text-ink-soft leading-relaxed">
-                  The plans page lists $14.99 per month or $129 per year for one reporting user. The annual card also says $10.75 per month and a 28% discount. Both cards include unlimited monitored devices, unlimited accountability partners, and text and email alerts. The buttons say a 14-day free trial. A plans FAQ says they will refund payments for up to 90 days. Coaching is separate. Essential is $99 per month: one call, 30 minutes, one weekly check-in, and a weekly report review. Premium is $197 per month: two calls, 60 minutes each, twice-weekly check-ins, a weekly report review, and priority support after relapse. The Premium card strikes through 30 minutes and shows 2 hours. It is marked Best value.
+                  The plans page lists $14.99 per month or $129 per year for one reporting user. The annual card also says $10.75 per month and a 28% discount. Both cards include unlimited monitored devices, unlimited accountability partners, and text and email alerts. Those buttons say a 14-day free trial. The page source also includes a Lifetime card at $799 once, labeled $6.65 per month over 10 years, with the same one-reporting-user line and a button that says Get Lifetime access. That card stays hidden unless the page assigns the lifetime test. The page does not show a sale end date. A plans FAQ says they will refund payments for up to 90 days. Coaching is separate. Essential is $99 per month: one call, 30 minutes, one weekly check-in, and a weekly report review. Premium is $197 per month: two calls, 60 minutes each, twice-weekly check-ins, a weekly report review, and priority support after relapse. The Premium card strikes through 30 minutes and shows 2 hours. It is marked Best value.
                 </p>
               </article>
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
                 <h3 className="font-semibold text-ink mb-2">One reporting user, and the device table</h3>
                 <p className="text-sm text-ink-soft leading-relaxed">
-                  The plan card says one reporting user. The FAQ says the subscription covers all of your devices, with no device limit, so that you and your loved ones have no reason not to be protected. This page keeps the card’s “one reporting user” as the plan definition. The table columns are Android, iPhone/iPad, Windows, Mac, ChromeOS, and Kindle. The FAQ names Android, iOS, Windows, MacOS, Chromebook, and Kindle. A footer line says 5 platforms. This page uses the named list, not the footer count. Screenshot Accountability is checked in every column. “Shares content viewed inside apps” is checked for Android, Mac, and Kindle. The iPhone/iPad cell says Most Apps. The Windows cell says Common Apps. ChromeOS is not checked for in-app content. Blocking is checked for Android, iPhone/iPad, and Mac, and not for Windows, ChromeOS, or Kindle.
+                  The plan card says one reporting user. The FAQ says the subscription covers all of your devices, with no device limit, so that you and your loved ones have no reason not to be protected. This page keeps the card’s “one reporting user” as the plan definition. The table columns are Android, iPhone/iPad, Windows, Mac, ChromeOS, and Kindle. The FAQ names Android, iOS, Windows, MacOS, Chromebook, and Kindle. A footer line says 5 platforms. This page uses the named list, not the footer count. Screenshot Accountability is checked in every column. “Shares content viewed inside apps” is checked for Android, iPhone/iPad, Windows, Mac, and Kindle. The iPhone/iPad cell also says Most Apps. The Windows cell also says Common Apps. ChromeOS is not checked for in-app content. Blocking is checked for Android, iPhone/iPad, and Mac, and not for Windows, ChromeOS, or Kindle.
                 </p>
               </article>
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
                 <h3 className="font-semibold text-ink mb-2">iPhone, in their words</h3>
                 <p className="text-sm text-ink-soft leading-relaxed">
-                  The June 6, 2026 post says they rebuilt the iPhone app four times over six years. It says protection for a social app, or a browser other than Safari, starts with a button and takes about four seconds. It says the AI uses about 1% of the battery while it is on. The iOS explainer describes three layers you choose: accountability, on-screen warnings, and optional blocking. Protected apps stay locked until App Unlock. App Unlock uses an AI to watch the screen. Taking an app off the protected list is not an instant alert. Their explainer says time in unprotected apps that are known to contain sexualized content is included in the weekly report. The plans FAQ says filtering on Android and iOS can be turned on at no extra charge, that it is off by default, and that it uses safe search and filters known porn, malware, and spyware sites. The plans page footer says 700,000+ installs. That is their figure.
+                  The June 6, 2026 post says they rebuilt the iPhone app four times over six years. It says protection for a social app, or a browser other than Safari, starts with a button and takes about four seconds. It says the AI uses about 1% of the battery while it is on. The iOS explainer describes three layers you choose: accountability, on-screen warnings, and optional blocking. Protected apps stay locked until App Unlock. App Unlock uses an AI to watch the screen. The founder note says that if something sexualized shows up, he is warned, it can be blocked, and his accountability partner can see. Taking an app off the protected list is not an instant alert. Their explainer says time in unprotected apps that are known to contain sexualized content is included in the weekly report. The plans FAQ says filtering on Android and iOS can be turned on at no extra charge, that it is off by default, and that it uses safe search and filters known porn, malware, and spyware sites. The plans page footer says 700,000+ installs. That is their figure.
                 </p>
               </article>
               <article className="p-5 rounded-sm border border-hairline bg-paper-deep">
@@ -147,7 +147,7 @@ export default function EverAccountableCompare() {
                     'You need Android, Windows, Mac, Chromebook, or Kindle today',
                     'You want the install count they publish (700,000+)',
                     'You want the optional coaching plans on their plans page',
-                    'You are ready to pay the public monthly or yearly price',
+                    'You are ready to pay the public monthly or yearly price, or the $799 lifetime card when that test is shown',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-ink-soft">
                       <svg className="flex-shrink-0 mt-0.5 text-ink-soft" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -161,7 +161,8 @@ export default function EverAccountableCompare() {
                 <ul className="space-y-2">
                   {[
                     'You are on iPhone and want protection with no subscription',
-                    'You want screenshots and browsing history to stay off the partner report',
+                    'You want Session Shield, optional Deep Scan, and check-ins on the phone',
+                    'You want the partner report to be a summary, with screenshots and browsing history staying on the phone',
                     'You want to read the source',
                     'You want a group of up to 12 people included',
                   ].map((item) => (

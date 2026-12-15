@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { COMPARE_UPDATED_ON } from '@/lib/competitor-pricing'
 import { SITE_ORIGIN } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -24,10 +25,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/blog/on-device-privacy-explained`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/blog/covenant-model`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/blog/mens-ministry-accountability`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 },
-    { url: `${baseUrl}/compare`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${baseUrl}/compare/covenant-eyes`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${baseUrl}/compare/ever-accountable`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 },
-    { url: `${baseUrl}/compare/accountable2you`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${baseUrl}/compare`, lastModified: COMPARE_UPDATED_ON, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${baseUrl}/compare/covenant-eyes`, lastModified: COMPARE_UPDATED_ON, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${baseUrl}/compare/ever-accountable`, lastModified: COMPARE_UPDATED_ON, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${baseUrl}/compare/accountable2you`, lastModified: COMPARE_UPDATED_ON, changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${baseUrl}/free-accountability-app`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${baseUrl}/christian-accountability-app`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${baseUrl}/church-accountability`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
