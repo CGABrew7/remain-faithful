@@ -1,5 +1,5 @@
 /** Visible stamp for the compare pages. Re-verified against public competitor sites on this date. */
-export const COMPARE_UPDATED_ON = '2026-12-08'
+export const COMPARE_UPDATED_ON = '2026-12-15'
 
 /** Price footnote for the three compare pages. Other marketing pages keep COMPETITOR_PRICING_NOTE. */
 export const COMPARE_PRICING_NOTE =
