@@ -84,7 +84,7 @@ struct ScreenTimeMonitoringView: View {
                 } label: {
                     Text(fcManager.authorizationStatus == .denied
                          ? "Open Screen Time Settings"
-                         : "Enable Screen Time Access")
+                         : PermissionPromptCopy.continueButton)
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(Color.rfGold)
                         .frame(maxWidth: .infinity)
