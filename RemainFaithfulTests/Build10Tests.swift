@@ -42,7 +42,28 @@ final class Build10Tests: XCTestCase {
                 deepScanOn: false,
                 extensionSignedOut: false
             ).actionTitle,
-            "Allow Screen Time"
+            "Continue"
+        )
+        XCTAssertEqual(PermissionPromptCopy.continueButton, "Continue")
+        XCTAssertFalse(PermissionPromptCopy.homeDetail.localizedCaseInsensitiveContains("allow"))
+        XCTAssertFalse(PermissionPromptCopy.finishDetail.localizedCaseInsensitiveContains("allow"))
+    }
+
+    func testPrePermissionCopyStaysNeutral() {
+        let copy = PermissionPromptCopy.reviewed.joined(separator: " ")
+        XCTAssertEqual(PermissionPromptCopy.continueButton, "Continue")
+        XCTAssertEqual(PermissionPromptCopy.screenTimeTitle, "Screen Time")
+        XCTAssertTrue(PermissionPromptCopy.screenTimeBody.contains("Alerts and Blocking"))
+        XCTAssertTrue(PermissionPromptCopy.screenTimeBody.contains("Screen Time"))
+        XCTAssertFalse(copy.localizedCaseInsensitiveContains("allow"))
+        XCTAssertFalse(copy.localizedCaseInsensitiveContains("enable"))
+        XCTAssertFalse(copy.localizedCaseInsensitiveContains("grant"))
+        XCTAssertFalse(copy.localizedCaseInsensitiveContains("turn on"))
+        XCTAssertFalse(copy.contains("—"))
+        XCTAssertFalse(copy.contains("–"))
+        XCTAssertEqual(
+            FinishSetupCopy.detail(kind: .needsPermission),
+            PermissionPromptCopy.finishDetail
         )
     }
 

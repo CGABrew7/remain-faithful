@@ -665,12 +665,12 @@ private struct MonitoringSetupStep: View {
 
                 stepHeader(
                     lead: "Alerts, Blocking, and Session Shield.",
-                    title: "Allow Screen Time",
+                    title: PermissionPromptCopy.screenTimeTitle,
                     subtitle: "Two things to set up now: Alerts and Blocking."
                 )
                 .padding(.bottom, 20)
 
-                Text("Remain Faithful needs Apple's Screen Time permission so Alerts and Blocking can use the apps you choose. If you skip this, monitoring stays off. You can turn it on later in Settings.")
+                Text(PermissionPromptCopy.screenTimeBody)
                     .font(.subheadline)
                     .foregroundStyle(Color.white.opacity(0.78))
                     .multilineTextAlignment(.leading)
@@ -695,7 +695,7 @@ private struct MonitoringSetupStep: View {
 
                 if !fcManager.authorizationStatus.isMonitoringAllowed {
                     RFButton(
-                        title: didRequestScreenTime ? "Waiting for permission…" : "Allow Screen Time",
+                        title: didRequestScreenTime ? PermissionPromptCopy.waiting : PermissionPromptCopy.continueButton,
                         isLoading: didRequestScreenTime
                     ) {
                         didRequestScreenTime = true
@@ -716,11 +716,11 @@ private struct MonitoringSetupStep: View {
                             Text("Monitoring stays off")
                                 .font(.headline)
                                 .foregroundStyle(.white)
-                            Text("Without Screen Time, Alerts and Blocking cannot run. Your partner will not hear about the apps you choose until you allow it.")
+                            Text(PermissionPromptCopy.leaveOffDetail)
                                 .font(.subheadline)
                                 .foregroundStyle(Color.white.opacity(0.88))
                                 .fixedSize(horizontal: false, vertical: true)
-                            RFButton(title: "Allow Screen Time") {
+                            RFButton(title: PermissionPromptCopy.continueButton) {
                                 didRequestScreenTime = true
                                 Task {
                                     await fcManager.requestAuthorization()
@@ -950,7 +950,7 @@ private struct AppPickerStep: View {
                 if fcManager.authorizationStatus.isMonitoringAllowed {
                     RFButton(title: "Choose apps") { showingPicker = true }
                     RFButton(
-                        title: selectedCount == 0 ? "Save selected apps" : "Turn on Alerts",
+                        title: selectedCount == 0 ? "Save selected apps" : PermissionPromptCopy.continueButton,
                         isEnabled: selectedCount > 0
                     ) {
                         selection.selectionDidChange()
@@ -958,10 +958,10 @@ private struct AppPickerStep: View {
                         NotificationService.shared.requestPermission(then: onContinue)
                     }
                 } else {
-                    Text("Screen Time access is still off, so the app list cannot open. Monitoring stays off until you allow it.")
+                    Text(PermissionPromptCopy.pickerDetail)
                         .font(.subheadline)
                         .foregroundStyle(Color.white.opacity(0.78))
-                    RFButton(title: "Allow Screen Time") {
+                    RFButton(title: PermissionPromptCopy.continueButton) {
                         Task { await fcManager.requestAuthorization() }
                     }
                 }

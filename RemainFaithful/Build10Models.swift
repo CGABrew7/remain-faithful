@@ -5,6 +5,26 @@ import Foundation
 // The home card is a composite of what is actually true. Deep Scan is a subtitle.
 // "Monitoring Paused" is never used while Alerts or Blocking are on.
 
+// Screens shown before an iOS permission dialog keep a neutral button.
+// The system dialog is where the person decides.
+enum PermissionPromptCopy {
+    static let continueButton = "Continue"
+    static let screenTimeTitle = "Screen Time"
+    static let screenTimeBody = "Apple Screen Time lets Alerts and Blocking use the apps you choose. If you skip this step, monitoring stays off. You can set this up later in Settings."
+    static let waiting = "Waiting for permission…"
+    static let leaveOffDetail = "Without Screen Time, Alerts and Blocking stay off."
+    static let pickerDetail = "Screen Time access is still off, so the app list cannot open. Monitoring stays off while Screen Time is off."
+    static let homeDetail = "Screen Time access is off. Alerts and Blocking stay off until Screen Time is on."
+    static let finishDetail = "Screen Time is still off. Alerts and Blocking can help once Screen Time is on."
+
+    static var reviewed: [String] {
+        [
+            continueButton, screenTimeTitle, screenTimeBody, waiting,
+            leaveOffDetail, pickerDetail, homeDetail, finishDetail,
+        ]
+    }
+}
+
 enum MonitoringKind: Equatable {
     case needsPermission
     case noApps
@@ -36,9 +56,9 @@ struct MonitoringPresentation: Equatable {
             return MonitoringPresentation(
                 kind: .needsPermission,
                 title: "Setup needed",
-                detail: "Screen Time access is off. Alerts and Blocking stay off until you allow it.",
+                detail: PermissionPromptCopy.homeDetail,
                 deepScanLine: deepScan,
-                actionTitle: "Allow Screen Time",
+                actionTitle: PermissionPromptCopy.continueButton,
                 coreIsOn: false
             )
         }
@@ -476,7 +496,7 @@ enum FinishSetupCopy {
     static func detail(kind: MonitoringKind) -> String {
         switch kind {
         case .needsPermission:
-            return "Screen Time is still off. Allow it so Alerts and Blocking can help."
+            return PermissionPromptCopy.finishDetail
         case .noApps:
             return "Choose the apps you want help with. It takes a moment."
         case .off:

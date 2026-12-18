@@ -767,7 +767,7 @@ private struct FinishSetupCard: View {
 
     private var buttonTitle: String {
         switch kind {
-        case .needsPermission: return "Allow Screen Time"
+        case .needsPermission: return PermissionPromptCopy.continueButton
         case .noApps: return "Choose apps"
         case .off: return "Turn monitoring on"
         case .on: return "Continue"
