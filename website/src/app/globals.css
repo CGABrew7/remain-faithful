@@ -185,6 +185,7 @@
   }
 
   .heading {
+    font-family: var(--font-serif), Georgia, serif;
     font-size: clamp(1.5rem, 1.32rem + 0.75vw, 2rem);
     font-weight: 600;
     line-height: 1.15;
@@ -361,25 +362,12 @@
     box-shadow: var(--card-shadow-hover);
   }
 
-  .ornament {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    width: min(16rem, 70%);
-  }
-
-  .ornament span {
-    flex: 1;
-    height: 1px;
-    background: rgb(var(--c-accent-line) / 0.45);
-  }
 
   .rise {
     animation: rise 0.8s var(--ease-out) both;
   }
 
   .rise-2 { animation-delay: 0.08s; }
-  .rise-3 { animation-delay: 0.16s; }
   .rise-4 { animation-delay: 0.24s; }
 
   /* Skies ----------------------------------------------------------------- */
@@ -796,6 +784,11 @@ main a.rounded-sm.bg-paper-deep:hover {
 }
 
 /* The comparison pages carry their own utility labels. This keeps them in the site's voice. */
+.compare p a {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+
 .compare .uppercase.tracking-widest {
   font-size: 1rem;
   letter-spacing: 0;
@@ -829,9 +822,17 @@ main a.rounded-sm.bg-paper-deep:hover {
     color: #111 !important;
   }
 
+  .night,
+  .day,
+  .surface {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
   .site-nav,
   footer,
   .phone,
+  .btn-wax,
   .skip {
     display: none !important;
   }
