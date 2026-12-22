@@ -12,13 +12,25 @@ export const PRIVACY_POINTER =
   'Screenshots and screen content stay on the device. What a partner can receive is on the privacy page.'
 
 export const FAQ_PARTNERS_SEE =
-  'No. Screenshots and screen content stay on your phone. The privacy section on this page says what a partner can receive.'
+  'They see the notices you agreed to share. A notice can carry a category, a severity, a confidence level during Deep Scan, a time, and a short summary or a note you wrote. Your screen, your browsing, your messages, and your photos stay on your phone.'
+
+export const FAQ_SPOUSE =
+  'Yes. A partner can be your spouse, a friend, a mentor, or a pastor. You choose who stands with you, and you can add a group later.'
+
+export const FAQ_CHURCH =
+  'Yes. A group holds up to 12 people and shares one covenant. Any member can invite someone by email, including people who are new to Remain Faithful. The free Group Setup Guide walks a leader through the first meeting.'
 
 export const FAQ_SLIP =
-  `${ALERT_TRIGGER} The goal is a conversation. Alerts include prompts that help your partner respond with grace.`
+  'You tell someone, and you keep going together. You can tap Tell my partner, send a check-in marked Had a slip, or ask for support. Each one starts a conversation with a person who already said yes to walking with you.'
 
-export const FAQ_DIFFERENT =
-  'It is free, it is for adults who choose their own partners, and screenshots stay on the phone. The privacy section on this page says what a partner can receive. The iOS app, backend, and website source are public on GitHub.'
+export const FAQ_DEEP_SCAN =
+  'Deep Scan is an optional check that you start yourself, one session at a time. Your iPhone looks for adult content, gambling, violence, and self-harm, and all of that work happens on the phone. When it finds something, your partners can receive a category, a severity, a confidence level, and a time.'
+
+export const FAQ_COST =
+  'Every feature is free for every adult, with no subscription and no ads. Remain Faithful is published by Woodfield Foundation, Inc., a 501(c)(3) nonprofit organization, and the source code is public on GitHub.'
+
+export const FAQ_ANDROID =
+  'Remain Faithful is on iPhone today, and an Android version is planned. Leave your email under Android updates on the home page, and we will write when there is news.'
 
 export const FAQ_STREAMING =
   'Deep Scan is optional and runs on your phone after you start the system broadcast. DRM video apps such as Netflix keep their frames in the player, so those frames are a black image on the phone. Screenshots and screen content stay on your phone. A Deep Scan notice can include a category, a severity, a confidence level, and a time. A heartbeat can leave the phone from the app while protection is on.'

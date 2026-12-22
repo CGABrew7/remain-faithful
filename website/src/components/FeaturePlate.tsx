@@ -1,5 +1,3 @@
-import ShieldMark from '@/components/ShieldMark'
-
 export type FeaturePlateLine = {
   label: string
   detail: string
@@ -32,30 +30,19 @@ export default function FeaturePlate({
           : 'feature-plate'
       }
     >
-      <div className="feature-plate-card">
-        <div className="feature-plate-mark" aria-hidden="true">
-          <ShieldMark size={28} />
-        </div>
+      <div className="feature-plate-card night">
         <p className="kicker">{kicker}</p>
         <p className="feature-plate-title">{title}</p>
-        <ol className="feature-plate-list">
-          {lines.map((line, index) => (
+        <ul className="feature-plate-list">
+          {lines.map((line) => (
             <li key={line.label} className="feature-plate-row">
-              <span className="feature-plate-index">
-                {String(index + 1).padStart(2, '0')}
-              </span>
               <span className="min-w-0">
                 <span className="block font-semibold leading-snug text-white">{line.label}</span>
-                <span className="mt-0.5 block text-sm leading-relaxed text-ink-soft">{line.detail}</span>
+                <span className="mt-0.5 block text-[0.95rem] leading-relaxed text-ink-soft">{line.detail}</span>
               </span>
             </li>
           ))}
-        </ol>
-        {stretch && footer && (
-          <div className="feature-plate-spacer" aria-hidden="true">
-            <span />
-          </div>
-        )}
+        </ul>
         {footer && <p className="feature-plate-footer">{footer}</p>}
       </div>
       {caption && <figcaption className="feature-plate-caption">{caption}</figcaption>}

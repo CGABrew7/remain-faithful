@@ -23,7 +23,7 @@ export default function DonationSuccessBanner() {
   return (
     <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4" data-clarity-mask="true">
       <div
-        className="p-5 flex items-start gap-4 bg-paper-raised"
+        className="flex items-start gap-4 rounded-[20px] bg-paper-raised p-5"
         style={{ boxShadow: 'var(--shadow-border)' }}
       >
         <div className="flex-1">

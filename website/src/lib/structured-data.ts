@@ -1,10 +1,13 @@
 import { COMPARE_UPDATED_ON } from '@/lib/competitor-pricing'
 import {
   ALERT_TRIGGER,
-  FAQ_DIFFERENT,
+  FAQ_ANDROID,
+  FAQ_CHURCH,
+  FAQ_COST,
+  FAQ_DEEP_SCAN,
   FAQ_PARTNERS_SEE,
   FAQ_SLIP,
-  FAQ_STREAMING,
+  FAQ_SPOUSE,
   PRIVACY_POINTER,
 } from '@/lib/product-copy'
 import { donationsEnabled } from '@/lib/donations'
@@ -15,7 +18,7 @@ export const organizationSchema = {
   name: 'Remain Faithful',
   legalName: 'Woodfield Foundation, Inc.',
   url: 'https://www.remainfaithful.com',
-  description: 'Free peer accountability for Christians committed to purity. Always-on filtering, optional Deep Scan, privacy-first, open source.',
+  description: 'Free accountability for adults, with people they choose. Groups of up to 12, daily check-ins, and protection on your own iPhone.',
   founder: {
     '@type': 'Person',
     name: 'Jeff Brewer',
@@ -39,7 +42,7 @@ export const softwareApplicationSchema = {
   name: 'Remain Faithful',
   operatingSystem: 'iOS 17+',
   applicationCategory: 'LifestyleApplication',
-  description: 'Free peer accountability app for adults committed to purity. A partner you choose stands with you. Free on iPhone. Screenshots and screen content stay on the device.',
+  description: 'A free accountability app for adults. Choose people you trust, set protection on your own iPhone, and check in every day. Screenshots and screen content stay on the device.',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -50,8 +53,10 @@ export const softwareApplicationSchema = {
     'Blocking: Screen Time shield, Apple adult web filter, and a notice you send with Tell my partner',
     'Session Shield: chosen apps stay shielded until you start a Deep Scan broadcast',
     'Optional on-device Deep Scan',
-    'One-to-one or group accountability',
-    'Covenant-based partner system',
+    'Accountability partners and groups of up to 12 with a shared covenant',
+    'Daily check-ins',
+    'Future Self voice recordings in your own voice',
+    'I Need Support, a one-tap message to partners and group',
     'Open source codebase',
     donationsEnabled() ? 'Free forever, donation funded' : 'Free forever, with no subscription',
   ],
@@ -67,70 +72,28 @@ export const websiteSchema = {
   '@type': 'WebSite',
   name: 'Remain Faithful',
   url: 'https://www.remainfaithful.com',
-  description: 'Free peer accountability for Christians committed to purity.',
+  description: 'Free accountability for adults, with people they choose.',
 }
+
+/** Questions on the home page. The visible list and the FAQ schema both read this. */
+export const homepageFaqs = [
+  { q: 'What do my partners see?', a: FAQ_PARTNERS_SEE },
+  { q: 'What happens if I slip?', a: FAQ_SLIP },
+  { q: 'Can my spouse be my partner?', a: FAQ_SPOUSE },
+  { q: 'Can our church use this for small groups?', a: FAQ_CHURCH },
+  { q: 'What is Deep Scan?', a: FAQ_DEEP_SCAN },
+  { q: 'Is it really free?', a: FAQ_COST },
+  { q: 'Is there an Android version?', a: FAQ_ANDROID },
+]
 
 export const homepageFaqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Can my accountability partners see what I was looking at?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: FAQ_PARTNERS_SEE,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can my spouse be my accountability partner?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. You can set up a one-to-one partnership with your spouse, a friend, a mentor, or a pastor. You choose who sees your alerts.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can our church use this for small groups?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Absolutely. Remain Faithful was designed for small group accountability. Groups of 3 to 12 members can all monitor and encourage each other. A free Group Setup Guide is available for ministry leaders.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What happens if I slip up?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: FAQ_SLIP,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How is this different from other accountability apps?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: FAQ_DIFFERENT,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can it see streaming video?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: FAQ_STREAMING,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does this work on Android?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Remain Faithful is available for iPhone (iOS 17+). Android support is planned, with no launch date. Leave your email in Get Android updates on the home page.',
-      },
-    },
-  ],
+  mainEntity: homepageFaqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 }
 
 export const howItWorksFaqSchema = {
@@ -160,7 +123,7 @@ export const howItWorksFaqSchema = {
       name: 'What exactly does Remain Faithful monitor?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `${ALERT_TRIGGER} ${FAQ_STREAMING}`,
+        text: `${ALERT_TRIGGER} ${FAQ_DEEP_SCAN}`,
       },
     },
     {
@@ -168,7 +131,7 @@ export const howItWorksFaqSchema = {
       name: 'Can I be anonymous on Remain Faithful?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You choose your display name when you create your account. However, accountability by design requires that your partners know who they are holding accountable. Anonymity defeats the purpose. Your partners see the name you provide, typically your real name.',
+        text: 'You choose your display name when you create your account, and your partners see that name. Accountability works best between people who know each other, so most people use their real name.',
       },
     },
   ],

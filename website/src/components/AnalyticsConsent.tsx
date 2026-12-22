@@ -41,9 +41,9 @@ export default function AnalyticsConsent({ gaId }: { gaId?: string }) {
         <div
           role="dialog"
           aria-label="Website analytics"
-          className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-[14px] border border-white/10 bg-[#0C1D4C] p-4 shadow-lg"
+          className="night fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-[20px] p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_24px_48px_-20px_rgba(4,9,26,0.8)]"
         >
-          <p className="text-sm leading-relaxed text-ink-soft">
+          <p className="text-base leading-relaxed text-ink-soft">
             Allow analytics so we can see which pages people open. It stays off until you say yes. The iPhone app does not include analytics.
           </p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
