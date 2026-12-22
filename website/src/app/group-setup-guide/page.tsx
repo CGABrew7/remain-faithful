@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PrintButton from '@/components/PrintButton'
-import { ALERT_TRIGGER, FAQ_STREAMING } from '@/lib/product-copy'
+import PageHero from '@/components/PageHero'
+import AppStoreLink from '@/components/AppStoreLink'
+import { CovenantCard } from '@/components/PageParts'
+import { ALERT_TRIGGER, COVENANT_LINES, FAQ_ANDROID, FAQ_CHURCH, FAQ_DEEP_SCAN, FAQ_PARTNERS_SEE } from '@/lib/product-copy'
 import { donationsEnabled } from '@/lib/donations'
 
 export const metadata: Metadata = {
@@ -11,300 +14,174 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.remainfaithful.com/group-setup-guide' },
 }
 
+const SETUP_STEPS = [
+  {
+    title: 'Download the app',
+    desc: 'Get Remain Faithful from the App Store on an iPhone with iOS 17 or later, and create your account with your name and email.',
+  },
+  {
+    title: 'Create your group',
+    desc: 'Open the Group tab and tap Create a Group. Pick a name your people will recognize, such as Tuesday Men or Iron Sharpens Iron.',
+  },
+  {
+    title: 'Shape the covenant',
+    desc: 'The app gives you a covenant to start from. Keep it as written, or edit it in your own words. Any member can update it later, and the group is notified when it changes.',
+  },
+  {
+    title: 'Invite your people',
+    desc: 'Enter the email addresses of the people you want beside you, or share an invite link in your group chat. Email invites work for people who are new to the app, and any member can invite.',
+  },
+  {
+    title: 'Everyone turns on protection',
+    desc: 'Each member approves Screen Time access on their own iPhone, and chooses the apps, websites, and categories to block. Then the group is ready.',
+  },
+]
+
+const TALKING_POINTS = [
+  { label: 'What it does', text: ALERT_TRIGGER },
+  { label: 'What partners see', text: FAQ_PARTNERS_SEE },
+  { label: 'The covenant', text: 'Everyone in the group, including you, shares the same promise. It shapes how the group responds when someone has a hard day.' },
+  { label: 'It is a choice', text: 'Every adult decides to join, chooses what to block, and can pause or leave at any time.' },
+]
+
+const TIPS = [
+  {
+    title: 'Your first meeting',
+    text: 'Meet within two weeks of starting. Read the covenant out loud together, and agree on what a response looks like: a text, a call, a prayer, or a cup of coffee. New things feel a little awkward at first, and saying so out loud helps everyone relax.',
+  },
+  {
+    title: 'When a notice arrives',
+    text: 'Reach out quickly, and lead with grace. A good first message is simple: "Thinking of you tonight. Want to talk?" A notice is the start of a conversation between friends.',
+  },
+  {
+    title: 'The daily rhythm',
+    text: 'Encourage everyone to keep up the daily check-in. It takes a moment, and it gives the group something to celebrate and something to pray about.',
+  },
+  {
+    title: 'When someone asks for support',
+    text: 'I Need Support reaches the whole group with one tap. Decide ahead of time who can usually answer late at night, so a friend always hears back.',
+  },
+  {
+    title: 'When Deep Scan gets it wrong',
+    text: 'Deep Scan will sometimes flag something innocent. Talk about it in the first meeting, so everyone knows a quick explanation is all it takes.',
+  },
+]
+
+function questions() {
+  return [
+    {
+      q: 'What does it cost?',
+      a: donationsEnabled()
+        ? 'Remain Faithful is free for everyone, with every feature included. Voluntary gifts from people who find it valuable keep it running.'
+        : 'Remain Faithful is free for everyone, with every feature included.',
+    },
+    { q: 'Which phones does it work on?', a: FAQ_ANDROID },
+    { q: 'What is Deep Scan?', a: FAQ_DEEP_SCAN },
+    { q: 'How big can a group be?', a: FAQ_CHURCH },
+    {
+      q: 'What happens when someone leaves?',
+      a: 'Members can leave from Settings at any time, and the rest of the group is notified. Their alert history stays with their account, and it is deleted when the account is deleted.',
+    },
+    {
+      q: 'Is the app open source?',
+      a: 'Yes. The iPhone app, the backend, and this website are public on GitHub.',
+    },
+  ]
+}
+
 export default function GroupSetupGuidePage() {
   return (
     <>
-      {/* Print button, hidden when printing */}
-      <div className="print:hidden fixed bottom-6 right-6 z-50">
-        <PrintButton />
-      </div>
+      <PageHero
+        breadcrumbs={[{ name: 'Group setup guide', url: 'https://www.remainfaithful.com/group-setup-guide' }]}
+        kicker="For ministry leaders"
+        title="Start your first group"
+        lede="Everything you need to begin an accountability group in your men's ministry, discipleship cohort, or small group. Read it here, or print it and bring it along."
+        actions={
+          <>
+            <AppStoreLink />
+            <PrintButton />
+          </>
+        }
+      />
 
-      <div className="pt-28 pb-20 print:pt-0 print:pb-0">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 print:px-0 print:max-w-full">
+      <div className="shell space-y-20 py-16 sm:py-24 print:space-y-10 print:py-6">
+        <GuideSection title="How a group works">
+          <p className="max-w-[66ch] text-[1.1rem] leading-relaxed">
+            Remain Faithful connects up to 12 adults who have chosen to walk together. {ALERT_TRIGGER}
+          </p>
+          <p className="mt-5 max-w-[66ch] text-[1.1rem] leading-relaxed">
+            Your screen content stays on your phone. The{' '}
+            <Link href="/privacy" className="link">privacy page</Link> lists what a partner can receive.
+          </p>
+        </GuideSection>
 
-          {/* Cover */}
-          <div
-            className="rounded-sm p-12 mb-12 text-center print:rounded-none print:mb-8 print:page-break-after-avoid"
-            style={{ boxShadow: 'var(--shadow-border)' }}
-          >
-            <div className="flex justify-center mb-6">
-              <svg width="56" height="64" viewBox="0 0 32 36" fill="none">
-                <path d="M16 0L2 6V18C2 26.284 8.268 33.916 16 36C23.732 33.916 30 26.284 30 18V6L16 0Z" fill="#F0D030"/>
-                <path d="M11 18L14.5 21.5L21 14" stroke="#12214C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-            <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-3">Ministry Leader Guide</p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink mb-4">
-              Remain Faithful
-            </h1>
-            <p className="font-serif text-2xl text-wax mb-6">Group Setup Guide</p>
-            <p className="text-ink-soft max-w-md mx-auto leading-relaxed">
-              Everything you need to launch a structured accountability group in your men&apos;s ministry, discipleship cohort, or small group.
-            </p>
-            <div className="mt-8 flex justify-center gap-8 text-sm text-ink-soft">
-              <span>Free Forever</span>
-              <span className="text-wax">|</span>
-              <span>Privacy-First</span>
-              <span className="text-wax">|</span>
-              <span>iOS App</span>
-            </div>
+        <GuideSection title="Setting up, step by step">
+          <ol className="border-b border-hairline">
+            {SETUP_STEPS.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[3rem_minmax(0,1fr)] border-t border-hairline py-6 print:break-inside-avoid">
+                <span className="font-serif text-[1.9rem] font-semibold leading-none text-wax" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 className="heading !text-[1.35rem]">{step.title}</h3>
+                  <p className="mt-2 max-w-[60ch] leading-relaxed">{step.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </GuideSection>
+
+        <GuideSection title="Before you send an invite">
+          <p className="max-w-[60ch] text-[1.1rem] leading-relaxed">
+            Start with a conversation. A few minutes of context turns an invite into a welcome.
+          </p>
+          <dl className="mt-8 border-b border-hairline">
+            {TALKING_POINTS.map((item) => (
+              <div key={item.label} className="grid gap-2 border-t border-hairline py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6 print:break-inside-avoid">
+                <dt className="font-semibold text-ink">{item.label}</dt>
+                <dd className="max-w-[60ch] leading-relaxed">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-10 print:break-inside-avoid">
+            <CovenantCard lines={COVENANT_LINES} />
           </div>
+        </GuideSection>
 
-          {/* Section 1: What is Remain Faithful */}
-          <GuideSection number="1" title="What Is Remain Faithful?">
-            <p className="text-ink-soft leading-relaxed mb-4">
-              Remain Faithful (RF) is a free iOS app for adults who want peer accountability. {ALERT_TRIGGER} {FAQ_STREAMING}
-            </p>
-            <p className="text-ink-soft leading-relaxed mb-6">
-              Always-on filtering uses Apple Family Controls. It does not see screen content. Screenshots and screen content stay on the device. What a partner can receive is on the <Link href="/privacy" className="text-wax hover:underline">privacy page</Link>.
-            </p>
-            <div className="grid sm:grid-cols-3 gap-4">
-              {[
-                { title: 'Always Free', desc: donationsEnabled() ? 'No subscription, no paywalls. Sustained by voluntary donations.' : 'No subscription, no paywalls.' },
-                { title: 'On-Device Privacy', desc: 'Screenshots and screen content stay on the phone. The privacy page says what a partner can receive.' },
-                { title: 'Covenant-Based', desc: 'Every partner accepts a covenant before gaining any access.' },
-              ].map((item) => (
-                <div key={item.title} className="p-4 rounded-sm border border-hairline bg-paper-deep">
-                  <h4 className="font-semibold text-wax text-sm mb-2">{item.title}</h4>
-                  <p className="text-xs text-ink-soft leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </GuideSection>
+        <GuideSection title="Leading it well">
+          <dl className="border-b border-hairline">
+            {TIPS.map((tip) => (
+              <div key={tip.title} className="border-t border-hairline py-6 print:break-inside-avoid">
+                <dt className="heading !text-[1.35rem]">{tip.title}</dt>
+                <dd className="mt-2 max-w-[62ch] leading-relaxed">{tip.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </GuideSection>
 
-          {/* Section 2: How Group Accountability Works */}
-          <GuideSection number="2" title="How Group Accountability Works">
-            <p className="text-ink-soft leading-relaxed mb-4">
-              RF supports both one-to-one partnerships and groups of up to 12 members. In a group setting:
-            </p>
-            <ul className="space-y-3 mb-6">
-              {[
-                'Each member installs the app and enables always-on filtering on their own device.',
-                'When something is flagged, all group members (or the leader only, depending on settings) receive a push notification with the alert metadata.',
-                'Members can choose to share alerts with all group members or the leader only.',
-                'No one sees which app was involved, screenshots, browsing history, or any content from another member\'s screen.',
-              ].map((point, i) => (
-                <li key={i} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
-                  <span className="text-wax font-bold flex-shrink-0">{i + 1}.</span>
-                  {point}
-                </li>
-              ))}
-            </ul>
-            <div
-              className="rounded-sm p-6 border border-wax/25"
-              
-            >
-              <p className="text-sm text-ink font-semibold mb-2">What partners see when an alert fires</p>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                Screenshots and screen content stay on the phone.{' '}
-                <Link href="/privacy" className="text-wax hover:underline">The privacy page</Link> says what a partner can receive.
-              </p>
-            </div>
-          </GuideSection>
-
-          {/* Section 3: Setting Up Your Group */}
-          <GuideSection number="3" title="Setting Up Your Group (Step by Step)">
-            <p className="text-ink-soft leading-relaxed mb-6">
-              The leader creates a group; each adult authorizes Family Controls on their own iPhone. Remain Faithful is available for iPhone (iOS 17+).
-            </p>
-            <div className="space-y-4">
-              {[
-                {
-                  n: '1',
-                  title: 'Download and Create Your Leader Account',
-                  desc: 'Create a leader account on iPhone (iOS 17+) with your name and email. Remain Faithful is available for iPhone. Your role as group leader is set at this step.',
-                },
-                {
-                  n: '2',
-                  title: 'Create Your Group',
-                  desc: 'Tap the Group tab at the bottom of the screen, then tap New Group. Give your group a name (e.g., "Tuesday Men" or "Iron Sharpens Iron"), review the covenant text, and choose your leader visibility settings.',
-                },
-                {
-                  n: '3',
-                  title: 'Choose Visibility Settings',
-                  desc: 'Members can share alerts with the whole group or with the leader only. Discuss with your group which setting fits your context before enabling. The privacy page says what a partner can receive.',
-                },
-                {
-                  n: '4',
-                  title: 'Share the Invite Code',
-                  desc: 'Your group generates a 6-character invite code. Share it in your group chat, on a handout, or in person. Members download the app, create an account, and join using that code.',
-                },
-                {
-                  n: '5',
-                  title: 'Members Enable Filtering',
-                  desc: 'Each member authorizes Family Controls so always-on filtering can block chosen apps and categories. Deep Scan is optional and, if used later, asks for screen broadcast permission separately.',
-                },
-              ].map((step) => (
-                <div key={step.n} className="flex gap-5 p-5 rounded-sm border border-hairline bg-paper-deep">
-                  <div className="w-8 h-8 rounded-sm bg-wax text-paper font-bold text-sm flex items-center justify-center flex-shrink-0">
-                    {step.n}
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-ink mb-1">{step.title}</h4>
-                    <p className="text-sm text-ink-soft leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </GuideSection>
-
-          {/* Section 4: Inviting Members */}
-          <GuideSection number="4" title="Inviting Members and the Covenant">
-            <p className="text-ink-soft leading-relaxed mb-4">
-              Before you share the invite code, have the conversation. Don&apos;t send someone a link to an app without context. Cover these points:
-            </p>
-            <div className="space-y-3 mb-6">
-              {[
-                { label: 'What it does', text: ALERT_TRIGGER },
-                { label: 'What you see', text: 'Screenshots and screen content stay on the phone. The privacy page says what a partner can receive.' },
-                { label: 'The covenant', text: 'Everyone in the group, including you as leader, agrees to a covenant before gaining any access. This shapes how the group responds to alerts.' },
-                { label: 'It\'s voluntary', text: 'Monitoring can be paused or disabled at any time. Joining the group is a choice, not a requirement.' },
-              ].map((item) => (
-                <div key={item.label} className="flex gap-4 p-4 rounded-sm border border-hairline bg-paper-deep">
-                  <div className="w-2 rounded-sm bg-wax flex-shrink-0 mt-1" style={{ minHeight: 36 }}/>
-                  <div>
-                    <p className="font-semibold text-ink text-sm mb-1">{item.label}</p>
-                    <p className="text-sm text-ink-soft">{item.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div
-              className="rounded-sm p-7 border border-wax/25"
-              
-            >
-              <h3 className="font-serif text-lg font-semibold text-ink mb-4">The Covenant</h3>
-              <p className="text-sm text-ink-soft mb-4">Every member agrees to this before joining. Reviewing it together in your first meeting is worth the time.</p>
-              <ul className="space-y-3">
-                {[
-                  'I will tell my partner the truth, even when it is difficult.',
-                  'I will not use this app to condemn my partner.',
-                  'I will respond to alerts with grace and genuine care.',
-                  'I will not share my partner\'s alerts with others.',
-                  'I will pursue my partner\'s flourishing above my own curiosity.',
-                ].map((line, i) => (
-                  <li key={i} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
-                    <span className="text-wax mt-0.5 flex-shrink-0">✦</span>
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </GuideSection>
-
-          {/* Section 5: Running Your Group */}
-          <GuideSection number="5" title="Running Your Group Well">
-            <p className="text-ink-soft leading-relaxed mb-5">
-              RF is infrastructure. The ministry is what happens around it. Here&apos;s how to use it well:
-            </p>
-
-            <div className="space-y-5">
-              <GuideTip title="First Meeting (Within Two Weeks of Launch)">
-                Normalize the awkwardness. Monitoring feels strange at first. Talk about it openly. Discuss the covenant together. Agree on how the group will respond when an alert comes in: a text, a call, a prayer, or a conversation. The goal isn&apos;t catching each other. It&apos;s removing the barrier to a real conversation.
-              </GuideTip>
-
-              <GuideTip title="When an Alert Comes In">
-                Respond quickly and with grace. The covenant already set the expectation. A good first response is something like: &ldquo;Hey, I got an alert. Thinking of you. Want to talk?&rdquo; Keep it simple. Keep it relational. Alerts are conversation starters, not verdicts.
-              </GuideTip>
-
-              <GuideTip title="Regular Check-Ins (Leader)">
-                Use your group&apos;s existing meeting rhythm to pray for one another and notice who may need a personal check-in. Alerts are conversation starters as they arrive.
-              </GuideTip>
-
-              <GuideTip title="Handling False Positives">
-                The AI isn&apos;t perfect. False positives happen. If a member gets an alert for something innocent, that&apos;s a conversation, not a verdict. Normalize this in your first meeting so men aren&apos;t caught off guard.
-              </GuideTip>
-
-              <GuideTip title="Leaving a Group">
-                Members can leave at any time via Settings → Manage Groups → Leave Group. When a member leaves, the other members are notified. Leaving does not delete their alert history. Alerts stay while the account exists and are deleted when the account is deleted.
-              </GuideTip>
-            </div>
-          </GuideSection>
-
-          {/* Section 6: FAQ */}
-          <GuideSection number="6" title="Common Questions">
-            <div className="space-y-5">
-              {[
-                {
-                  q: 'Does this cost anything?',
-                  a: donationsEnabled()
-                    ? 'No. Remain Faithful is free for everyone, forever. No subscription, no premium tier. The app is sustained by voluntary donations from users who find it valuable.'
-                    : 'No. Remain Faithful is free for everyone, forever. No subscription, no premium tier.',
-                },
-                {
-                  q: 'What devices does it work on?',
-                  a: 'Currently iOS only (iPhone with iOS 17 or later). Android support is planned for late 2026 or early 2027.',
-                },
-                {
-                  q: 'Can I see what a member\'s screen looks like?',
-                  a: 'No. No one sees screenshots, screen recordings, or raw content from another member\'s device. The privacy page says what a partner can receive.',
-                },
-                {
-                  q: 'What if a member doesn\'t want to share with the whole group?',
-                  a: 'Members can choose to share alerts with the group leader only, rather than the entire group. This is configurable in their settings.',
-                },
-                {
-                  q: 'How many people can be in a group?',
-                  a: 'Up to 12 members per group.',
-                },
-                {
-                  q: 'Is the app open source?',
-                  a: 'Yes. The iOS app, Go backend, and this website source are public on GitHub.',
-                },
-              ].map((item, i) => (
-                <div key={i} className="p-5 rounded-sm border border-hairline bg-paper-deep">
-                  <p className="font-semibold text-ink text-sm mb-2">{item.q}</p>
-                  <p className="text-sm text-ink-soft leading-relaxed">{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </GuideSection>
-
-          {/* Footer */}
-          <div className="mt-12 pt-8 border-t border-hairline text-center">
-            <div className="flex justify-center mb-4">
-              <svg width="28" height="32" viewBox="0 0 32 36" fill="none">
-                <path d="M16 0L2 6V18C2 26.284 8.268 33.916 16 36C23.732 33.916 30 26.284 30 18V6L16 0Z" fill="#F0D030"/>
-                <path d="M11 18L14.5 21.5L21 14" stroke="#12214C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-            <p className="font-serif text-lg text-ink mb-2">Remain Faithful</p>
-            <p className="text-sm text-ink-soft mb-4">Free peer accountability for adults committed to purity.</p>
-            <p className="text-xs text-ink-faint">
-              www.remainfaithful.com &nbsp;|&nbsp; support@remainfaithful.com &nbsp;|&nbsp; Free forever
-            </p>
-          </div>
-
-        </div>
+        <GuideSection title="Common questions">
+          <dl className="border-b border-hairline">
+            {questions().map((item) => (
+              <div key={item.q} className="border-t border-hairline py-6 print:break-inside-avoid">
+                <dt className="font-semibold text-ink">{item.q}</dt>
+                <dd className="mt-2 max-w-[62ch] leading-relaxed">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-8">
+            Need a hand? Write to{' '}
+            <a href="mailto:support@remainfaithful.com" className="link">support@remainfaithful.com</a>.
+          </p>
+        </GuideSection>
       </div>
-
     </>
   )
 }
 
-function GuideSection({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
+function GuideSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-12 print:mb-8 print:page-break-inside-avoid">
-      <div className="flex items-center gap-4 mb-6">
-        <div className="w-10 h-10 rounded-sm bg-wax text-paper font-bold text-lg flex items-center justify-center flex-shrink-0">
-          {number}
-        </div>
-        <h2 className="font-serif text-2xl font-bold text-ink">{title}</h2>
-      </div>
-      {children}
-    </div>
-  )
-}
-
-function GuideTip({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="flex gap-4 p-5 rounded-sm border border-hairline bg-paper-deep">
-      <div className="w-2 rounded-sm bg-wax flex-shrink-0 mt-1" style={{ minHeight: 40 }}/>
-      <div>
-        <h4 className="font-semibold text-ink mb-2">{title}</h4>
-        <p className="text-sm text-ink-soft leading-relaxed">{children}</p>
-      </div>
-    </div>
+    <section className="grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20 print:block">
+      <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)] lg:sticky lg:top-28 lg:self-start print:mb-4">{title}</h2>
+      <div>{children}</div>
+    </section>
   )
 }
