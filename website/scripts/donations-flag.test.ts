@@ -35,6 +35,7 @@ describe('donation visibility', () => {
     const files = [
       'src/app/page.tsx',
       'src/app/about/page.tsx',
+      'src/app/give/page.tsx',
       'src/app/terms/page.tsx',
       'src/app/partners/page.tsx',
       'src/app/blog/[slug]/page.tsx',
