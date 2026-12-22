@@ -19,6 +19,7 @@ import {
 } from '@/components/home/AppPanels'
 import { JsonLd } from '@/components/JsonLd'
 import { donationsEnabled } from '@/lib/donations'
+import { PRIVACY_LINE } from '@/lib/product-copy'
 import { homepageFaqSchema, homepageFaqs, softwareApplicationSchema } from '@/lib/structured-data'
 
 const FaqAccordion = dynamic(() => import('@/components/FaqAccordion'))
@@ -27,11 +28,11 @@ const WaitlistForm = dynamic(() => import('@/components/WaitlistForm'))
 export const metadata: Metadata = {
   title: { absolute: 'Remain Faithful | Free Christian Accountability App for iPhone' },
   description:
-    'Choose people you trust, set protection on your own iPhone, and check in every day. Free for every adult, with groups of up to 12. Your screen stays on your phone.',
+    'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone. Your images and screen content stay on your phone, never uploaded to the cloud.',
   keywords: ['free accountability app', 'Christian accountability app', 'purity app', 'accountability partner app', 'church accountability', 'iPhone accountability app', 'on-device AI', 'privacy-first accountability', 'open source accountability'],
   openGraph: {
     title: 'Remain Faithful | Free Christian Accountability App',
-    description: 'Choose people you trust, set protection on your own iPhone, and check in every day. Free for every adult.',
+    description: 'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone, and your screen content stays on your phone.',
     url: 'https://www.remainfaithful.com',
     siteName: 'Remain Faithful',
     type: 'website',
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Remain Faithful | Free Christian Accountability App',
-    description: 'Choose people you trust, set protection on your own iPhone, and check in every day. Free for every adult.',
+    description: 'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone, and your screen content stays on your phone.',
   },
   alternates: {
     canonical: 'https://www.remainfaithful.com',
@@ -109,13 +110,20 @@ export default function HomePage() {
           <div className="lg:self-center lg:pb-10">
             <h1 className="display max-w-[9ch]">Remain faithful, together.</h1>
             <p className="lede mt-7 max-w-[46ch]">
-              Choose people you trust, set the protection you want on your own iPhone, and check in with each other every day. Remain Faithful is free for every adult.
+              Choose people you trust, set the protection you want on your own iPhone, and check in with each other every day. It is free for everyone.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <AppStoreLink />
               <a href="#film" className="btn-ghost">See it in action</a>
             </div>
-            <p className="mt-6 text-ink-faint">For iPhone with iOS 17 or later. Adults 18 and older.</p>
+            <p className="mt-8 flex max-w-[46ch] items-start gap-3 font-semibold leading-snug text-ink">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-px flex-shrink-0 text-wax" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              {PRIVACY_LINE}
+            </p>
+            <p className="mt-4 text-ink-faint">For iPhone with iOS 17 or later.</p>
           </div>
 
           <div className="relative mx-auto h-[27rem] w-full max-w-[25rem] sm:h-[33rem] lg:h-auto lg:min-h-[38rem] lg:self-stretch">
@@ -260,9 +268,9 @@ export default function HomePage() {
         <section id="privacy" className="section scroll-mt-16" aria-labelledby="privacy-heading">
           <div className="shell">
             <div className="max-w-[44rem]">
-              <h2 id="privacy-heading" className="title">Your screen stays on your phone</h2>
+              <h2 id="privacy-heading" className="title">Your screen and images stay on your phone</h2>
               <p className="lede mt-6">
-                Trust grows when everyone knows exactly what is shared. Here is the whole picture, and the code behind it is public for anyone to read.
+                They are never uploaded to the cloud. Every check runs on the phone itself. Here is the whole picture, and the code behind it is public for anyone to read.
               </p>
             </div>
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -297,7 +305,7 @@ export default function HomePage() {
             <div>
               <h2 id="free-heading" className="title">Free for everyone. Always.</h2>
               <p className="lede mt-6 max-w-[50ch]">
-                Remain Faithful is published by Woodfield Foundation, Inc., a 501(c)(3) nonprofit. Every feature is included, and nobody has to choose between help and a monthly bill.
+                Remain Faithful is a nonprofit project. Every feature is included, and nobody has to choose between help and a monthly bill.
               </p>
               {giving && (
                 <p className="mt-5 max-w-[54ch]">

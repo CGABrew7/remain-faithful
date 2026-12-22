@@ -37,7 +37,7 @@ export default function PrivacyArchitecturePage() {
       <PageHero
         breadcrumbs={[{ name: 'Privacy architecture', url: 'https://www.remainfaithful.com/privacy-architecture' }]}
         title="How your privacy is protected"
-        lede="Follow a notice from your phone to your partner, and see what is shared, what stays put, and how anyone can check the code."
+        lede="Your images and everything on your screen stay on your phone, and they are never uploaded to the cloud. Follow a notice from your phone to your partner, and see what is shared, what stays put, and how anyone can check the code."
       />
 
       {/* Section 1: Always-on vs opt-in */}

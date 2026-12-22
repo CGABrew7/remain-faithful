@@ -46,7 +46,7 @@ export default function Footer() {
               <span className="font-serif text-2xl font-semibold tracking-[-0.02em] text-white">Remain Faithful</span>
             </Link>
             <p className="mt-4 max-w-[34ch] leading-relaxed">
-              Free accountability for every adult, with people you choose.
+              Free accountability with people you choose. Your screen content stays on your phone.
             </p>
             <AppStoreLink className="btn-wax mt-7" />
           </div>

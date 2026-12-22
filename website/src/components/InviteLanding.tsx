@@ -97,8 +97,8 @@ export default function InviteLanding({
           </ol>
 
           <p className="relative mt-8 text-center text-[0.95rem] leading-relaxed text-ink-faint">
-            Remain Faithful is for adults 18 and older who choose accountability for themselves. You pick the apps to block on
-            your own iPhone, and your screen content stays on the phone.
+            You choose accountability for yourself, and you pick the apps to block on your own iPhone. Your images and screen
+            content stay on your phone, and they are never uploaded to the cloud.
           </p>
 
           {token && variant !== 'link' && (

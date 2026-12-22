@@ -6,7 +6,7 @@ import { donationsEnabled } from '@/lib/donations'
 
 export const metadata: Metadata = {
   title: 'Give | Keep Remain Faithful Free',
-  description: 'Give through Woodfield Foundation, Inc., a 501(c)(3) nonprofit, and help keep Remain Faithful free for every adult.',
+  description: 'Give through Woodfield Foundation, Inc., a 501(c)(3) nonprofit, and help keep Remain Faithful free for everyone.',
   alternates: { canonical: 'https://www.remainfaithful.com/give' },
 }
 
@@ -25,7 +25,7 @@ export default function GivePage() {
       <PageHero
         breadcrumbs={[{ name: 'Give', url: 'https://www.remainfaithful.com/give' }]}
         title="Help someone take the next step"
-        lede="Remain Faithful is free for every adult because people like you decided it should be. A gift of any size helps it reach the next person."
+        lede="Remain Faithful is free for everyone because people like you decided it should be. A gift of any size helps it reach the next person."
       />
       <section className="section">
         <div className="shell grid items-start gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">

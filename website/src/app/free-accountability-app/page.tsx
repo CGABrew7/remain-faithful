@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: 'Why is Remain Faithful free?',
-    a: 'Voluntary donations through Woodfield Foundation, Inc., a 501(c)(3) nonprofit, pay for it. The founder believes everyone should have a friend in their corner, whatever their budget. People who find the app valuable can choose to support it, and everyone uses the same app.',
+    a: 'Voluntary donations pay for it. The founder believes everyone should have a friend in their corner, whatever their budget. People who find the app valuable can choose to support it, and everyone uses the same app.',
   },
   {
     q: 'Will Remain Faithful stay free?',
@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: 'How do I know my data stays private?',
-    a: 'The source code is public on GitHub, so anyone can read exactly how it works. Your screen content stays on your phone, and your information is never sold.',
+    a: 'The source code is public on GitHub, so anyone can read exactly how it works. Your images and screen content stay on your phone, and they are never uploaded to the cloud. Your information is never sold.',
   },
 ]
 
@@ -61,7 +61,7 @@ export default function FreeAccountabilityApp() {
       <PageHero
         breadcrumbs={[{ name: 'Free accountability app', url: 'https://www.remainfaithful.com/free-accountability-app' }]}
         title="A free accountability app with everything included"
-        lede="Remain Faithful gives every adult the same full app on iPhone: partners, groups, daily check-ins, blocking, and an optional on-device Deep Scan. It is free the way a library is free, because it belongs to everyone who needs it."
+        lede="Remain Faithful gives everyone the same full app on iPhone: partners, groups, daily check-ins, blocking, and an optional on-device Deep Scan. It is free the way a library is free, because it belongs to everyone who needs it."
         actions={
           <>
             <AppStoreLink />
@@ -85,9 +85,9 @@ export default function FreeAccountabilityApp() {
               'Future Self recordings in your own voice',
               'I Need Support, one tap to reach your people',
               'Deep Scan, an optional check that runs on your phone',
-              'Screen content that stays on your device',
+              'Images and screen content that stay on your phone, never in the cloud',
               'Source code anyone can read on GitHub',
-              'An ad-free app for every adult',
+              'An ad-free app for everyone',
             ]}
           />
         </div>
@@ -134,7 +134,7 @@ export default function FreeAccountabilityApp() {
             <div>
               <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">Carried by people who care</h2>
               <p className="lede mt-6">
-                Remain Faithful is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law.
+                Remain Faithful is a nonprofit project, and gifts from people who believe in it keep it free for the next person.
               </p>
               <Link href="/give" className="btn-ghost mt-8">Give a gift</Link>
             </div>

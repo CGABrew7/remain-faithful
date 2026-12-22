@@ -146,7 +146,7 @@ And it points to Christ. The aim is holiness and joy in God. A clean record is n
 
 Pick one believer you trust and tell him or her the truth this week. Be specific. If no one comes to mind, ask your pastor to help you find someone. Set a regular time to meet or call. Open the Bible together, confess, pray, and keep showing up.
 
-We built Remain Faithful to help with one part of this. It is a free, open-source${donationsEnabled() ? ', donation-funded' : ''} iPhone app for adults who want to pursue sexual purity together. You choose one partner or a group of up to 12 people. ${ALERT_TRIGGER} ${PRIVACY_POINTER} It is for adults holding themselves accountable, and it works best alongside a friend, a pastor, and a local church. The app is available for iPhone (iOS 17+).
+We built Remain Faithful to help with one part of this. It is a free, open-source${donationsEnabled() ? ', donation-funded' : ''} iPhone app for people who want to pursue sexual purity together. You choose one partner or a group of up to 12 people. ${ALERT_TRIGGER} ${PRIVACY_POINTER} It is for people holding themselves accountable, and it works best alongside a friend, a pastor, and a local church. The app is available for iPhone (iOS 17+).
 
 Our hope rests on Christ. He carried our sin to the cross, and he has given us his people so we do not carry our burdens alone. You were never meant to fight alone.
 

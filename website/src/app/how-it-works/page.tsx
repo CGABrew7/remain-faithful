@@ -11,7 +11,7 @@ import { COVENANT_LINES } from '@/lib/product-copy'
 
 export const metadata: Metadata = {
   title: 'How Remain Faithful Works: Partners, Protection, and Daily Check-Ins',
-  description: 'Create an account, invite a trusted partner, and turn on protection. Free on iPhone for adults.',
+  description: 'Create an account, invite a trusted partner, and turn on protection. Free on iPhone, and your screen content stays on your phone.',
   alternates: { canonical: 'https://www.remainfaithful.com/how-it-works' },
 }
 
@@ -133,7 +133,7 @@ export default function HowItWorksPage() {
             ))}
           </dl>
           <p className="mt-8 max-w-[66ch] leading-relaxed">
-            Your screen stays on your phone through all of it. Partners can receive a category, a severity, a time, and a short summary. The{' '}
+            Your images and screen content stay on your phone through all of it, and they are never uploaded to the cloud. Partners can receive a category, a severity, a time, and a short summary. The{' '}
             <Link href="/privacy" className="link">privacy policy</Link> has every detail.
           </p>
         </div>

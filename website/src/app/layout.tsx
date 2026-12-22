@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: '%s | Remain Faithful',
   },
   description:
-    'Choose people you trust, set protection on your own iPhone, and check in every day. Free for every adult, from Woodfield Foundation, Inc. Available on the App Store.',
+    'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone. Your images and screen content stay on your phone, never uploaded to the cloud.',
   keywords: [
     'accountability app',
     'purity',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     siteName: 'Remain Faithful',
     title: 'Remain Faithful: Free accountability with people you trust',
     description:
-      'Choose people you trust, set protection on your own iPhone, and check in every day. Free for every adult.',
+      'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone, and your screen content stays on your phone.',
     images: [
       {
         url: '/opengraph-image',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Remain Faithful: Free accountability with people you trust',
     description:
-      'Choose people you trust, set protection on your own iPhone, and check in every day. Free for every adult.',
+      'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone, and your screen content stays on your phone.',
     images: ['/opengraph-image'],
   },
   robots: {

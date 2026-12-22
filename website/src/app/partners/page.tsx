@@ -21,7 +21,7 @@ const benefits = [
   },
   {
     title: 'Simple to start',
-    body: 'Name a group, invite people by email or with a link, and write your covenant together. Each adult sets up protection on their own iPhone.',
+    body: 'Name a group, invite people by email or with a link, and write your covenant together. Each person sets up protection on their own iPhone.',
   },
   {
     title: 'Shared by everyone',
@@ -29,7 +29,7 @@ const benefits = [
   },
   {
     title: 'Dignity built in',
-    body: 'Screen content stays on each member\'s phone. Partners hear enough to start a caring conversation.',
+    body: 'Images and screen content stay on each member\'s phone, and they are never uploaded to the cloud. Partners hear enough to start a caring conversation.',
   },
 ]
 
@@ -171,7 +171,7 @@ export default function PartnersPage() {
                 { label: 'Timestamp', detail: 'When it happened' },
                 { label: 'Summary', detail: 'A short line the app wrote' },
               ]}
-              footer="Screenshots and screen content stay on the phone."
+              footer="Images and screen content stay on the phone, never in the cloud."
             />
           </div>
 

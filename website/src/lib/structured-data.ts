@@ -3,12 +3,12 @@ import {
   ALERT_TRIGGER,
   FAQ_ANDROID,
   FAQ_CHURCH,
+  FAQ_CLOUD,
   FAQ_COST,
   FAQ_DEEP_SCAN,
   FAQ_PARTNERS_SEE,
   FAQ_SLIP,
   FAQ_SPOUSE,
-  PRIVACY_POINTER,
 } from '@/lib/product-copy'
 import { donationsEnabled } from '@/lib/donations'
 
@@ -18,7 +18,7 @@ export const organizationSchema = {
   name: 'Remain Faithful',
   legalName: 'Woodfield Foundation, Inc.',
   url: 'https://www.remainfaithful.com',
-  description: 'Free accountability for adults, with people they choose. Groups of up to 12, daily check-ins, and protection on your own iPhone.',
+  description: 'Free accountability with people you choose. Groups of up to 12, daily check-ins, and protection on your own iPhone.',
   founder: {
     '@type': 'Person',
     name: 'Jeff Brewer',
@@ -42,7 +42,7 @@ export const softwareApplicationSchema = {
   name: 'Remain Faithful',
   operatingSystem: 'iOS 17+',
   applicationCategory: 'LifestyleApplication',
-  description: 'A free accountability app for adults. Choose people you trust, set protection on your own iPhone, and check in every day. Screenshots and screen content stay on the device.',
+  description: 'A free accountability app for iPhone. Choose people you trust, set protection on your own iPhone, and check in every day. Images and screen content stay on your phone, and are never uploaded to the cloud.',
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -72,11 +72,12 @@ export const websiteSchema = {
   '@type': 'WebSite',
   name: 'Remain Faithful',
   url: 'https://www.remainfaithful.com',
-  description: 'Free accountability for adults, with people they choose.',
+  description: 'Free accountability with people you choose.',
 }
 
 /** Questions on the home page. The visible list and the FAQ schema both read this. */
 export const homepageFaqs = [
+  { q: 'Is anything on my screen uploaded to the cloud?', a: FAQ_CLOUD },
   { q: 'What do my partners see?', a: FAQ_PARTNERS_SEE },
   { q: 'What happens if I slip?', a: FAQ_SLIP },
   { q: 'Can my spouse be my partner?', a: FAQ_SPOUSE },
@@ -104,7 +105,7 @@ export const howItWorksFaqs = [
       ? 'Yes, always. Every feature is included, with no subscription and no advertising. Voluntary donations from people who find it valuable keep it running.'
       : 'Yes, always. Every feature is included, with no subscription and no advertising.',
   },
-  { q: 'Who sees my data?', a: PRIVACY_POINTER },
+  { q: 'Who sees my data?', a: `${FAQ_CLOUD} The privacy policy lists what a partner can receive.` },
   { q: 'What does Remain Faithful watch for?', a: `${ALERT_TRIGGER} ${FAQ_DEEP_SCAN}` },
   {
     q: 'What name do my partners see?',

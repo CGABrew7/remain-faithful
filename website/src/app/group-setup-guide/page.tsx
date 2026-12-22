@@ -4,7 +4,7 @@ import PrintButton from '@/components/PrintButton'
 import PageHero from '@/components/PageHero'
 import AppStoreLink from '@/components/AppStoreLink'
 import { CovenantCard } from '@/components/PageParts'
-import { ALERT_TRIGGER, COVENANT_LINES, FAQ_ANDROID, FAQ_CHURCH, FAQ_DEEP_SCAN, FAQ_PARTNERS_SEE } from '@/lib/product-copy'
+import { ALERT_TRIGGER, COVENANT_LINES, FAQ_ANDROID, FAQ_CHURCH, FAQ_DEEP_SCAN, FAQ_PARTNERS_SEE, PRIVACY_LINE } from '@/lib/product-copy'
 import { donationsEnabled } from '@/lib/donations'
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ const TALKING_POINTS = [
   { label: 'What it does', text: ALERT_TRIGGER },
   { label: 'What partners see', text: FAQ_PARTNERS_SEE },
   { label: 'The covenant', text: 'Everyone in the group, including you, shares the same promise. It shapes how the group responds when someone has a hard day.' },
-  { label: 'It is a choice', text: 'Every adult decides to join, chooses what to block, and can pause or leave at any time.' },
+  { label: 'It is a choice', text: 'Each person decides to join, chooses what to block, and can pause or leave at any time.' },
 ]
 
 const TIPS = [
@@ -108,10 +108,10 @@ export default function GroupSetupGuidePage() {
       <div className="shell space-y-20 py-16 sm:py-24 print:space-y-10 print:py-6">
         <GuideSection title="How a group works">
           <p className="max-w-[66ch] text-[1.1rem] leading-relaxed">
-            Remain Faithful connects up to 12 adults who have chosen to walk together. {ALERT_TRIGGER}
+            Remain Faithful connects up to 12 people who have chosen to walk together. {ALERT_TRIGGER}
           </p>
           <p className="mt-5 max-w-[66ch] text-[1.1rem] leading-relaxed">
-            Your screen content stays on your phone. The{' '}
+            {PRIVACY_LINE} The{' '}
             <Link href="/privacy" className="link">privacy page</Link> lists what a partner can receive.
           </p>
         </GuideSection>

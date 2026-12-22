@@ -49,7 +49,7 @@ export default function ChristianAccountabilityApp() {
         breadcrumbs={[{ name: 'Christian accountability app', url: 'https://www.remainfaithful.com/christian-accountability-app' }]}
         kicker="Built for the church"
         title="A Christian accountability app built on covenant"
-        lede="Purity grows in friendship. Remain Faithful helps believers make a promise to each other, and then keep it on ordinary days and hard ones."
+        lede="Purity grows in friendship. Remain Faithful helps believers make a promise to each other, and then keep it on ordinary days and hard ones. Your screen content stays on your phone, never in the cloud."
         actions={
           <>
             <AppStoreLink />

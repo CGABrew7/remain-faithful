@@ -8,7 +8,7 @@ import { donationsEnabled } from '@/lib/donations'
 
 export const metadata: Metadata = {
   title: 'About Remain Faithful | Built by Jeff Brewer',
-  description: 'Remain Faithful is a project of Woodfield Foundation, Inc. Jeff Brewer built it to give every adult free, privacy-first accountability with people they trust.',
+  description: 'Jeff Brewer built Remain Faithful to give everyone free, privacy-first accountability with people they trust.',
   alternates: { canonical: 'https://www.remainfaithful.com/about' },
 }
 
@@ -20,7 +20,7 @@ export default function AboutPage() {
       <PageHero
         breadcrumbs={[{ name: 'About', url: 'https://www.remainfaithful.com/about' }]}
         title="Built by someone who needed it"
-        lede="Remain Faithful began with one man, one friend who would listen, and the freedom that followed. Today it is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit, and it is free for every adult."
+        lede="Remain Faithful began with one man, one friend who would listen, and the freedom that followed. Today it is a nonprofit project, and it is free for everyone."
         aside={
           <figure className="surface p-8 sm:p-10">
             <blockquote className="font-serif text-[1.45rem] font-semibold leading-snug tracking-[-0.015em] text-ink">
@@ -85,7 +85,7 @@ export default function AboutPage() {
             {[
               {
                 title: 'Privacy first',
-                desc: 'We designed the privacy model before the first line of code was written. The checking happens on your phone, and your content stays there.',
+                desc: 'We designed the privacy model before the first line of code was written. The checking happens on your phone. Your images and content stay there, and they are never uploaded to the cloud.',
               },
               {
                 title: 'Free for everyone',
@@ -97,7 +97,7 @@ export default function AboutPage() {
               },
               {
                 title: 'Grounded in faith',
-                desc: 'Remain Faithful is built from a Christian perspective on purity, covenant, and community, and it is open to any adult who finds the model valuable.',
+                desc: 'Remain Faithful is built from a Christian perspective on purity, covenant, and community, and it is open to anyone who finds the model valuable.',
               },
             ].map((v) => (
               <div key={v.title} className="border-t border-hairline py-8">
@@ -157,7 +157,7 @@ export default function AboutPage() {
                 ))}
               </dl>
               <p className="border-t border-hairline pt-5 text-[0.95rem] leading-relaxed">
-                Donations are made through Woodfield Foundation, Inc., a 501(c)(3) nonprofit organization, and are tax-deductible to the extent allowed by law. Processed securely via Stripe.
+                Remain Faithful is a nonprofit project. The giving page has the full details, and every gift is processed securely by Stripe.
               </p>
             </div>
           </div>

@@ -49,7 +49,7 @@ export default function ChurchAccountability() {
         breadcrumbs={[{ name: 'Church accountability', url: 'https://www.remainfaithful.com/church-accountability' }]}
         kicker="For pastors and ministry leaders"
         title="Church accountability software, free for every ministry"
-        lede="Give your groups a steady way to care for each other all week long. Remain Faithful is free for every church of every size."
+        lede="Give your groups a steady way to care for each other all week long. Remain Faithful is free for every church of every size, and each member's screen content stays on their own phone."
         actions={
           <>
             <Link href="/partners#pilot" className="btn-wax">Register your church</Link>

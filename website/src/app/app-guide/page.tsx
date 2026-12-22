@@ -5,6 +5,7 @@ import PhoneFrame from '@/components/PhoneFrame'
 import PageHero from '@/components/PageHero'
 import { ClosingCta } from '@/components/PageParts'
 import AppStoreLink from '@/components/AppStoreLink'
+import { PRIVACY_LINE } from '@/lib/product-copy'
 import { guideParts, type GuideScreen } from './guide-content'
 
 export const metadata: Metadata = {
@@ -26,12 +27,12 @@ export default function AppGuidePage() {
           <dl className="surface p-7 sm:p-9">
             <dt className="heading !text-[1.4rem]">What stays on your phone</dt>
             <dd className="mt-2 leading-relaxed">
-              Screenshots and screen content stay on the device. The{' '}
+              {PRIVACY_LINE} The{' '}
               <Link href="/privacy" className="link">privacy page</Link> lists what a partner can receive.
             </dd>
-            <dt className="heading mt-7 !text-[1.4rem]">Who it is for</dt>
+            <dt className="heading mt-7 !text-[1.4rem]">What you need</dt>
             <dd className="mt-2 leading-relaxed">
-              Adults 18 and older who choose accountability on their own iPhone, with people they trust. You will need iOS 17 or later.
+              An iPhone with iOS 17 or later, and at least one person you trust.
             </dd>
           </dl>
         }
