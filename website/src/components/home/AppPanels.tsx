@@ -28,7 +28,7 @@ export function Notice({ title, body, when = 'now', className = '' }: {
 export function ShieldPanel() {
   return (
     <div
-      className="panel flex min-h-[25rem] flex-col p-6 text-center"
+      className="panel flex h-full min-h-[25rem] flex-col p-6 text-center"
       role="img"
       aria-label="The shield over a chosen app. It reads: Remain Faithful. Your partner is standing with you. The button reads Open Remain Faithful."
     >
@@ -51,7 +51,7 @@ const WAVE = [22, 34, 52, 40, 66, 88, 58, 44, 72, 96, 80, 54, 38, 62, 84, 70, 46
 export function VoicePanel() {
   return (
     <div
-      className="panel flex min-h-[25rem] flex-col p-6"
+      className="panel flex h-full min-h-[25rem] flex-col p-6"
       role="img"
       aria-label="The screen after a blocked app is opened. It plays your own recording under the words Hear why you started, then offers Tell my partner and Not now."
     >
@@ -79,7 +79,7 @@ export function VoicePanel() {
 export function SupportPanel() {
   return (
     <div
-      className="panel flex min-h-[25rem] flex-col p-6 text-center"
+      className="panel flex h-full min-h-[25rem] flex-col p-6 text-center"
       role="img"
       aria-label="The support screen. It reads: You Are Not Alone. Your accountability partners want to hear from you right now. The button reads Alert Partners and Group."
     >
@@ -105,7 +105,7 @@ export function SupportPanel() {
 export function CheckInPanel() {
   return (
     <div
-      className="panel p-5 sm:p-6"
+      className="panel flex h-full flex-col p-5 sm:p-6"
       role="img"
       aria-label="The daily check-in. Three choices: Steady, Asking for support, and Had a slip. Steady is chosen, with a short note and a Send check-in button."
     >
@@ -127,7 +127,9 @@ export function CheckInPanel() {
         ))}
       </div>
       <p className="panel-row mt-2 px-4 py-3 leading-snug text-[#C5CBE0]">Long day, good evening. Grateful for you guys.</p>
-      <span className="panel-btn mt-4">Send check-in</span>
+      <div className="mt-auto pt-4">
+        <span className="panel-btn">Send check-in</span>
+      </div>
     </div>
   )
 }
@@ -135,7 +137,7 @@ export function CheckInPanel() {
 export function DeepScanPanel() {
   return (
     <div
-      className="panel p-5 sm:p-6"
+      className="panel flex h-full flex-col p-5 sm:p-6"
       role="img"
       aria-label="The Deep Scan agreement. Partners can receive a category, a severity, a confidence level, a time, and a notice when Deep Scan stops. The buttons read I agree and Not now."
     >
@@ -155,7 +157,7 @@ export function DeepScanPanel() {
           </li>
         ))}
       </ul>
-      <div className="mt-4 grid grid-cols-2 gap-2.5">
+      <div className="mt-auto grid grid-cols-2 gap-2.5 pt-4">
         <span className="panel-btn panel-btn-quiet">Not now</span>
         <span className="panel-btn">I agree</span>
       </div>

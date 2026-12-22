@@ -52,19 +52,16 @@ const hardMoment = [
     title: 'The app you chose stays closed',
     body: 'Pick your own apps to block, or let Session Shield keep them covered until you start a Deep Scan. What opens instead is a reminder that someone is with you.',
     panel: <ShieldPanel />,
-    offset: '',
   },
   {
     title: 'You hear your own voice',
     body: 'Record why you started on a day when you feel strong. When temptation hits, Future Self plays it back to you. The recording stays on your phone.',
     panel: <VoicePanel />,
-    offset: 'lg:mt-20',
   },
   {
     title: 'One tap reaches your people',
     body: 'I Need Support sends a message to every partner and everyone in your group. They know to call, to text, and to pray.',
     panel: <SupportPanel />,
-    offset: 'lg:mt-40',
   },
 ]
 
@@ -155,12 +152,12 @@ export default function HomePage() {
             </p>
           </div>
 
-          <ol className="mt-14 grid gap-14 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-7">
+          <ol className="mt-14 grid gap-14 lg:mt-16 lg:grid-cols-3 lg:gap-x-7 lg:gap-y-0">
             {hardMoment.map((moment) => (
-              <li key={moment.title} className={`flex flex-col ${moment.offset}`}>
-                <h3 className="heading">{moment.title}</h3>
-                <p className="mb-7 mt-3 max-w-[42ch] leading-relaxed">{moment.body}</p>
-                <div className="lift">{moment.panel}</div>
+              <li key={moment.title} className="grid content-start md:max-lg:grid-cols-2 md:max-lg:gap-x-10 lg:row-span-3 lg:grid-rows-subgrid">
+                <h3 className="heading md:max-lg:self-end">{moment.title}</h3>
+                <p className="mb-7 mt-3 max-w-[42ch] leading-relaxed md:max-lg:mb-0">{moment.body}</p>
+                <div className="lift md:max-lg:col-start-2 md:max-lg:row-span-2 md:max-lg:row-start-1 lg:h-full">{moment.panel}</div>
               </li>
             ))}
           </ol>
@@ -215,24 +212,24 @@ export default function HomePage() {
               <CovenantTable />
             </div>
 
-            <div className="mt-20 grid gap-6 lg:mt-28 lg:grid-cols-2">
-              <article className="surface grid gap-8 p-6 sm:p-9 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:items-center">
-                <div>
-                  <h3 className="heading">A short check-in, every day</h3>
-                  <p className="mt-4 leading-relaxed">
-                    Say how today is going, add a short note, and send it. Your partners and your group send theirs, and the rhythm does the rest. A daily reminder is there if you want one.
-                  </p>
+            <div className="mt-20 grid gap-6 lg:mt-28 lg:grid-cols-2 xl:grid-rows-[auto_1fr]">
+              <article className="surface grid content-start gap-x-8 gap-y-0 p-6 sm:p-9 lg:row-span-3 lg:grid-rows-subgrid xl:row-span-2 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                <h3 className="heading">A short check-in, every day</h3>
+                <p className="mb-8 mt-4 leading-relaxed xl:mb-0">
+                  Say how today is going, add a short note, and send it. Your partners and your group send theirs, and the rhythm does the rest. A daily reminder is there if you want one.
+                </p>
+                <div className="xl:col-start-2 xl:row-span-2 xl:row-start-1">
+                  <CheckInPanel />
                 </div>
-                <CheckInPanel />
               </article>
-              <article className="surface grid gap-8 p-6 sm:p-9 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:items-center">
-                <div>
-                  <h3 className="heading">Deep Scan, when you ask for it</h3>
-                  <p className="mt-4 leading-relaxed">
-                    Start a session when you want an extra layer of care. You read what will be shared, you agree to it, and you begin it yourself. Your iPhone does all of the checking on the phone.
-                  </p>
+              <article className="surface grid content-start gap-x-8 gap-y-0 p-6 sm:p-9 lg:row-span-3 lg:grid-rows-subgrid xl:row-span-2 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                <h3 className="heading">Deep Scan, when you ask for it</h3>
+                <p className="mb-8 mt-4 leading-relaxed xl:mb-0">
+                  Start a session when you want an extra layer of care. You read what will be shared, you agree to it, and you begin it yourself. Your iPhone does all of the checking on the phone.
+                </p>
+                <div className="xl:col-start-2 xl:row-span-2 xl:row-start-1">
+                  <DeepScanPanel />
                 </div>
-                <DeepScanPanel />
               </article>
             </div>
           </div>
@@ -301,7 +298,7 @@ export default function HomePage() {
         </section>
 
         <section className="section bg-white" aria-labelledby="free-heading">
-          <div className={`shell grid items-center gap-12 ${giving ? 'lg:grid-cols-2 lg:gap-20' : ''}`}>
+          <div className={`shell grid items-start gap-12 ${giving ? 'lg:grid-cols-2 lg:gap-20' : ''}`}>
             <div>
               <h2 id="free-heading" className="title">Free for everyone. Always.</h2>
               <p className="lede mt-6 max-w-[50ch]">

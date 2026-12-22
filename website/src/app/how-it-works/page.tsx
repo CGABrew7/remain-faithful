@@ -140,7 +140,7 @@ export default function HowItWorksPage() {
       </section>
 
       <section className="section bg-white">
-        <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">It begins with a covenant</h2>
             <p className="lede mt-6 max-w-[52ch]">

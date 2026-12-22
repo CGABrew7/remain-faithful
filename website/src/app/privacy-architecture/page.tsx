@@ -221,7 +221,7 @@ export default function PrivacyArchitecturePage() {
             </p>
           </div>
 
-          <ol className="grid gap-3 md:grid-cols-5">
+          <ol className="grid gap-3 md:grid-cols-5 md:gap-y-0">
             {[
               { label: 'Your phone', sub: 'Checks happen here, and screen content stays here' },
               { label: 'Alert metadata', sub: 'Category, severity, time, and a short summary' },
@@ -229,7 +229,7 @@ export default function PrivacyArchitecturePage() {
               { label: 'Apple push', sub: 'Carries the notice over HTTPS' },
               { label: "Your partner's phone", sub: 'The notice arrives, and a friend reaches out' },
             ].map((node, i) => (
-              <li key={node.label} className="surface p-6">
+              <li key={node.label} className="surface p-6 md:row-span-3 md:grid md:grid-rows-subgrid">
                 <span className="font-serif text-[1.7rem] font-semibold leading-none text-wax" aria-hidden="true">{i + 1}</span>
                 <h3 className="heading mt-4 !text-[1.25rem]">{node.label}</h3>
                 <p className="mt-2 leading-snug">{node.sub}</p>
@@ -291,7 +291,7 @@ export default function PrivacyArchitecturePage() {
       {/* Section 5: Open source, on purpose */}
       <section className="section">
         <div className="shell">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid items-start gap-12 md:grid-cols-2">
             <div>
               <h2 className="title mb-5 !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">Open source, on purpose</h2>
               <p className="text-ink-soft leading-relaxed mb-4">
