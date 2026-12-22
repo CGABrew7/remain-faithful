@@ -20,7 +20,7 @@ export function RelatedPosts({ posts }: { posts: RelatedPost[] }) {
           >
             <h3 className="font-serif text-lg text-ink mb-1">{post.title}</h3>
             <p className="text-ink-soft leading-relaxed">{post.description}</p>
-            <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-faint mt-2 block">{post.readTime}</span>
+            <span className="text-base font-medium text-ink-faint mt-2 block">{post.readTime}</span>
           </Link>
         ))}
       </div>

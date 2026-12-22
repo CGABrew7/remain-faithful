@@ -32,5 +32,15 @@ export const FAQ_COST =
 export const FAQ_ANDROID =
   'Remain Faithful is on iPhone today, and an Android version is planned. Leave your email under Android updates on the home page, and we will write when there is news.'
 
+/** Taken from the starter covenant in the iPhone app (GroupView.swift). */
+export const COVENANT_LINES = [
+  'We commit to actively pursue sexual purity in thought, word, and deed.',
+  'We commit to pray regularly for each member of this group.',
+  'We will respond promptly with encouragement, prayer, and accountability.',
+  'We take responsibility for one another\'s spiritual health.',
+  'We will spur one another toward the grace of Jesus Christ and the freedom He provides.',
+]
+
+/** Used where the full technical detail belongs: the privacy policy and the comparison pages. */
 export const FAQ_STREAMING =
   'Deep Scan is optional and runs on your phone after you start the system broadcast. DRM video apps such as Netflix keep their frames in the player, so those frames are a black image on the phone. Screenshots and screen content stay on your phone. A Deep Scan notice can include a category, a severity, a confidence level, and a time. A heartbeat can leave the phone from the app while protection is on.'

@@ -67,7 +67,7 @@ export default function DonateButton() {
         rel="noopener noreferrer"
         className="btn-wax w-full self-center px-8 sm:w-auto sm:min-w-64"
       >
-        Give <span className="tabular-nums">${selected}{recurring ? '/mo' : ''}</span>
+        <span className="tabular-nums">Give ${selected}{recurring ? '/mo' : ''}</span>
         <span className="sr-only"> (opens Stripe in a new tab)</span>
       </a>
 

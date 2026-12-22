@@ -42,7 +42,7 @@ export default function Nav() {
   const isCurrent = (href: string) => !href.includes('#') && pathname === href
 
   return (
-    <header className="site-nav fixed inset-x-0 top-0 z-50 bg-[#0A1638]/90 text-ink-soft shadow-[0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md">
+    <header className="site-nav fixed inset-x-0 top-0 z-50 bg-[#0A1638]/[0.97] text-ink-soft shadow-[0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md">
       <div className="shell flex h-[4.25rem] items-center justify-between gap-3">
         <Link href="/" className="flex min-h-11 items-center gap-2.5">
           <ShieldMark />

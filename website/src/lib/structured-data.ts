@@ -96,45 +96,35 @@ export const homepageFaqSchema = {
   })),
 }
 
+/** Questions on How it works. The visible list and the FAQ schema both read this. */
+export const howItWorksFaqs = [
+  {
+    q: 'Is Remain Faithful really free?',
+    a: donationsEnabled()
+      ? 'Yes, always. Every feature is included, with no subscription and no advertising. Voluntary donations from people who find it valuable keep it running.'
+      : 'Yes, always. Every feature is included, with no subscription and no advertising.',
+  },
+  { q: 'Who sees my data?', a: PRIVACY_POINTER },
+  { q: 'What does Remain Faithful watch for?', a: `${ALERT_TRIGGER} ${FAQ_DEEP_SCAN}` },
+  {
+    q: 'What name do my partners see?',
+    a: 'You choose your display name when you create your account, and your partners see that name. Accountability works best between people who know each other, so most people use their real name.',
+  },
+  {
+    q: 'How do I leave a group?',
+    a: 'Open Settings, tap Manage Groups, then tap Leave Group. The other members are notified. Your alert history stays with your account, and it is deleted when you delete the account.',
+  },
+  { q: 'Is there an Android version?', a: FAQ_ANDROID },
+]
+
 export const howItWorksFaqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Is Remain Faithful really free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: donationsEnabled()
-          ? 'Yes, always. Remain Faithful has no subscription tier, no premium features, and no advertising. The app is sustained by voluntary donations from users who find it valuable. This model is committed to indefinitely.'
-          : 'Yes, always. Remain Faithful has no subscription tier, no premium features, and no advertising.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Who sees my data when using Remain Faithful?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: PRIVACY_POINTER,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What exactly does Remain Faithful monitor?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `${ALERT_TRIGGER} ${FAQ_DEEP_SCAN}`,
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I be anonymous on Remain Faithful?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You choose your display name when you create your account, and your partners see that name. Accountability works best between people who know each other, so most people use their real name.',
-      },
-    },
-  ],
+  mainEntity: howItWorksFaqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 }
 
 export function blogPostSchema(post: {

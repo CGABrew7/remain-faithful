@@ -72,7 +72,7 @@ export default function AcceptInviteForm({
     >
       <h2 className="font-serif text-2xl text-white">Already have an account?</h2>
       <p className="text-sm leading-relaxed text-ink-soft">
-        Sign in with the email this invite was sent to, then accept. Signing in on the iPhone by itself does not accept the invite.
+        Sign in with the email this invite was sent to, then accept the invite here.
       </p>
       {shield.slot}
       <div>

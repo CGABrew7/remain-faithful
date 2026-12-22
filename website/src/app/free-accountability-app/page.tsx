@@ -1,210 +1,151 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import AppStoreLink from '@/components/AppStoreLink'
+import FaqAccordion from '@/components/FaqAccordion'
 import { JsonLd } from '@/components/JsonLd'
+import PageHero from '@/components/PageHero'
+import { CheckList, ClosingCta, SectionHead } from '@/components/PageParts'
 import { softwareApplicationSchema } from '@/lib/structured-data'
 import { COMPETITOR_PRICING_NOTE } from '@/lib/competitor-pricing'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { donationsEnabled } from '@/lib/donations'
 
 export const metadata: Metadata = {
   title: 'Free Accountability App for iPhone | No Subscription, No Ads',
-  description: 'Remain Faithful is a free accountability app for iPhone. No subscription tiers. No premium features. No ads. On-device AI, privacy-first, built for Christians serious about purity.',
+  description: 'Remain Faithful is a free accountability app for iPhone, with every feature included. Partners, groups of up to 12, daily check-ins, blocking, and on-device Deep Scan.',
   alternates: { canonical: 'https://www.remainfaithful.com/free-accountability-app' },
 }
+
+const faqs = [
+  {
+    q: 'Why is Remain Faithful free?',
+    a: 'Voluntary donations through Woodfield Foundation, Inc., a 501(c)(3) nonprofit, pay for it. The founder believes everyone should have a friend in their corner, whatever their budget. People who find the app valuable can choose to support it, and everyone uses the same app.',
+  },
+  {
+    q: 'Will Remain Faithful stay free?',
+    a: 'Yes. Every feature is included today, and every feature will stay included. The donation model was chosen so the only goal is helping people.',
+  },
+  {
+    q: 'How is it paid for?',
+    a: 'Remain Faithful is a nonprofit project sustained by voluntary donations. Gifts cover servers and push notifications, development time is volunteered, and the founder personally funds any shortfall.',
+  },
+  {
+    q: 'How do I know my data stays private?',
+    a: 'The source code is public on GitHub, so anyone can read exactly how it works. Your screen content stays on your phone, and your information is never sold.',
+  },
+]
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Why is Remain Faithful free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Remain Faithful is funded by voluntary donations through Woodfield Foundation, Inc., a 501(c)(3) nonprofit. The founder believes no one should face a financial barrier to accountability. Donors who find the app valuable choose to support it; those who cannot afford to donate use it free of charge.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Will Remain Faithful stay free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. The commitment is indefinite. There will never be a subscription tier, a premium version, or paywalled features. The donation model is designed specifically to avoid creating financial incentives that would conflict with keeping the app free.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How does Remain Faithful make money if it is free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'It does not make money. Remain Faithful is a nonprofit project sustained by voluntary donations. Server costs run approximately $80 per month. Donors who find the app valuable contribute to cover those costs. The founder personally funds any shortfall.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is there a catch?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. No ads, no data selling, no premium upsells. The codebase is open source so anyone can verify this. The only ask is an optional voluntary donation if you find the app valuable.',
-      },
-    },
-  ],
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 }
 
+const pricing = [
+  ['Remain Faithful', 'Free', 'Every feature included'],
+  ['Covenant Eyes', '$18/mo or $198/yr', 'Account price, not per-user'],
+  ['Ever Accountable', '$129/yr', 'One reporting user'],
+  ['Accountable2You', '$121/yr', 'Personal plan'],
+]
+
 export default function FreeAccountabilityApp() {
+  const giving = donationsEnabled()
   return (
     <>
       <JsonLd data={softwareApplicationSchema} />
-      {donationsEnabled() && <JsonLd data={faqSchema} />}
+      {giving && <JsonLd data={faqSchema} />}
 
-      <div className="pt-24 pb-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ name: 'Free Accountability App', url: 'https://www.remainfaithful.com/free-accountability-app' }]} />
+      <PageHero
+        breadcrumbs={[{ name: 'Free accountability app', url: 'https://www.remainfaithful.com/free-accountability-app' }]}
+        title="A free accountability app with everything included"
+        lede="Remain Faithful gives every adult the same full app on iPhone: partners, groups, daily check-ins, blocking, and an optional on-device Deep Scan. It is free the way a library is free, because it belongs to everyone who needs it."
+        actions={
+          <>
+            <AppStoreLink />
+            <Link href="/how-it-works" className="btn-ghost">See how it works</Link>
+          </>
+        }
+      />
 
-          {/* Hero */}
-          <div className="mb-14">
-            <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-4">100% Free, Forever</p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
-              The Only Free Accountability App That Actually Works
-            </h1>
-            <p className="text-ink-soft text-lg leading-relaxed mb-6">
-              Remain Faithful is a free accountability app for iPhone. No subscription. No premium features. No advertising. On-device AI keeps your screen content private. Built for Christians serious about purity.
-            </p>
-            <Link href="/#download" className="btn-wax">
-              Get started (Free)
-            </Link>
-          </div>
-
-          {/* Why "free" usually isn't */}
-          <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-5">Why Most &quot;Free&quot; Accountability Apps Aren&apos;t Really Free</h2>
-            <p className="text-ink-soft leading-relaxed mb-4">
-              Most apps that advertise as free use one of three models, and none of them are actually free in any meaningful sense.
-            </p>
-            <div className="space-y-4">
-              {[
-                { label: 'Freemium', body: 'The app is free but the features that actually work are locked behind a subscription. You download it, discover it is limited, and pay. This is the most common model in the accountability app space.' },
-                { label: 'Free trial', body: 'The app is free for 7 or 14 days, then automatically charges. You have to remember to cancel. Many people do not.' },
-                { label: 'Ad-supported', body: 'The app is free because your attention is the product. Ads are served to you. For a purity accountability app, this creates an obvious problem: the ads themselves may be the temptation.' },
-              ].map((item) => (
-                <div key={item.label} className="p-5 rounded-sm border border-hairline bg-paper-deep">
-                  <h3 className="font-semibold text-ink mb-2">{item.label}</h3>
-                  <p className="text-sm text-ink-soft leading-relaxed">{item.body}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-ink-soft leading-relaxed mt-6">
-              Remain Faithful is none of these. It is free in the same way that a library is free: because someone decided the service should be accessible to everyone, and funded it accordingly.
-            </p>
-          </section>
-
-          {donationsEnabled() && <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-5">How Remain Faithful Is Funded</h2>
-            <p className="text-ink-soft leading-relaxed mb-4">
-              Remain Faithful is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit organization. Donations are tax-deductible to the extent allowed by law. The model is simple: people who find the app valuable donate voluntarily. People who cannot afford to donate use it free.
-            </p>
-            <div className="grid sm:grid-cols-3 gap-4 mb-6">
-              {[
-                { label: 'Monthly server costs', value: '~$80', note: 'Go backend, database, push notifications' },
-                { label: 'Development', value: 'Volunteer', note: 'Founder donates time' },
-                { label: 'Required donation', value: '$0', note: 'Never required, always optional' },
-              ].map((item) => (
-                <div key={item.label} className="p-5 rounded-sm border border-hairline bg-paper-deep text-center">
-                  <p className="text-xs text-ink-soft uppercase tracking-wide mb-1">{item.label}</p>
-                  <p className="font-serif font-bold text-wax text-2xl mb-1">{item.value}</p>
-                  <p className="text-xs text-ink-soft">{item.note}</p>
-                </div>
-              ))}
-            </div>
-          </section>}
-
-          {/* Full feature list */}
-          <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-5">Everything Free. No Asterisk.</h2>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {[
-                'Always-on Family Controls filtering',
-                'On-device AI screen analysis (Deep Scan)',
-                'One-to-one accountability partnerships',
-                'Group accountability mode (up to 12 members)',
-                'Covenant-based partner system',
-                'Discreet alert notifications to partners',
-                'App and category blocking',
-                'Open source codebase on GitHub',
-                'No ads, ever',
-                'No data selling, ever',
-                'No premium tier, ever',
-                'Privacy-first architecture',
-              ].map((feature) => (
-                <div key={feature} className="flex items-center gap-3 p-3 rounded-lg border border-hairline bg-paper-deep">
-                  <svg className="flex-shrink-0 text-wax" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span className="text-sm text-ink-soft">{feature}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Cost comparison */}
-          <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-5">What You&apos;d Pay for Equivalent Features Elsewhere</h2>
-            <div className="overflow-x-auto rounded-sm border border-hairline">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-hairline bg-paper-deep">
-                    <th className="text-left p-4 text-ink-soft font-semibold">App</th>
-                    <th className="text-center p-4 text-ink-soft font-semibold">Public list price</th>
-                    <th className="text-center p-4 text-ink-soft font-semibold">Notes</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    ['Remain Faithful', 'Free', 'No subscription'],
-                    ['Covenant Eyes', '$18/mo or $198/yr', 'Account price, not per-user'],
-                    ['Ever Accountable', '$129/yr', 'One reporting user'],
-                    ['Accountable2You', '$121/yr', 'Personal plan'],
-                  ].map(([app, ind, fam], i) => (
-                    <tr key={i} className={`border-b border-hairline ${i === 0 ? 'bg-wax/5' : i % 2 === 0 ? 'bg-paper-deep' : 'bg-paper'}`}>
-                      <td className={`p-4 font-medium ${i === 0 ? 'text-wax' : 'text-ink-soft'}`}>{app}</td>
-                      <td className={`p-4 text-center ${i === 0 ? 'text-wax font-bold' : 'text-ink-soft'}`}>{ind}</td>
-                      <td className={`p-4 text-center ${i === 0 ? 'text-wax font-bold' : 'text-ink-soft'}`}>{fam}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs text-ink-faint mt-2">{COMPETITOR_PRICING_NOTE}</p>
-          </section>
-
-          {donationsEnabled() && <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-6">Common Questions About the Free Model</h2>
-            <div className="space-y-4">
-              {[
-                { q: 'Why is Remain Faithful free?', a: 'Remain Faithful is funded by voluntary donations through Woodfield Foundation, Inc., a 501(c)(3) nonprofit. The founder believes no one should face a financial barrier to accountability. Donors who find the app valuable choose to support it; those who cannot afford to donate use it free of charge.' },
-                { q: 'Will Remain Faithful stay free?', a: 'Yes. The commitment is indefinite. There will never be a subscription tier, a premium version, or paywalled features. The donation model is designed specifically to avoid creating financial incentives that would conflict with keeping the app free.' },
-                { q: 'How does Remain Faithful make money if it is free?', a: 'It does not make money. Remain Faithful is a nonprofit project sustained by voluntary donations. Server costs run approximately $80 per month. Donors who find the app valuable contribute to cover those costs. The founder personally funds any shortfall.' },
-                { q: 'Is there a catch?', a: 'No. No ads, no data selling, no premium upsells. The codebase is open source so anyone can verify this. The only ask is an optional voluntary donation if you find the app valuable.' },
-              ].map((faq) => (
-                <div key={faq.q} className="rounded-sm border border-hairline bg-paper-deep p-6">
-                  <h3 className="font-semibold text-ink mb-3">{faq.q}</h3>
-                  <p className="text-sm text-ink-soft leading-relaxed">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>}
-
-          {/* CTA */}
-          <div className="text-center p-10 rounded-sm border border-wax/25" >
-            <h2 className="font-serif text-2xl font-bold text-ink mb-4">Get started. It&apos;s Free.</h2>
-            <p className="text-ink-soft mb-6">No credit card. No subscription. No catch.</p>
-            <Link href="/#download" className="btn-wax">
-              Get started
-            </Link>
-            <p className="text-xs text-ink-faint mt-4">
-              Compare alternatives: <Link href="/compare/covenant-eyes" className="text-wax hover:underline">vs Covenant Eyes</Link> &middot; <Link href="/compare/ever-accountable" className="text-wax hover:underline">vs Ever Accountable</Link> &middot; <Link href="/compare/accountable2you" className="text-wax hover:underline">vs Accountable2You</Link>
-            </p>
-          </div>
+      <section className="section">
+        <div className="shell">
+          <SectionHead title="Everything you get, from day one" />
+          <CheckList
+            className="gap-y-4 text-lg sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12"
+            items={[
+              'One-to-one accountability partners',
+              'Groups of up to 12 with a shared covenant',
+              'Daily check-ins with a gentle reminder',
+              'Blocking for the apps and categories you choose',
+              'Alerts when your protection changes',
+              'Session Shield for the apps that need extra care',
+              'Future Self recordings in your own voice',
+              'I Need Support, one tap to reach your people',
+              'Deep Scan, an optional check that runs on your phone',
+              'Screen content that stays on your device',
+              'Source code anyone can read on GitHub',
+              'An ad-free app for every adult',
+            ]}
+          />
         </div>
-      </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="shell">
+          <SectionHead title="What the same kind of help costs elsewhere">
+            Published prices from the most common accountability apps.
+          </SectionHead>
+          <div className="surface overflow-x-auto !bg-paper" role="region" aria-label="Published prices" tabIndex={0}>
+            <table className="w-full min-w-[34rem] text-left">
+              <thead>
+                <tr className="text-ink">
+                  <th className="px-6 py-5 font-semibold sm:px-8">App</th>
+                  <th className="px-6 py-5 font-semibold">Public list price</th>
+                  <th className="px-6 py-5 font-semibold sm:px-8">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricing.map(([app, price, note], i) => (
+                  <tr key={app} className={`border-t border-hairline ${i === 0 ? 'bg-wax/20 font-semibold text-ink' : ''}`}>
+                    <td className="px-6 py-5 text-ink sm:px-8">{app}</td>
+                    <td className="px-6 py-5 tabular-nums">{price}</td>
+                    <td className="px-6 py-5 sm:px-8">{note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 max-w-[80ch] text-[0.95rem] text-ink-faint">{COMPETITOR_PRICING_NOTE}</p>
+          <p className="mt-6 leading-relaxed">
+            Read the full comparisons:{' '}
+            <Link href="/compare/covenant-eyes" className="link">Covenant Eyes</Link>,{' '}
+            <Link href="/compare/ever-accountable" className="link">Ever Accountable</Link>, and{' '}
+            <Link href="/compare/accountable2you" className="link">Accountable2You</Link>.
+          </p>
+        </div>
+      </section>
+
+      {giving && (
+        <section className="section">
+          <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <div>
+              <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">Carried by people who care</h2>
+              <p className="lede mt-6">
+                Remain Faithful is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law.
+              </p>
+              <Link href="/give" className="btn-ghost mt-8">Give a gift</Link>
+            </div>
+            <FaqAccordion faqs={faqs} />
+          </div>
+        </section>
+      )}
+
+      <ClosingCta title="Start today, for free">
+        Download the app, and invite one person you trust.
+      </ClosingCta>
     </>
   )
 }

@@ -21,14 +21,14 @@ export default function DonationSuccessBanner() {
   if (!donationsEnabled() || !show) return null
 
   return (
-    <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4" data-clarity-mask="true">
+    <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4" role="status" data-clarity-mask="true">
       <div
-        className="flex items-start gap-4 rounded-[20px] bg-paper-raised p-5"
+        className="day flex items-start gap-4 rounded-[20px] !bg-white p-5"
         style={{ boxShadow: 'var(--shadow-border)' }}
       >
         <div className="flex-1">
           <p className="font-serif text-lg text-ink mb-1">Thank you for your donation.</p>
-          <p className="text-sm text-ink-soft leading-relaxed">
+          <p className="text-base text-ink-soft leading-relaxed">
             Your support keeps Remain Faithful free for everyone. We&apos;re deeply grateful.
           </p>
         </div>

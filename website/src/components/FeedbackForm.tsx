@@ -111,7 +111,7 @@ export default function FeedbackForm() {
   return (
     <form onSubmit={handleSubmit} className="relative space-y-6" noValidate={false}>
       <fieldset>
-        <legend className="mb-3 block font-mono text-[12px] tracking-[0.06em] text-ink">
+        <legend className="mb-3 block text-base font-medium text-ink">
           What kind of feedback? <span className="text-wax">*</span>
         </legend>
         <div className="grid gap-3 sm:grid-cols-3">
@@ -123,7 +123,7 @@ export default function FeedbackForm() {
                 className={`flex min-h-11 cursor-pointer flex-col rounded-sm border p-4 transition-colors duration-200 ${
                   active
                     ? 'border-wax bg-wax/10'
-                    : 'border-white/15 bg-paper-deep hover:border-white/30'
+                    : 'border-hairline bg-paper-deep hover:border-wax'
                 }`}
               >
                 <input
@@ -135,7 +135,7 @@ export default function FeedbackForm() {
                   className="sr-only"
                 />
                 <span className={`font-semibold ${active ? 'text-wax' : 'text-ink'}`}>{t.label}</span>
-                <span className="mt-1 text-sm leading-snug text-ink-soft">{t.hint}</span>
+                <span className="mt-1 text-base leading-snug text-ink-soft">{t.hint}</span>
               </label>
             )
           })}
@@ -143,7 +143,7 @@ export default function FeedbackForm() {
       </fieldset>
 
       <div>
-        <label htmlFor="fb-area" className="mb-2 block font-mono text-[12px] tracking-[0.06em] text-ink">
+        <label htmlFor="fb-area" className="mb-2 block text-base font-medium text-ink">
           Which part of the app?
         </label>
         <select
@@ -160,7 +160,7 @@ export default function FeedbackForm() {
       </div>
 
       <div>
-        <label htmlFor="fb-summary" className="mb-2 block font-mono text-[12px] tracking-[0.06em] text-ink">
+        <label htmlFor="fb-summary" className="mb-2 block text-base font-medium text-ink">
           {type === 'Problem' ? 'What went wrong, in a few words' : 'Your idea, in a few words'}{' '}
           <span className="text-wax">*</span>
         </label>
@@ -177,7 +177,7 @@ export default function FeedbackForm() {
       </div>
 
       <div>
-        <label htmlFor="fb-details" className="mb-2 block font-mono text-[12px] tracking-[0.06em] text-ink">
+        <label htmlFor="fb-details" className="mb-2 block text-base font-medium text-ink">
           Tell us more <span className="text-wax">*</span>
         </label>
         <textarea
@@ -194,14 +194,14 @@ export default function FeedbackForm() {
           }
           className="input-field resize-y"
         />
-        <p className="mt-2 text-sm text-ink-faint">
+        <p className="mt-2 text-base text-ink-faint">
           Please do not include anything private about someone else.
         </p>
       </div>
 
       {type === 'Problem' && (
         <div>
-          <label htmlFor="fb-device" className="mb-2 block font-mono text-[12px] tracking-[0.06em] text-ink">
+          <label htmlFor="fb-device" className="mb-2 block text-base font-medium text-ink">
             iPhone model and iOS version
           </label>
           <input
@@ -218,7 +218,7 @@ export default function FeedbackForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="fb-name" className="mb-2 block font-mono text-[12px] tracking-[0.06em] text-ink">
+          <label htmlFor="fb-name" className="mb-2 block text-base font-medium text-ink">
             Name <span className="text-wax">*</span>
           </label>
           <input
@@ -234,7 +234,7 @@ export default function FeedbackForm() {
           />
         </div>
         <div>
-          <label htmlFor="fb-email" className="mb-2 block font-mono text-[12px] tracking-[0.06em] text-ink">
+          <label htmlFor="fb-email" className="mb-2 block text-base font-medium text-ink">
             Email <span className="text-wax">*</span>
           </label>
           <input
@@ -248,13 +248,13 @@ export default function FeedbackForm() {
             placeholder="you@example.com"
             className="input-field"
           />
-          <p className="mt-2 text-sm text-ink-faint">Only used to reply to you.</p>
+          <p className="mt-2 text-base text-ink-faint">Only used to reply to you.</p>
         </div>
       </div>
 
       {shield.slot}
       {error && (
-        <p className="form-error text-sm" role="alert">
+        <p className="form-error text-base" role="alert">
           {error}
         </p>
       )}
