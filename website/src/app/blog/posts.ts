@@ -146,7 +146,7 @@ And it points to Christ. The aim is holiness and joy in God. A clean record is n
 
 Pick one believer you trust and tell him or her the truth this week. Be specific. If no one comes to mind, ask your pastor to help you find someone. Set a regular time to meet or call. Open the Bible together, confess, pray, and keep showing up.
 
-We built Remain Faithful to help with one part of this. It is a free, open-source${donationsEnabled() ? ', donation-funded' : ''} iPhone app for adults who want to pursue sexual purity together. You choose one partner or a group of 3 to 12 people. ${ALERT_TRIGGER} ${PRIVACY_POINTER} It is for adults holding themselves accountable. The app is available for iPhone (iOS 17+). It can help start a conversation, and it cannot replace a friend, a pastor, or a local church.
+We built Remain Faithful to help with one part of this. It is a free, open-source${donationsEnabled() ? ', donation-funded' : ''} iPhone app for people who want to pursue sexual purity together. You choose one partner or a group of up to 12 people. ${ALERT_TRIGGER} ${PRIVACY_POINTER} It is for people holding themselves accountable, and it works best alongside a friend, a pastor, and a local church. The app is available for iPhone (iOS 17+).
 
 Our hope rests on Christ. He carried our sin to the cross, and he has given us his people so we do not carry our burdens alone. You were never meant to fight alone.
 
@@ -155,7 +155,7 @@ Scripture quotations are from the ESV Bible (The Holy Bible, English Standard Ve
   },
   {
     slug: 'why-accountability-fails',
-    title: 'Why Accountability Fails (And How RF Fixes It)',
+    title: 'Why Accountability Fails (And How Remain Faithful Helps)',
     excerpt:
       "Most accountability systems fail within months. Not because people aren't serious. The structure places the burden of disclosure on the person most likely to avoid it.",
     category: 'Accountability',
@@ -180,25 +180,25 @@ Traditional accountability systems create observation-by-report. You observe you
 
 Remain Faithful introduces actual observation. Not by another person watching your screen. An automatic system removes the choice to disclose. When something is flagged, your partners know. Not because you told them. Because the system did.
 
-This sounds intrusive. But consider: this is exactly what covenant accountability looks like in practice. "I'll know, and you'll know" is the implicit covenant in every accountability relationship. RF makes it explicit and automatic.
+This sounds intrusive. But consider: this is exactly what covenant accountability looks like in practice. "I'll know, and you'll know" is the implicit covenant in every accountability relationship. Remain Faithful makes it explicit and automatic.
 
 ## The Shame-Spiral Problem
 
 Here's the other failure mode: some accountability systems work too well. A partner finds out, responds poorly, and the accountability seeker feels worse than they did before. They disengage from the relationship. They disengage from the community. The accountability infrastructure that was supposed to help them becomes the source of additional trauma.
 
-We built Remain Faithful with this failure mode in mind. The covenant model requires both parties to agree upfront to respond with grace. ${PRIVACY_POINTER} That is enough information to open a conversation. It's not enough to enable judgment.
+We built Remain Faithful with this failure mode in mind. The covenant model asks everyone to agree upfront to respond with grace. ${PRIVACY_POINTER} That is enough information to open a conversation. It's not enough to enable judgment.
 
 The alert says: "Something happened." The conversation that follows determines what happens next.
 
-## What RF Does Differently
+## What Remain Faithful Does Differently
 
 Remain Faithful flips three things:
 
-**Disclosure moves from opt-in to opt-out.** When you install RF and authorize always-on filtering, disclosure is automatic. You can disable filtering at any time, but the default is transparency.
+**Disclosure moves from opt-in to opt-out.** When you install Remain Faithful and authorize always-on filtering, disclosure is automatic. You can disable filtering at any time, but the default is transparency.
 
 **The shame barrier is removed from the disclosure moment.** You don't have to choose to tell your partner. The system tells them. The conversation that follows starts from a different place than "I have to confess something."
 
-**Response is governed by covenant, not by reaction.** Partners agree before they gain access. They know what they're signing up for and what's expected of them. This shapes how they respond when an alert comes in.
+**Response is governed by covenant, not by reaction.** Partners agree on it together. They know what they're signing up for and what's expected of them. This shapes how they respond when an alert comes in.
 
 None of this replaces the relational work. The technology facilitates; the humans do the real thing. But it changes what's possible, and for anyone serious about change, that matters.
     `.trim(),
@@ -220,7 +220,7 @@ Don't send someone a link to an app without context. The conversation matters. H
 
 - **What the app does:** ${ALERT_TRIGGER}
 - **What partners see:** ${PRIVACY_POINTER}
-- **The covenant:** Both parties commit to telling the truth, grace, and confidentiality. You'll see this in the app.
+- **The covenant:** Both parties commit to telling the truth, grace, and confidentiality. The app gives your group one to start with.
 - **It's voluntary:** Anyone can disable monitoring at any time. This is a choice, not a surveillance program.
 
 If someone isn't ready for that conversation, they probably aren't ready for the app. That's okay.
@@ -230,21 +230,19 @@ If someone isn't ready for that conversation, they probably aren't ready for the
 After creating your account:
 
 1. Tap the **Group** tab at the bottom of the screen
-2. Tap **New Group**
+2. Tap **Create a Group**
 3. Enter a group name (e.g., "Tuesday Accountability," "Iron Sharpens Iron," or whatever your group calls itself)
-4. Review the covenant text (this is what every member will agree to before joining)
-5. Choose your leader visibility settings:
-   - **Leader-only alerts:** members can share alerts with you rather than the whole group
-   - **Group alerts:** all members receive category-level alerts as they occur
-6. Tap **Create Group**
+4. Review the covenant text (keep it as written, or edit it in your own words)
+5. Enter the email addresses of the people you want to invite
+6. Review everything, then tap **Create Group**
 
-You'll see a 6-character invite code. Screenshot it or write it down.
+Groups hold up to 12 people. Any member can invite someone, rename the group, or edit the covenant later.
 
 ## Step 2: Invite Your Members
 
-Share the invite code however makes sense for your group: group chat, in person, email. Include these instructions:
+Email invites go straight to each person, including people who are new to the app. You can also share an invite link in your group chat. Include these instructions:
 
-> *Remain Faithful is available for iPhone (iOS 17+). Create an account with your name and email. Tap Group → Join Group → enter code: [YOUR CODE]. Read and accept the covenant. Then authorize Family Controls so always-on filtering can block the apps and categories you choose.*
+> *Remain Faithful is available for iPhone (iOS 17+). Open the invite, and create an account with the same email address. Accept the invite, and read our covenant. Then authorize Family Controls so always-on filtering can block the apps and categories you choose.*
 
 That's it. The app walks them through the rest.
 
@@ -287,7 +285,7 @@ The first month is when habits form. Encourage your group to stay engaged: respo
     slug: 'science-of-peer-accountability',
     title: 'The Science Behind Peer Accountability',
     excerpt:
-      "Research consistently shows that peer accountability outperforms self-regulation for behavior change. Here's what the literature says, and what it means for how RF works.",
+      "Research consistently shows that peer accountability outperforms self-regulation for behavior change. Here's what the literature says, and what it means for how Remain Faithful works.",
     category: 'Research',
     date: 'May 5, 2025',
     readTime: '6 min read',
@@ -306,7 +304,7 @@ It's not about fear of getting caught. It's about having already made a decision
 
 There's also solid research on how people's behavior tracks what they think others around them are doing. Accountability groups that talk openly about struggle tend to normalize it. That cuts down on shame and makes that conversation more likely.
 
-RF gives that conversation a concrete starting point: an actual alert event, rather than asking someone to volunteer difficult information from scratch. It's a lot easier to respond to "I got an alert" than to wait for someone to work up the nerve to say "I need to tell you something."
+Remain Faithful gives that conversation a concrete starting point: an actual alert event, rather than asking someone to volunteer difficult information from scratch. It's a lot easier to respond to "I got an alert" than to wait for someone to work up the nerve to say "I need to tell you something."
 
 ## What the Research Doesn't Capture
 
@@ -314,7 +312,7 @@ The studies on commitment devices and social norming are useful. But they don't 
 
 A person who has made a covenant with a partner they trust, who knows that partner cares about their soul and not just their behavior, is in a different situation than someone participating in a behavioral study. The data is consistent. But the lived experience is richer than the data.
 
-RF is built for both. The mechanism is behavioral. The foundation is covenantal.
+Remain Faithful is built for both. The mechanism is behavioral. The foundation is covenantal.
     `.trim(),
   },
   {
@@ -326,11 +324,11 @@ RF is built for both. The mechanism is behavioral. The foundation is covenantal.
     date: 'April 28, 2025',
     readTime: '7 min read',
     body: `
-The credible core of Remain Faithful is always-on Family Controls filtering. Optional Deep Scan adds on-device AI classification. Here's what that means in practice, and why it matters.
+At its core, Remain Faithful is always-on Family Controls filtering. Optional Deep Scan adds on-device AI classification. Here's what that means in practice, and why it matters.
 
 ## Deep Scan Uses ReplayKit (Opt-In Only)
 
-If you start a Deep Scan session, iOS's ReplayKit framework creates a separate extension process for screen recording. The extension runs all classification locally, on the device's Neural Engine, and can upload an alert when a frame is flagged. ${PRIVACY_POINTER} Always-on filtering does not use ReplayKit and does not see screen content. Deep Scan cannot see DRM streaming.
+If you start a Deep Scan session, iOS's ReplayKit framework creates a separate extension process for screen recording. The extension runs all classification locally, on the device's Neural Engine, and can upload an alert when a frame is flagged. ${PRIVACY_POINTER} Always-on filtering does not use ReplayKit and does not see screen content. Streaming apps protect their own video, and those frames stay inside the player.
 
 That's not a policy commitment. Anyone can verify it by reading the open-source code.
 
@@ -355,18 +353,18 @@ We think that is privacy you can check.
     slug: 'covenant-model',
     title: 'The Covenant Model: More Than an Agreement',
     excerpt:
-      "The covenant that partners accept before gaining access to accountability data isn't legal boilerplate. It's the theological foundation of how RF works.",
+      "The covenant your group shares isn't legal boilerplate. It's the theological foundation of how Remain Faithful works.",
     category: 'Faith',
     date: 'April 20, 2025',
     readTime: '5 min read',
     body: `
-Every partner in Remain Faithful accepts a covenant before gaining access to any accountability data. This is not a terms-of-service agreement. It's a different kind of commitment.
+Every group in Remain Faithful shares a covenant. The app gives you one to start with, and your group can shape it together. It is a different kind of commitment from a terms-of-service agreement.
 
 ## Why Covenant, Not Contract
 
 A contract specifies what happens when things go wrong. A covenant specifies what kind of relationship we're committing to. The biblical covenant language is deliberate: we believe accountability is fundamentally relational, and relationship is fundamentally covenantal.
 
-The RF covenant asks partners to commit to telling the truth, grace in response, confidentiality, and the genuine flourishing of the person they're accountable for. It doesn't describe remedies for breach. It describes the character of the relationship.
+The starter covenant asks members to commit to pursuing purity, telling the truth, praying for each other, responding promptly, and guarding one another. It doesn't describe remedies for breach. It describes the character of the relationship.
 
 That's not a legal distinction. It's a theological one.
 
@@ -374,7 +372,7 @@ That's not a legal distinction. It's a theological one.
 
 Partners who have explicitly agreed to respond with grace before they see a single alert are more likely to actually respond with grace when the alert comes. The covenant sets a posture before the moment of test arrives.
 
-This is why we require covenant acceptance before any data access: not just as a consent mechanism, but as a formative moment in the partnership. You're not just agreeing to terms. You're saying something about the kind of person you intend to be in this relationship.
+This is why the covenant is part of setting up every group. Reading it together is a formative moment. You're saying something about the kind of person you intend to be in this relationship.
 
 ## Living Into It
 
@@ -402,21 +400,21 @@ The informal accountability group hasn't kept pace. Monthly meetings and occasio
 
 ## What Structured Technology Accountability Looks Like
 
-Churches that have implemented RF-style accountability report a consistent pattern: the conversations get better, not worse. Participants who initially feel exposed by the monitoring typically say, after a few months, that the relief of not having to decide whether to disclose outweighs the discomfort of the monitoring itself.
+Churches that have implemented this kind of accountability report a consistent pattern: the conversations get better, not worse. Participants who initially feel exposed by the monitoring typically say, after a few months, that the relief of not having to decide whether to disclose outweighs the discomfort of the monitoring itself.
 
 That's a significant shift. The thing that sounds most intrusive turns out to be, in practice, the thing that removes the most burden.
 
 ## Building It Into Your Ministry Structure
 
-The most successful implementations integrate RF into existing discipleship structures rather than making it a standalone program. Groups that were already meeting use RF as an accountability layer for what happens between meetings. One-on-one discipleship relationships use the partner accountability feature.
+The most successful implementations integrate the app into existing discipleship structures rather than making it a standalone program. Groups that were already meeting use it as an accountability layer for what happens between meetings. One-on-one discipleship relationships use the partner accountability feature.
 
-RF isn't a program. It's infrastructure. The ministry is what happens around it.
+The app is infrastructure. The ministry is what happens around it.
 
 ## What Leaders Say
 
 The feedback from pastors and ministry leaders is consistent: the app works best when it's introduced relationally, not just technically. People need to understand why they're doing this before they understand what the app does.
 
-That means having the hard conversation before handing someone an invite code. It means talking about covenant before talking about screen monitoring. The technology is easy. The relationship it serves is the hard part. And the hard part is the point.
+That means having the hard conversation before sending someone an invite. It means talking about covenant before talking about screen monitoring. The technology is easy. The relationship it serves is the hard part. And the hard part is the point.
     `.trim(),
   },
 ]

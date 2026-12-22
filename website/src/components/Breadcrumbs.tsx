@@ -13,14 +13,14 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema(allItems)} />
-      <nav aria-label="Breadcrumb" className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-faint mb-6">
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center text-[0.95rem] text-ink-faint">
         {allItems.map((item, i) => (
           <span key={item.url}>
-            {i > 0 && <span className="mx-2 text-hairline">/</span>}
+            {i > 0 && <span className="mx-2 opacity-60" aria-hidden="true">/</span>}
             {i === allItems.length - 1 ? (
-              <span className="text-ink">{item.name}</span>
+              <span aria-current="page">{item.name}</span>
             ) : (
-              <Link href={item.url} className="hover:text-wax transition-colors duration-200">
+              <Link href={item.url} className="inline-flex min-h-10 items-center transition-colors duration-200 hover:text-ink">
                 {item.name}
               </Link>
             )}

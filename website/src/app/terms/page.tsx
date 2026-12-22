@@ -13,9 +13,8 @@ export default function TermsPage() {
     <div className="pt-32 pb-24">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
-          <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-3">Legal</p>
-          <h1 className="font-serif text-4xl font-bold text-ink mb-4">Terms of Service</h1>
-          <p className="text-ink-soft text-sm">Last updated: December 2026</p>
+          <h1 className="title mb-4">Terms of Service</h1>
+          <p className="text-ink-soft text-base">Last updated: December 2026</p>
         </div>
 
         <div className="space-y-10 text-ink-soft leading-relaxed">
@@ -69,7 +68,7 @@ export default function TermsPage() {
           <Section title="Contact">
             <p>
               Questions about these Terms may be directed to{' '}
-              <a href="mailto:support@remainfaithful.com" className="text-wax hover:underline">
+              <a href="mailto:support@remainfaithful.com" className="link">
                 support@remainfaithful.com
               </a>.
             </p>
@@ -77,8 +76,8 @@ export default function TermsPage() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-hairline">
-          <Link href="/privacy" className="text-wax text-sm hover:underline">
-            ← View Privacy Policy
+          <Link href="/privacy" className="link">
+            Read the Privacy Policy
           </Link>
         </div>
       </div>
@@ -89,7 +88,7 @@ export default function TermsPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-hairline pt-8">
-      <h2 className="font-serif text-2xl font-bold text-ink mb-4">{title}</h2>
+      <h2 className="heading mb-4">{title}</h2>
       <div className="space-y-4">{children}</div>
     </div>
   )

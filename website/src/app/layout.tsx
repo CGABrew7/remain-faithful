@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Suspense } from 'react'
-import { Playfair_Display, Source_Sans_3 } from 'next/font/google'
+import { Source_Sans_3, Source_Serif_4 } from 'next/font/google'
 import './globals.css'
 import { JsonLd } from '@/components/JsonLd'
 import AnalyticsConsent from '@/components/AnalyticsConsent'
@@ -10,27 +10,26 @@ import SiteChrome from '@/components/SiteChrome'
 import { organizationSchema, websiteSchema } from '@/lib/structured-data'
 import { SITE_ORIGIN } from '@/lib/site'
 
-const playfair = Playfair_Display({
+const sourceSerif = Source_Serif_4({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-playfair',
+  axes: ['opsz'],
+  variable: '--font-serif',
   display: 'swap',
 })
 
 const sourceSans = Source_Sans_3({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   variable: '--font-source',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
   title: {
-    default: 'Remain Faithful: Accountability That Works',
+    default: 'Remain Faithful: Free accountability with people you trust',
     template: '%s | Remain Faithful',
   },
   description:
-    'Free peer accountability for Christians committed to purity. On-device AI, privacy-first, built on trust, not surveillance. Available for iPhone (iOS 17+).',
+    'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone. Your images and screen content stay on your phone, never uploaded to the cloud.',
   keywords: [
     'accountability app',
     'purity',
@@ -48,28 +47,29 @@ export const metadata: Metadata = {
   creator: 'Jeff Brewer',
   publisher: 'Woodfield Foundation, Inc.',
   metadataBase: new URL(SITE_ORIGIN),
+  itunes: { appId: '6774615426' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: '/',
     siteName: 'Remain Faithful',
-    title: 'Remain Faithful: Accountability That Works',
+    title: 'Remain Faithful: Free accountability with people you trust',
     description:
-      'Free peer accountability for Christians committed to purity. On-device AI, privacy-first, built on trust, not surveillance.',
+      'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone, and your screen content stays on your phone.',
     images: [
       {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Remain Faithful: Accountability That Works',
+        alt: 'Remain Faithful: Free accountability with people you trust',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Remain Faithful: Accountability That Works',
+    title: 'Remain Faithful: Free accountability with people you trust',
     description:
-      'Free peer accountability for Christians committed to purity. On-device AI, privacy-first.',
+      'Choose people you trust, set protection on your own iPhone, and check in every day. Free for everyone, and your screen content stays on your phone.',
     images: ['/opengraph-image'],
   },
   robots: {
@@ -91,7 +91,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#12214C',
+  themeColor: '#0A1638',
 }
 
 export default function RootLayout({
@@ -102,9 +102,8 @@ export default function RootLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_ID
 
   return (
-    <html lang="en" className={`scroll-smooth ${playfair.variable} ${sourceSans.variable}`}>
-      <head />
-      <body className="text-ink-soft font-sans">
+    <html lang="en" className={`${sourceSerif.variable} ${sourceSans.variable}`}>
+      <body className="night font-sans">
         <a href="#main" className="skip">Skip to content</a>
         <Suspense fallback={null}>
           <PageBeacon />

@@ -3,7 +3,7 @@ import InviteLanding from '@/components/InviteLanding'
 
 export const metadata: Metadata = {
   title: 'Accept your partner invite',
-  description: 'Accept a Remain Faithful partner or group invite. Signing in alone does not accept it.',
+  description: 'Accept a Remain Faithful partner or group invite. Sign in, confirm, and you are connected.',
   robots: { index: false, follow: false },
   referrer: 'no-referrer',
   alternates: { canonical: 'https://www.remainfaithful.com/accept-invite' },

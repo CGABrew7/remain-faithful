@@ -1,177 +1,138 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import AppStoreLink from '@/components/AppStoreLink'
 import { JsonLd } from '@/components/JsonLd'
+import PageHero from '@/components/PageHero'
+import { CheckList, ClosingCta, CovenantCard, SectionHead } from '@/components/PageParts'
 import { softwareApplicationSchema } from '@/lib/structured-data'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { COVENANT_LINES } from '@/lib/product-copy'
 import { donationsEnabled } from '@/lib/donations'
 
 export const metadata: Metadata = {
-  title: 'Christian Accountability App | Built on Covenant, Not Surveillance',
-  description: 'Remain Faithful is an accountability app built for Christians. Covenant-based partner system, on-device AI, small group support, and pastoral resources. Free forever.',
+  title: 'Christian Accountability App | Built on Covenant',
+  description: 'Remain Faithful is an accountability app built for Christians. Covenant-based partnerships, groups of up to 12, daily check-ins, and resources for churches. Free forever.',
   alternates: { canonical: 'https://www.remainfaithful.com/christian-accountability-app' },
 }
 
+const scripture = [
+  {
+    verse: 'Proverbs 27:17',
+    text: 'As iron sharpens iron, so one person sharpens another.',
+    body: 'Growth takes someone close enough to ask the hard question and kind enough to stay for the answer. Remain Faithful gives that friendship a daily rhythm.',
+  },
+  {
+    verse: 'James 5:16',
+    text: 'Therefore confess your sins to each other and pray for each other so that you may be healed.',
+    body: 'Confession is a spiritual practice, and it leads to healing. You decide ahead of time what your partners will hear about, so the conversation can begin sooner and prayer can follow.',
+  },
+  {
+    verse: 'Ecclesiastes 4:9-12',
+    text: 'Two are better than one... If either of them falls down, one can help the other up.',
+    body: 'This is the heart of it. Two people who are committed to each other can go further than either one alone.',
+  },
+]
+
 export default function ChristianAccountabilityApp() {
+  const differences = [
+    ['The relationship', 'A covenant you write together'],
+    ['The goal', 'Pursuing holiness together'],
+    ['When a notice arrives', 'A promise to answer with grace'],
+    ['Who is involved', 'People you invited, who said yes'],
+    ['When someone slips', 'A conversation, prayer, and a next step'],
+    ['What it costs', donationsEnabled() ? 'Free, and carried by donations' : 'Free for everyone'],
+  ]
+
   return (
     <>
       <JsonLd data={softwareApplicationSchema} />
+      <PageHero
+        breadcrumbs={[{ name: 'Christian accountability app', url: 'https://www.remainfaithful.com/christian-accountability-app' }]}
+        kicker="Built for the church"
+        title="A Christian accountability app built on covenant"
+        lede="Purity grows in friendship. Remain Faithful helps believers make a promise to each other, and then keep it on ordinary days and hard ones. Your screen content stays on your phone, never in the cloud."
+        actions={
+          <>
+            <AppStoreLink />
+            <Link href="/how-it-works" className="btn-ghost">See how it works</Link>
+          </>
+        }
+      />
 
-      <div className="pt-24 pb-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ name: 'Christian Accountability App', url: 'https://www.remainfaithful.com/christian-accountability-app' }]} />
-
-          {/* Hero */}
-          <div className="mb-14">
-            <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-4">Built for the Church</p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
-              Christian Accountability App Built on Covenant, Not Surveillance
-            </h1>
-            <p className="text-ink-soft text-lg leading-relaxed mb-6">
-              Most accountability tools treat the problem as a monitoring problem. Remain Faithful treats it as a relational one. The technology facilitates; the covenant does the real work.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/#download" className="btn-wax">
-                Get started
-              </Link>
-              <Link href="/how-it-works" className="btn-ghost">
-                How It Works
-              </Link>
-            </div>
-          </div>
-
-          {/* Biblical basis */}
-          <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-5">The Biblical Case for Accountability</h2>
-            <p className="text-ink-soft leading-relaxed mb-6">
-              Accountability is not a modern invention. Scripture has always described it as central to how believers pursue holiness together.
-            </p>
-            <div className="space-y-4">
-              {[
-                {
-                  verse: 'Proverbs 27:17',
-                  text: '"As iron sharpens iron, so one person sharpens another."',
-                  commentary: 'Accountability requires friction. It requires someone close enough to push back, to ask hard questions, to say what a struggling person needs to hear. Remain Faithful builds the infrastructure for that kind of relationship.',
-                },
-                {
-                  verse: 'James 5:16',
-                  text: '"Therefore confess your sins to each other and pray for each other so that you may be healed."',
-                  commentary: 'Confession to one another is a spiritual practice, not just a therapeutic tool. Remain Faithful\'s automatic alerts change the structure of confession: instead of requiring a struggling person to choose to disclose at their most vulnerable moment, the system creates the disclosure automatically, so the conversation that follows can focus on healing.',
-                },
-                {
-                  verse: 'Ecclesiastes 4:9-12',
-                  text: '"Two are better than one... If either of them falls down, one can help the other up."',
-                  commentary: 'This is the simplest case for peer accountability. One person, trying alone, is easier to defeat. Two people, committed to each other, create a different structure for pursuing faithfulness.',
-                },
-              ].map((item) => (
-                <div key={item.verse} className="p-6 rounded-sm border border-wax/25 bg-paper-deep">
-                  <p className="text-wax text-xs font-semibold uppercase tracking-wider mb-2">{item.verse}</p>
-                  <p className="font-serif text-ink italic mb-3 leading-relaxed">{item.text}</p>
-                  <p className="text-sm text-ink-soft leading-relaxed">{item.commentary}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* The covenant model */}
-          <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-5">
-              <Link href="/blog/covenant-model" className="hover:text-wax transition-colors">The Covenant Model</Link>
-            </h2>
-            <p className="text-ink-soft leading-relaxed mb-4">
-              Before any partner gains access to your accountability data, they agree to a covenant. Not a terms-of-service checkbox. A covenant is a statement about the kind of relationship they intend to have with you.
-            </p>
-            <div className="p-8 rounded-sm border border-wax/25 mb-6" >
-              <h3 className="font-serif text-lg font-semibold text-ink mb-4">The Covenant Partners Accept</h3>
-              <ul className="space-y-3">
-                {[
-                  'I will tell my partner the truth, even when it is difficult.',
-                  'I will not use this app to condemn my partner.',
-                  'I will respond to alerts with grace and genuine care.',
-                  'I will not share my partner\'s alerts with others.',
-                  'I will pursue my partner\'s flourishing above my own curiosity.',
-                ].map((line, i) => (
-                  <li key={i} className="flex gap-3 text-sm text-ink-soft leading-relaxed">
-                    <span className="text-wax mt-0.5 flex-shrink-0">✦</span>
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="text-ink-soft leading-relaxed">
-              This covenant is why the alerts work. A partner who has already committed to grace before seeing a single alert is a different kind of partner than one who agreed to a terms-of-service page. <Link href="/blog/covenant-model" className="text-wax hover:underline underline-offset-2">Read more about the covenant model.</Link>
-            </p>
-          </section>
-
-          {/* What makes RF different */}
-          <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-5">How RF Differs from Secular Monitoring Tools</h2>
-            <div className="grid md:grid-cols-2 gap-4">
-              {[
-                { label: 'Framework', secular: 'Behavioral compliance', rf: 'Covenantal relationship' },
-                { label: 'Goal', secular: 'Reduce problematic behavior', rf: 'Pursue genuine holiness together' },
-                { label: 'Alert response', secular: 'Predetermined rules', rf: 'Agreed covenant to respond with grace' },
-                { label: 'Partner access', secular: 'Usually automatic upon install', rf: 'Requires explicit covenant acceptance' },
-                { label: 'Failure handling', secular: 'Report generated, consequences possible', rf: 'Alert opens a conversation, not a verdict' },
-                { label: 'Cost model', secular: 'Subscription (product = accountability)', rf: donationsEnabled() ? 'Free, donation-funded (mission = accountability)' : 'Free (mission = accountability)' },
-              ].map((row) => (
-                <div key={row.label} className="rounded-sm border border-hairline bg-paper-deep overflow-hidden">
-                  <div className="px-4 py-2 border-b border-hairline bg-paper-deep">
-                    <p className="text-xs text-ink-soft font-semibold uppercase tracking-wide">{row.label}</p>
-                  </div>
-                  <div className="p-4 grid grid-cols-2 gap-3 text-xs">
-                    <div>
-                      <p className="text-ink-faint mb-1">Secular tools</p>
-                      <p className="text-ink-soft">{row.secular}</p>
-                    </div>
-                    <div>
-                      <p className="text-wax mb-1">Remain Faithful</p>
-                      <p className="text-ink">{row.rf}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Church and small group */}
-          <section className="mb-14">
-            <h2 className="font-serif text-2xl font-bold text-ink mb-5">For Churches and Small Groups</h2>
-            <p className="text-ink-soft leading-relaxed mb-6">
-              Remain Faithful was built with the church in mind. The group mode supports up to 12 members, making it ideal for men&apos;s ministry triads, discipleship cohorts, and accountability circles within a congregation.
-            </p>
-            <div className="grid sm:grid-cols-2 gap-4 mb-6">
-              {[
-                { title: 'Built-in group mode', body: 'Create a group, share an invite code, and members join when they are ready. Always-on filtering starts after each member authorizes Family Controls.' },
-                { title: 'Member-controlled visibility', body: 'Members choose whether alerts go to the whole group or the leader only. What a partner can receive is on the privacy page.' },
-                { title: 'No cost to your church', body: 'Remain Faithful is free for churches, small groups, and ministries of any size. No organizational license required.' },
-                { title: 'Group Setup Guide', body: 'A free printable guide for ministry leaders covers covenant discussion, setup walkthrough, and first-month expectations.' },
-              ].map((item) => (
-                <div key={item.title} className="p-5 rounded-sm border border-hairline bg-paper-deep">
-                  <h3 className="font-semibold text-ink mb-2">{item.title}</h3>
-                  <p className="text-sm text-ink-soft leading-relaxed">{item.body}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/partners" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border border-wax/30 bg-wax/10 text-wax text-sm font-semibold hover:bg-wax/20 transition-colors">
-                Church and Ministry Resources →
-              </Link>
-              <Link href="/blog/setting-up-your-first-group" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm border border-hairline bg-paper-deep text-ink-soft text-sm font-semibold hover:border-wax/40 transition-colors">
-                Group Setup Guide →
-              </Link>
-            </div>
-          </section>
-
-          {/* CTA */}
-          <div className="text-center p-10 rounded-sm border border-wax/25" >
-            <h2 className="font-serif text-2xl font-bold text-ink mb-4">Start Your Accountability Journey</h2>
-            <p className="text-ink-soft mb-6">Free for individuals, couples, friends, and churches. Always.</p>
-            <Link href="/#download" className="btn-wax">
-              Get started
-            </Link>
+      <section className="section">
+        <div className="shell">
+          <SectionHead title="Scripture has always said, do this together" />
+          <div className="border-b border-hairline">
+            {scripture.map((item) => (
+              <figure key={item.verse} className="grid gap-x-16 gap-y-5 border-t border-hairline py-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+                <blockquote className="font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.15rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-ink">
+                  &ldquo;{item.text}&rdquo;
+                </blockquote>
+                <figcaption>
+                  <cite className="font-semibold not-italic text-wax">{item.verse}</cite>
+                  <p className="mt-2 leading-relaxed">{item.body}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">The covenant comes first</h2>
+            <p className="lede mt-6 max-w-[52ch]">
+              A covenant is a statement about the kind of relationship you intend to have. The app gives your group one to start with, and any member can help shape it.
+            </p>
+            <Link href="/blog/covenant-model" className="btn-ghost mt-8">Read about the covenant model</Link>
+          </div>
+          <CovenantCard lines={COVENANT_LINES} />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <SectionHead title="What makes it different">
+            The app exists to serve the friendship. That shows up everywhere.
+          </SectionHead>
+          <dl className="grid gap-x-16 border-b border-hairline sm:grid-cols-2">
+            {differences.map(([term, detail]) => (
+              <div key={term} className="border-t border-hairline py-6">
+                <dt>{term}</dt>
+                <dd className="mt-1 font-serif text-[1.35rem] font-semibold leading-snug tracking-[-0.015em] text-ink">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">For churches and small groups</h2>
+            <p className="lede mt-6 max-w-[52ch]">
+              A group holds up to 12 people, which fits men&apos;s ministry triads, discipleship cohorts, and accountability circles.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/partners" className="btn-ghost">Resources for churches</Link>
+              <Link href="/group-setup-guide" className="btn-ghost">Group Setup Guide</Link>
+            </div>
+          </div>
+          <CheckList
+            className="content-center text-lg"
+            items={[
+              'Create a group, and invite people by email or with a link',
+              'Write one covenant that any member can help shape',
+              'Check in with each other every day between meetings',
+              'Use it with as many groups as you have, at no cost to your church',
+            ]}
+          />
+        </div>
+      </section>
+
+      <ClosingCta title="Invite one friend, and begin">
+        Free for individuals, couples, friends, and churches. Always.
+      </ClosingCta>
     </>
   )
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
+import PageHero from '@/components/PageHero'
+import { ClosingCta, SectionHead, StepRows } from '@/components/PageParts'
 
 export const metadata: Metadata = {
   title: 'Church Accountability Software | Free for Every Ministry',
@@ -8,140 +9,113 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.remainfaithful.com/church-accountability' },
 }
 
+const needs = [
+  {
+    need: 'The first sentence is the hardest',
+    why: 'Shame makes silence feel easier, right when a friend would help the most.',
+    answer: 'Each person decides on a good day what their partners will hear about. When a hard moment comes, the conversation already has a way to start.',
+  },
+  {
+    need: 'Life happens between meetings',
+    why: 'Most groups meet once a week, and most struggles arrive on the other six days.',
+    answer: 'Daily check-ins, protection that stays on, and one-tap support keep the group close all week long.',
+  },
+  {
+    need: 'Friends want to know what to say',
+    why: 'People who care can still freeze when someone tells them the truth.',
+    answer: 'The covenant sets the tone ahead of time, so everyone knows a hard message will be answered with grace. The app offers questions to help the talk begin.',
+  },
+]
+
+const steps = [
+  { title: 'Start with leadership', body: 'The pastor or ministry leader uses Remain Faithful personally first. Leaders who speak from experience introduce it with warmth and credibility.' },
+  { title: 'Read the covenant together', body: 'Talk about what answering with grace looks like in your community. This conversation shapes how every notice will be received.' },
+  { title: 'Begin with one group', body: 'Choose an existing small group or discipleship cohort for the first 60 days. They can speak from experience when you grow.' },
+  { title: 'Use the Group Setup Guide', body: 'The free guide has covenant text, setup steps, group norms, and answers for the first month, all ready for an in-person launch.' },
+  { title: 'Grow one ministry at a time', body: 'College students, young adults, men\'s ministry: give each one its own launch conversation.' },
+]
+
+const resources = [
+  { title: 'Group Setup Guide', body: 'A printable guide for ministry leaders, from covenant text to first-month questions.', href: '/group-setup-guide' },
+  { title: 'Partners', body: 'Register your church, and get help and updates for leaders.', href: '/partners' },
+  { title: 'How it works', body: 'A clear walk through the protection, the partners, and the privacy.', href: '/how-it-works' },
+  { title: 'Ministry accountability article', body: 'How churches are building structured accountability, and what works.', href: '/blog/mens-ministry-accountability' },
+]
+
 export default function ChurchAccountability() {
   return (
-    <div className="pt-24 pb-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ name: 'Church Accountability', url: 'https://www.remainfaithful.com/church-accountability' }]} />
+    <>
+      <PageHero
+        breadcrumbs={[{ name: 'Church accountability', url: 'https://www.remainfaithful.com/church-accountability' }]}
+        kicker="For pastors and ministry leaders"
+        title="Church accountability software, free for every ministry"
+        lede="Give your groups a steady way to care for each other all week long. Remain Faithful is free for every church of every size, and each member's screen content stays on their own phone."
+        actions={
+          <>
+            <Link href="/partners#pilot" className="btn-wax">Register your church</Link>
+            <Link href="/group-setup-guide" className="btn-ghost">Open the Group Setup Guide</Link>
+          </>
+        }
+      />
 
-        {/* Hero */}
-        <div className="mb-14">
-          <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-4">For Pastors and Ministry Leaders</p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink mb-6 leading-tight">
-            Church Accountability Software, Free for Every Ministry
-          </h1>
-          <p className="text-ink-soft text-lg leading-relaxed mb-6">
-            Remain Faithful brings structured, technology-assisted accountability to your church. It is free for every church, regardless of size. There are no licenses, no organizational tiers, and no cost to your congregation.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/partners" className="btn-wax">
-              Register Your Church
-            </Link>
-            <Link href="/group-setup-guide" className="btn-ghost">
-              Download Group Setup Guide
-            </Link>
-          </div>
-        </div>
-
-        {/* Why church accountability programs fail */}
-        <section className="mb-14">
-          <h2 className="font-serif text-2xl font-bold text-ink mb-5">Why Accountability Programs Fail in Churches</h2>
-          <p className="text-ink-soft leading-relaxed mb-4">
-            Most church accountability efforts fail at a predictable point. A program launches with enthusiasm, groups meet for a few weeks, and then the check-ins trail off. The struggle continues; the accountability does not.
-          </p>
-          <div className="space-y-4">
-            {[
-              { title: 'The self-disclosure problem', body: 'Traditional accountability requires the struggling person to choose to disclose their failure. This is asking the hardest possible thing at the hardest possible moment. Shame makes silence easier. So people stay silent, and the accountability relationship becomes performative.' },
-              { title: 'The meeting gap', body: 'Most church accountability happens once a week, at a meeting. But the moments of temptation are not scheduled for Sunday mornings. The gap between meetings is where the struggle happens, and where accountability most often fails to reach.' },
-              { title: 'The response problem', body: 'When a partner does find out about a failure, they often do not know how to respond. Without a clear agreement about what the relationship requires, responses can range from inadequate to actively damaging.' },
-            ].map((item) => (
-              <div key={item.title} className="p-5 rounded-sm border border-hairline bg-paper-deep">
-                <h3 className="font-semibold text-ink mb-2">{item.title}</h3>
-                <p className="text-sm text-ink-soft leading-relaxed">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* How RF addresses these */}
-        <section className="mb-14">
-          <h2 className="font-serif text-2xl font-bold text-ink mb-5">How Remain Faithful Addresses Each Problem</h2>
-          <div className="space-y-4">
-            {[
-              { problem: 'Self-disclosure problem', solution: 'Automatic alerts remove the choice to disclose. When something is flagged, partners know. Not because the struggling person chose to tell them. Because the system did. The shame barrier to disclosure is eliminated.' },
-              { problem: 'Meeting gap', solution: 'Always-on Family Controls filtering and DeviceActivity usage monitoring run continuously between meetings. Alerts reach partners in real time. The gap between meetings is covered.' },
-              { problem: 'Response problem', solution: 'The covenant is accepted before any partner gains access. It specifies: respond with grace. Partners know what is expected of them before the first alert ever arrives.' },
-            ].map((item) => (
-              <div key={item.problem} className="p-5 rounded-sm border border-wax/25 bg-paper-deep">
-                <p className="text-xs text-wax font-semibold uppercase tracking-wider mb-1">Solves: {item.problem}</p>
-                <p className="text-sm text-ink-soft leading-relaxed">{item.solution}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* How RF's covenant model works in ministry */}
-        <section className="mb-14">
-          <h2 className="font-serif text-2xl font-bold text-ink mb-5">
-            <Link href="/blog/covenant-model" className="hover:text-wax transition-colors">How the Covenant Model Works in Ministry</Link>
-          </h2>
-          <p className="text-ink-soft leading-relaxed mb-4">
-            The covenant is the theological foundation of Remain Faithful. Before any partner gains access to accountability data, they must accept a covenant that frames the entire relationship.
-          </p>
-          <p className="text-ink-soft leading-relaxed mb-6">
-            In a ministry context, this covenant language works naturally alongside discipleship culture. It is not a legal document; it is an explicit statement of what kind of community you are trying to build. <Link href="/blog/covenant-model" className="text-wax hover:underline underline-offset-2">Read more about the covenant model.</Link>
-          </p>
-        </section>
-
-        {/* Implementation guide */}
-        <section className="mb-14">
-          <h2 className="font-serif text-2xl font-bold text-ink mb-5">Implementing RF in Your Ministry</h2>
-          <div className="space-y-4">
-            {[
-              { n: '1', title: 'Start with leadership', body: 'The pastor or ministry leader installs Remain Faithful and uses it personally before asking anyone else to join. Leaders who can speak from personal experience introduce it very differently than those who are just recommending a tool.' },
-              { n: '2', title: 'Read the covenant together', body: 'Before launching the app, discuss what the covenant means for your specific group. What does "respond with grace" look like in your community? This conversation shapes how alerts will be received.' },
-              { n: '3', title: 'Start with one group', body: 'Choose one existing small group or discipleship cohort for a 60-day pilot. This group becomes your church\'s subject matter experts and can speak from inside experience when you expand.' },
-              { n: '4', title: 'Use the Group Setup Guide', body: 'The free Group Setup Guide provides a complete walkthrough: covenant text, step-by-step setup, group norms, and a first-month FAQ designed for in-person launch conversations.' },
-              { n: '5', title: 'Expand by cohort', body: 'After the pilot, expand one ministry at a time. College students, young adults, men\'s ministry. Each cohort gets its own launch conversation. One conversation at a time beats a church-wide rollout with no context.' },
-            ].map((step) => (
-              <div key={step.n} className="flex gap-4 p-5 rounded-sm border border-hairline bg-paper-deep">
-                <div className="w-8 h-8 rounded-sm bg-wax text-paper font-bold text-sm flex items-center justify-center flex-shrink-0">
-                  {step.n}
-                </div>
+      <section className="section">
+        <div className="shell">
+          <SectionHead title="What groups need to keep going">
+            Most groups begin with real enthusiasm. These three things help them last.
+          </SectionHead>
+          <div className="border-b border-hairline">
+            {needs.map((item) => (
+              <div key={item.need} className="grid gap-x-16 gap-y-4 border-t border-hairline py-9 lg:grid-cols-2">
                 <div>
-                  <h3 className="font-semibold text-ink mb-1">{step.title}</h3>
-                  <p className="text-sm text-ink-soft leading-relaxed">{step.body}</p>
+                  <h3 className="heading">{item.need}</h3>
+                  <p className="mt-3 max-w-[48ch] leading-relaxed">{item.why}</p>
                 </div>
+                <p className="max-w-[54ch] text-lg leading-relaxed text-ink">{item.answer}</p>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* Resources */}
-        <section className="mb-14">
-          <h2 className="font-serif text-2xl font-bold text-ink mb-5">Ministry Resources</h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {[
-              { title: 'Group Setup Guide', desc: 'Free printable PDF for ministry leaders. Covenant text, setup steps, group norms, and first-month FAQ.', href: '/group-setup-guide', cta: 'Download PDF' },
-              { title: 'Partners Program', desc: 'Register your church for ministry updates. Remain Faithful is available for iPhone (iOS 17+).', href: '/partners', cta: 'Register Your Church' },
-              { title: 'How RF Works', desc: 'A complete technical and theological breakdown of what Remain Faithful does, and how.', href: '/how-it-works', cta: 'Read the Breakdown' },
-              { title: 'Ministry Accountability Guide', desc: 'An in-depth look at how churches are implementing structured accountability programs and what works.', href: '/blog/mens-ministry-accountability', cta: 'Read the Article' },
-            ].map((item) => (
-              <div key={item.title} className="p-6 rounded-sm border border-hairline bg-paper-deep">
-                <h3 className="font-serif text-lg font-semibold text-ink mb-2">{item.title}</h3>
-                <p className="text-sm text-ink-soft leading-relaxed mb-4">{item.desc}</p>
-                <Link href={item.href} className="text-wax text-sm font-semibold hover:underline underline-offset-2">
-                  {item.cta} →
-                </Link>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <div className="text-center p-10 rounded-sm border border-wax/25" >
-          <h2 className="font-serif text-2xl font-bold text-ink mb-4">Bring Remain Faithful to Your Church</h2>
-          <p className="text-ink-soft mb-6">Free for your congregation. No license, no cost, no catch.</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/partners" className="btn-wax">
-              Register Your Ministry
-            </Link>
-            <Link href="/#download" className="btn-ghost">
-              Get started
-            </Link>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="shell grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
+          <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">A covenant fits the way churches already disciple</h2>
+          <div>
+            <p className="lede">
+              A covenant puts into words the kind of community you are trying to build. It belongs naturally beside discipleship, small groups, and pastoral care.
+            </p>
+            <Link href="/blog/covenant-model" className="btn-ghost mt-8">Read about the covenant model</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <SectionHead title="How to begin in your ministry" />
+          <StepRows steps={steps} />
+        </div>
+      </section>
+
+      <section className="section bg-white">
+        <div className="shell">
+          <SectionHead title="Resources for leaders" />
+          <div className="grid gap-5 sm:grid-cols-2">
+            {resources.map((item) => (
+              <Link key={item.title} href={item.href} className="surface surface-link !bg-paper !p-7 sm:!p-9">
+                <h3 className="heading">{item.title}</h3>
+                <p className="mt-3 leading-relaxed">{item.body}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClosingCta
+        title="Bring Remain Faithful to your church"
+        action={<Link href="/partners#pilot" className="btn-ghost">Register your ministry</Link>}
+      >
+        Free for your whole congregation.
+      </ClosingCta>
+    </>
   )
 }

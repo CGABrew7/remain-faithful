@@ -1,13 +1,13 @@
 # Remain Faithful — Website
 
-Marketing website for [remainfaithful.com](https://www.remainfaithful.com), built with Next.js 14 and Tailwind CSS.
+Marketing website for [remainfaithful.com](https://www.remainfaithful.com), built with Next.js 15 and Tailwind CSS.
 
 ## Tech Stack
 
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 15 (App Router)
 - **Styling:** Tailwind CSS v3
-- **Fonts:** Newsreader (words) + IBM Plex Mono (UI)
-- **Atmosphere:** ThreeUI Community `meng-to-sketchbook-landing-page` (MIT), restyled — dusk desk, wax-red accent, no sketchbook UI
+- **Fonts:** Source Serif 4 (headings) + Source Sans 3 (text), served by `next/font`
+- **Theme:** Color tokens in `src/app/globals.css`, with a `night` scope (home, invites, account pages) and a `day` scope (everything else)
 - **Deployment:** Vercel
 - **Backend:** Go API at `api.remainfaithful.com`
 
@@ -38,6 +38,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `NEXT_PUBLIC_GA_ID` | No | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No | Cloudflare Turnstile site key. Public. Set on Vercel. When unset, forms skip the widget. |
 | `TURNSTILE_SECRET_KEY` | Yes in production | Cloudflare Turnstile secret. Set on Vercel for the site API routes (invite, password reset, email confirmation, owner sign-in). Also set the same value on Fly so the Go API can check `POST /contact` and `POST /waitlist`. Production refuses those checks when the secret is missing. |
+| `NEXT_PUBLIC_DONATIONS_ENABLED` | No | Shows `/give`, the homepage giving section, and the footer donate link when exactly `true`. |
 | `DONATIONS_ENABLED` | No | Server donate routes stay off unless this is exactly `true`. Leave it unset while payments are on hold. |
 
 ## Deploying to Vercel
@@ -68,13 +69,25 @@ vercel --prod
 
 | Route | Description |
 |---|---|
-| `/` | Homepage with letter hero, how it works, privacy, waitlist, donation CTA |
+| `/` | Homepage: explainer film, features, group covenant, privacy, giving, FAQ, Android updates |
+| `/give` | Woodfield Foundation giving page. Returns 404 unless `NEXT_PUBLIC_DONATIONS_ENABLED` is exactly `true` |
+| `/app-guide` | Every screen and button in the iPhone app |
 | `/how-it-works` | Detailed accountability model, monitoring pipeline, FAQ |
 | `/privacy` | Full privacy policy |
 | `/partners` | Ministry leader page with pilot program request form |
 | `/about` | Mission, values, open source, contact form |
 | `/blog` | Blog index |
 | `/blog/[slug]` | Individual blog posts |
+
+## Explainer film
+
+The homepage film section looks for `public/video/remain-faithful-explainer.mp4` at build time. Until that file exists, the section shows the poster and links to the app guide. To publish the film:
+
+1. Add the 16:9 1080p MP4 (H.264 with AAC audio) at `public/video/remain-faithful-explainer.mp4`.
+2. Optionally add captions at `public/video/remain-faithful-explainer.vtt`.
+3. Optionally replace the poster at `public/video/remain-faithful-explainer-poster.jpg`.
+
+The next deploy shows the player. No code change is needed.
 
 ## API Routes
 
@@ -104,6 +117,8 @@ src/
 └── components/
     ├── Nav.tsx
     ├── Footer.tsx
-    ├── LetterAtmosphere.tsx # Desk/letter hero from ThreeUI sketchbook lighting
+    ├── PageHero.tsx        # Opening section shared by the inner pages
+    ├── PageParts.tsx       # Section headings, steps, covenant card, closing call to action
+    ├── home/               # Film player and app panels for the homepage
     └── DonateButton.tsx    # Woodfield Stripe Payment Link donate control
 ```

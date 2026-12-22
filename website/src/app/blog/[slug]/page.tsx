@@ -51,6 +51,7 @@ export async function generateMetadata({
       title: `${displayTitle} | Remain Faithful`,
       description: post.excerpt,
       type: 'article',
+      images: ['/opengraph-image'],
     },
   }
 }
@@ -95,14 +96,14 @@ function renderBody(body: string, rich = false) {
         i++
       }
       elements.push(
-        <figure key={`q-${i}`} className="my-8 border-l-2 border-wax pl-5 sm:pl-6">
-          <blockquote className="font-serif text-lg sm:text-xl text-ink leading-relaxed">
+        <figure key={`q-${i}`} className="my-8 border-y border-hairline py-7">
+          <blockquote className="font-serif text-xl leading-relaxed text-ink sm:text-[1.4rem]">
             {quoteLines.map((q, qi) => (
               <p key={qi} className={qi > 0 ? 'mt-3' : undefined}>{q}</p>
             ))}
           </blockquote>
           {cite && (
-            <figcaption className="mt-3 text-sm text-ink-faint">
+            <figcaption className="mt-3 text-base text-ink-faint">
               {renderInline(cite, `c-${i}`)}
             </figcaption>
           )}
@@ -112,7 +113,7 @@ function renderBody(body: string, rich = false) {
     }
     if (line.startsWith('## ')) {
       elements.push(
-        <h2 key={i} className="font-serif text-2xl font-bold text-ink mt-10 mb-4">
+        <h2 key={i} className="font-serif text-2xl font-semibold text-ink mt-10 mb-4">
           {line.slice(3)}
         </h2>
       )
@@ -155,125 +156,70 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     .map((p) => ({ title: blogTitles[p.slug] || p.title, slug: p.slug, description: p.excerpt, readTime: p.readTime }))
 
   return (
-    <div className="pt-24 pb-24">
+    <div className="pb-24 pt-28">
       <JsonLd data={blogPostSchema({ title: blogTitles[post.slug] || post.title, description: post.excerpt, slug: post.slug, datePublished: post.date, readTime: post.readTime })} />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="shell">
         <Breadcrumbs items={[
           { name: 'Blog', url: 'https://www.remainfaithful.com/blog' },
           { name: blogTitles[post.slug] || post.title, url: `https://www.remainfaithful.com/blog/${post.slug}` },
         ]} />
-        <div className="grid lg:grid-cols-[1fr_300px] gap-12">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
           {/* Article */}
           <article>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-ink-soft hover:text-ink transition-colors mb-8"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                <path d="M19 12H5M12 19l-7-7 7-7"/>
-              </svg>
-              Back to Blog
-            </Link>
-
-            <div className="mb-4">
-              <span className="text-xs font-semibold uppercase tracking-wider text-wax bg-wax/10 px-3 py-1 rounded-sm">
-                {post.category}
-              </span>
-            </div>
-
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-ink mb-5 leading-tight">
+            <p className="kicker mb-4">{post.category}</p>
+            <h1 className="title mb-6 !text-[clamp(2.1rem,1.5rem+2.4vw,3.25rem)]">
               {post.title}
             </h1>
 
-            <div className="flex items-center gap-4 text-sm text-ink-soft mb-8 pb-8 border-b border-hairline">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-sm bg-wax flex items-center justify-center text-paper text-xs font-bold">
-                  JB
-                </div>
-                <span>Jeff Brewer</span>
-              </div>
-              <span>·</span>
+            <div className="flex items-center gap-4 text-base text-ink-soft mb-8 pb-8 border-b border-hairline">
+              <span className="font-semibold text-ink">Jeff Brewer</span>
+              <span aria-hidden="true">·</span>
               <span>{post.readTime}</span>
             </div>
 
-            <div className="text-ink-soft leading-relaxed">
+            <div className="max-w-[68ch] text-[1.13rem] leading-[1.7]">
               {renderBody(post.body, post.rich)}
             </div>
 
-            {/* Newsletter CTA */}
-            <div
-              className="mt-12 p-8 rounded-sm border border-wax/25"
-              
-            >
-              <h3 className="font-serif text-xl font-bold text-ink mb-2">
-                Get Android updates
-              </h3>
-              <p className="text-ink-soft text-sm mb-5">
-                Remain Faithful is on the App Store for iPhone. Leave your email on the home page and we will write when Android is ready.
+            <div className="night sky-page mt-14 rounded-[22px] p-8 sm:p-12">
+              <h2 className="heading">Start with one person you trust</h2>
+              <p className="mt-3 max-w-[48ch] leading-relaxed">
+                Remain Faithful is free on iPhone with iOS 17 or later. On Android? Leave your email, and we will write when there is news.
               </p>
-              <Link href="/#android-updates" className="btn-ghost text-sm">
-                Get Android updates
-              </Link>
-            </div>
-
-            {/* Download CTA */}
-            <div
-              className="mt-6 p-8 rounded-sm border border-wax/25 text-center"
-              
-            >
-              <h3 className="font-serif text-xl font-bold text-ink mb-3">
-                Ready to start?
-              </h3>
-              <p className="text-ink-soft text-sm mb-5">
-                Free on iPhone (iOS 17+).
-              </p>
-              <AppStoreLink className="btn-wax text-sm" />
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <AppStoreLink />
+                <Link href="/#android-updates" className="btn-ghost">Get Android updates</Link>
+              </div>
             </div>
 
             {relatedPosts.length > 0 && <RelatedPosts posts={relatedPosts} />}
           </article>
 
-          {/* Sidebar */}
-          <aside className="space-y-6">
-            {/* Related posts */}
-            <div className="rounded-sm border border-hairline bg-paper-deep p-6">
-              <h3 className="font-serif text-lg font-bold text-ink mb-5">More From Our Blog</h3>
-              <div className="space-y-4">
-                {posts.filter((p) => p.slug !== post.slug).slice(0, 3).map((p, i, arr) => (
-                  <Link
-                    key={p.slug}
-                    href={`/blog/${p.slug}`}
-                    className="block group"
-                  >
-                    <p className="text-xs text-wax font-semibold uppercase tracking-wide mb-1">{p.category}</p>
-                    <p className="text-sm text-ink font-medium group-hover:text-wax transition-colors leading-snug mb-1">
-                      {p.title}
-                    </p>
-                    <p className="text-xs text-ink-soft">{p.readTime}</p>
-                    {i < arr.length - 1 && (
-                      <div className="mt-4 border-t border-hairline"/>
-                    )}
-                  </Link>
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+            <div className="surface p-7">
+              <h2 className="heading !text-[1.35rem]">More to read</h2>
+              <ul className="mt-3">
+                {posts.filter((p) => p.slug !== post.slug).slice(0, 3).map((p) => (
+                  <li key={p.slug} className="border-t border-hairline first:border-t-0">
+                    <Link href={`/blog/${p.slug}`} className="group block py-4">
+                      <span className="block font-semibold leading-snug text-ink group-hover:underline group-hover:decoration-wax group-hover:underline-offset-4">{p.title}</span>
+                      <span className="mt-1 block text-[0.95rem] text-ink-faint">{p.category}, {p.readTime}</span>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            {donationsEnabled() && <div
-              className="rounded-sm p-6 border border-wax/25 text-center"
-            >
-              <div className="text-2xl mb-3">❤️</div>
-              <h3 className="font-serif text-base font-bold text-ink mb-2">Keep RF Free</h3>
-              <p className="text-xs text-ink-soft mb-4 leading-relaxed">
-                Remain Faithful is free because of voluntary donations from people like you.
-              </p>
-              <Link
-                href="/#donate"
-                className="btn-wax w-full text-sm"
-              >
-                Support the Project
-              </Link>
-            </div>}
+            {donationsEnabled() && (
+              <div className="surface p-7">
+                <h2 className="heading !text-[1.35rem]">Keep it free</h2>
+                <p className="mb-5 mt-3 leading-relaxed">
+                  Gifts from people like you keep Remain Faithful free for everyone.
+                </p>
+                <Link href="/give" className="btn-ghost w-full">Give a gift</Link>
+              </div>
+            )}
           </aside>
         </div>
       </div>

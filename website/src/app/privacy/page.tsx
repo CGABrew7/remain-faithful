@@ -12,9 +12,8 @@ export default function PrivacyPage() {
     <div className="pt-32 pb-24">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
-          <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-3">Legal</p>
-          <h1 className="font-serif text-4xl font-bold text-ink mb-4">Privacy Policy</h1>
-          <p className="text-ink-soft text-sm">Last updated: December 2026</p>
+          <h1 className="title mb-4">Privacy Policy</h1>
+          <p className="text-ink-soft text-base">Last updated: December 2026</p>
         </div>
 
         <div className="prose-content space-y-12">
@@ -27,7 +26,7 @@ export default function PrivacyPage() {
             </p>
             <p>
               If you have any questions about this policy, contact us at{' '}
-              <a href="mailto:support@remainfaithful.com" className="text-wax hover:underline">
+              <a href="mailto:support@remainfaithful.com" className="link">
                 support@remainfaithful.com
               </a>.
             </p>
@@ -166,7 +165,7 @@ export default function PrivacyPage() {
             </ul>
             <p>
               For data requests or concerns, contact{' '}
-              <a href="mailto:support@remainfaithful.com" className="text-wax hover:underline">
+              <a href="mailto:support@remainfaithful.com" className="link">
                 support@remainfaithful.com
               </a>. We respond within 30 days.
             </p>
@@ -194,8 +193,8 @@ export default function PrivacyPage() {
             <p>
               Woodfield Foundation, Inc.<br />
               Remain Faithful<br />
-              Email: <a href="mailto:support@remainfaithful.com" className="text-wax hover:underline">support@remainfaithful.com</a><br />
-              GitHub: <a href="https://github.com/CGABrew7/remain-faithful" className="text-wax hover:underline" target="_blank" rel="noopener noreferrer">github.com/CGABrew7/remain-faithful</a>
+              Email: <a href="mailto:support@remainfaithful.com" className="link">support@remainfaithful.com</a><br />
+              GitHub: <a href="https://github.com/CGABrew7/remain-faithful" className="link" target="_blank" rel="noopener noreferrer">github.com/CGABrew7/remain-faithful</a>
             </p>
           </Section>
         </div>
@@ -207,8 +206,8 @@ export default function PrivacyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-hairline pt-10">
-      <h2 className="font-serif text-2xl font-bold text-ink mb-5">{title}</h2>
-      <div className="space-y-4 text-ink-soft leading-relaxed [&_ul]:space-y-2 [&_ul]:list-none [&_ul_li]:flex [&_ul_li]:gap-3 [&_ul_li]:before:content-['•'] [&_ul_li]:before:text-wax [&_ul_li]:before:flex-shrink-0">
+      <h2 className="heading mb-5">{title}</h2>
+      <div className="space-y-4 text-ink-soft leading-relaxed [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul_li]:pl-1.5 [&_ul_li]:marker:text-wax">
         {children}
       </div>
     </div>

@@ -10,8 +10,8 @@ export default function FooterDonateLink() {
   if (path.startsWith('/join') || path.startsWith('/app-guide')) return null
   return (
     <Link
-      href="/#donate"
-      className="inline-flex min-h-11 items-center text-[0.98rem] text-ink-soft transition-colors duration-200 hover:text-white"
+      href="/give"
+      className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-white"
     >
       Donate
     </Link>

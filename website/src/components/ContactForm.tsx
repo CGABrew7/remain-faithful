@@ -57,7 +57,7 @@ export default function ContactForm() {
       <div className="space-y-5">
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
-          <label htmlFor="contact-name" className="block font-mono text-[12px] tracking-[0.06em] text-ink mb-2">
+          <label htmlFor="contact-name" className="block text-base font-medium text-ink mb-2">
             Name <span className="text-wax">*</span>
           </label>
           <input
@@ -71,7 +71,7 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label htmlFor="contact-email" className="block font-mono text-[12px] tracking-[0.06em] text-ink mb-2">
+          <label htmlFor="contact-email" className="block text-base font-medium text-ink mb-2">
             Email <span className="text-wax">*</span>
           </label>
           <input
@@ -86,7 +86,7 @@ export default function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="contact-subject" className="block font-mono text-[12px] tracking-[0.06em] text-ink mb-2">
+        <label htmlFor="contact-subject" className="block text-base font-medium text-ink mb-2">
           Subject <span className="text-wax">*</span>
         </label>
         <select
@@ -105,7 +105,7 @@ export default function ContactForm() {
         </select>
       </div>
       <div>
-        <label htmlFor="contact-message" className="block font-mono text-[12px] tracking-[0.06em] text-ink mb-2">
+        <label htmlFor="contact-message" className="block text-base font-medium text-ink mb-2">
           Message <span className="text-wax">*</span>
         </label>
         <textarea
@@ -119,7 +119,7 @@ export default function ContactForm() {
         />
       </div>
       {error && (
-        <p className="form-error text-sm" role="alert">
+        <p className="form-error text-base" role="alert">
           {error}
         </p>
       )}

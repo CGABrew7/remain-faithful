@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import ContactForm from '@/components/ContactForm'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
-import { ALERT_TRIGGER, FAQ_STREAMING } from '@/lib/product-copy'
+import PageHero from '@/components/PageHero'
+import { ClosingCta } from '@/components/PageParts'
+import { ALERT_TRIGGER, FAQ_DEEP_SCAN } from '@/lib/product-copy'
 import { donationsEnabled } from '@/lib/donations'
 
 export const metadata: Metadata = {
   title: 'About Remain Faithful | Built by Jeff Brewer',
-  description: 'Remain Faithful is a project of Woodfield Foundation, Inc. Jeff Brewer built it to provide free, privacy-first accountability for Christians.',
+  description: 'Jeff Brewer built Remain Faithful to give everyone free, privacy-first accountability with people they trust.',
   alternates: { canonical: 'https://www.remainfaithful.com/about' },
 }
 
@@ -16,264 +17,178 @@ const GITHUB_URL = 'https://github.com/CGABrew7/remain-faithful'
 export default function AboutPage() {
   return (
     <>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
-        <Breadcrumbs items={[{ name: 'About', url: 'https://www.remainfaithful.com/about' }]} />
-      </div>
-      {/* Hero */}
-      <section className="pt-8 pb-20 border-b border-hairline">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-4">Our Story</p>
-              <h1 className="font-serif text-4xl sm:text-5xl font-bold text-ink mb-6">
-                Built for the Struggle
-              </h1>
-              <p className="text-ink-soft text-lg leading-relaxed">
-                We built Remain Faithful because the tools for accountability were either expensive, invasive, or ineffective. And because every person struggling deserved something better.
+      <PageHero
+        breadcrumbs={[{ name: 'About', url: 'https://www.remainfaithful.com/about' }]}
+        title="Built by someone who needed it"
+        lede="Remain Faithful began with one man, one friend who would listen, and the freedom that followed. Today it is a nonprofit project, and it is free for everyone."
+        aside={
+          <figure className="surface p-8 sm:p-10">
+            <blockquote className="font-serif text-[1.45rem] font-semibold leading-snug tracking-[-0.015em] text-ink">
+              &ldquo;Peer accountability is one of the best ways to encourage purity. Our system does not depend on self-disclosure but instead provides continuous monitoring set up during your good times to prevent the hard times.&rdquo;
+            </blockquote>
+            <figcaption className="mt-5">Jeff Brewer, Founder</figcaption>
+          </figure>
+        }
+      />
+
+      <section className="section" aria-labelledby="founder-heading">
+        <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 id="founder-heading" className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">Why I built Remain Faithful</h2>
+            <p className="mt-6 font-semibold text-ink">Jeff Brewer</p>
+            <p className="mt-1 max-w-[30ch] leading-relaxed">
+              Husband, father of five, foster and adoptive parent, business leader, and follower of Christ
+            </p>
+          </div>
+          <div>
+            <div className="max-w-[66ch] space-y-6 text-[1.15rem] leading-[1.7]">
+              <p>
+                My name is Jeff Brewer. I serve in youth and high school ministry at my local church. While several generations of my family served as pastors, God led me down a different path. Instead of an M.Div., He gave me an MBA and a career building and leading businesses, many of them rooted in technology.
               </p>
-              <p className="text-ink-soft leading-relaxed mt-4">
-                Remain Faithful is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit.
+              <p>
+                Like many who grew up alongside the internet, I learned firsthand that marriage does not automatically solve struggles with purity. For years, I became skilled at appearing accountable while still hiding parts of the truth. Everything changed when I finally told a trusted accountability partner the whole truth. Real freedom began when nothing was hidden.
+              </p>
+              <p>
+                As my sons grew older and my oldest prepared to leave for college, I started thinking seriously about the kind of accountability tool I wanted them to have. I wanted something that encouraged deeper relationships, meaningful conversations, and spiritual growth, while also removing the ability to hide. I also knew that many existing accountability tools suffered from two major problems: they were expensive and they were complicated.
+              </p>
+              <p>
+                Advances in AI and modern software development created an opportunity to build something different. Remain Faithful was designed to be free, simple to use, privacy focused, and effective. I also wanted to eliminate a problem I experienced personally: accountability systems that exposed partners to explicit screenshots or detailed content. In some cases, the accountability process itself became a source of temptation. Remain Faithful alerts accountability partners without exposing them to the content itself.
+              </p>
+              <p>
+                  Today, I personally fund the project and use it myself. The entire codebase is open source because I believe trust is earned through transparency. My hope is simple: that every Christian who desires to walk faithfully with Christ can have access to an accountability tool that strengthens relationships, keeps the conversation open, and helps believers pursue purity together.
               </p>
             </div>
-            <div className="rounded-sm p-8" style={{ boxShadow: 'var(--shadow-border)' }}>
-              <p className="font-serif text-lg text-ink italic leading-relaxed">
-                &ldquo;Peer accountability is one of the best ways to encourage purity. Our system does not depend on self-disclosure but instead provides continuous monitoring set up during your good times to prevent the hard times.&rdquo;
-              </p>
-              <p className="text-sm text-ink-soft mt-4">Jeff Brewer, Founder</p>
-            </div>
+            <blockquote className="mt-12 max-w-[34ch] font-serif text-[clamp(1.5rem,1.2rem+1.3vw,2.2rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-ink">
+              &ldquo;I built Remain Faithful for myself, my sons, and my brothers and sisters in Christ. If I would not trust it for my own family, I would not ask you to trust it for yours.&rdquo;
+            </blockquote>
           </div>
         </div>
       </section>
 
-      {/* Founder Bio */}
-      <section className="py-20 bg-paper-deep border-b border-hairline">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-wax text-sm font-semibold uppercase tracking-widest mb-3">The Founder</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-ink">
-              Why I Built Remain Faithful
-            </h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-6 text-ink-soft leading-relaxed">
-            <p>
-              My name is Jeff Brewer. I serve in youth and high school ministry at my local church. While several generations of my family served as pastors, God led me down a different path. Instead of an M.Div., He gave me an MBA and a career building and leading businesses, many of them rooted in technology.
-            </p>
-            <p>
-              Like many who grew up alongside the internet, I learned firsthand that marriage does not automatically solve struggles with purity. For years, I became skilled at appearing accountable while still hiding parts of the truth. Everything changed when I finally told a trusted accountability partner the whole truth. Real freedom began when nothing was hidden.
-            </p>
-            <p>
-              As my sons grew older and my oldest prepared to leave for college, I started thinking seriously about the kind of accountability tool I wanted them to have. I wanted something that encouraged deeper relationships, meaningful conversations, and spiritual growth, while also removing the ability to hide. I also knew that many existing accountability tools suffered from two major problems: they were expensive and they were complicated.
-            </p>
-            <p>
-              Advances in AI and modern software development created an opportunity to build something different. Remain Faithful was designed to be free, simple to use, privacy focused, and effective. I also wanted to eliminate a problem I experienced personally: accountability systems that exposed partners to explicit screenshots or detailed content. In some cases, the accountability process itself became a source of temptation. Remain Faithful alerts accountability partners without exposing them to the content itself.
-            </p>
-            <p>
-                Today, I personally fund the project and use it myself. The entire codebase is open source because I believe trust is earned through transparency. My hope is simple: that every Christian who desires to walk faithfully with Christ can have access to an accountability tool that strengthens relationships, keeps the conversation open, and helps believers pursue purity together.
-            </p>
-            <div className="rounded-sm p-8 text-center my-8" style={{ boxShadow: 'var(--shadow-border)' }}>
-              <p className="font-serif text-xl text-ink italic leading-relaxed">
-                &ldquo;I built Remain Faithful for myself, my sons, and my brothers and sisters in Christ. If I would not trust it for my own family, I would not ask you to trust it for yours.&rdquo;
-              </p>
-            </div>
-            <div className="flex items-center gap-4 pt-2">
-              <div className="w-12 h-12 rounded-sm bg-wax flex items-center justify-center text-paper font-bold">
-                JB
-              </div>
-              <div>
-                <p className="font-semibold text-ink">Jeff Brewer</p>
-                <p className="text-sm text-ink-soft">
-                  Husband · Father of five · Foster &amp; adoptive parent · Business leader · Follower of Christ
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12">
+      <section className="section bg-white">
+        <div className="shell">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
-              <h2 className="font-serif text-2xl font-bold text-ink mb-5">Why We Built This</h2>
-              <p className="text-ink-soft leading-relaxed mb-4">
-                The existing accountability software market has a few products, but they tend toward one of two failure modes: either they are heavy-handed surveillance tools that damage trust, or they are check-in apps that depend entirely on someone choosing to report, which leaves the hard moments uncovered.
-              </p>
-              <p className="text-ink-soft leading-relaxed mb-4">
-                We wanted something that creates automatic, consistent signals, so that disclosure isn&apos;t a choice a struggling person has to summon the courage to make in their worst moment, while still preserving dignity and privacy.
-              </p>
-              <p className="text-ink-soft leading-relaxed">
-                The on-device model was the key insight. Screenshots and screen content stay on your phone.{' '}
-                <Link href="/privacy" className="text-wax hover:underline">The privacy policy</Link> says what a partner can receive.
+              <h2 className="heading">Our mission</h2>
+              <p className="mt-4 font-serif text-[clamp(1.35rem,1.15rem+0.8vw,1.75rem)] leading-snug tracking-[-0.015em] text-ink">
+                To give every person committed to purity a free, dignified, and effective accountability tool.
               </p>
             </div>
             <div>
-              <h2 className="font-serif text-2xl font-bold text-ink mb-5">Mission &amp; Vision</h2>
-              <div className="space-y-5">
-                <div className="p-5 rounded-sm border border-hairline bg-paper-deep">
-                  <h3 className="font-semibold text-wax mb-2 text-sm uppercase tracking-wide">Mission</h3>
-                  <p className="text-sm text-ink-soft leading-relaxed">
-                    To provide every person committed to purity with a free, dignified, and effective accountability tool, regardless of their economic situation.
-                  </p>
-                </div>
-                <div className="p-5 rounded-sm border border-hairline bg-paper-deep">
-                  <h3 className="font-semibold text-wax mb-2 text-sm uppercase tracking-wide">Vision</h3>
-                  <p className="text-sm text-ink-soft leading-relaxed">
-                    A world where no believer faces the struggle alone, where accountability is normalized, technology-assisted, and built on genuine community rather than shame.
-                  </p>
-                </div>
-              </div>
+              <h2 className="heading">Our vision</h2>
+              <p className="mt-4 font-serif text-[clamp(1.35rem,1.15rem+0.8vw,1.75rem)] leading-snug tracking-[-0.015em] text-ink">
+                A world where every believer has company in the struggle, and accountability grows out of genuine community.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="py-20 bg-paper-deep border-y border-hairline">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold text-ink mb-4">What We Stand For</h2>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <dl className="mt-16 grid gap-x-16 border-b border-hairline sm:grid-cols-2">
             {[
               {
-                title: 'Privacy-First',
-                desc: 'We designed the privacy model before the first line of code was written. On-device AI is not a feature; it is the architecture. Your content stays on your device. This is non-negotiable.',
+                title: 'Privacy first',
+                desc: 'We designed the privacy model before the first line of code was written. The checking happens on your phone. Your images and content stay there, and they are never uploaded to the cloud.',
               },
               {
-                title: 'Radically Free',
-                desc: 'No one should have to choose between their financial situation and access to accountability. We will never charge for this app. Donations sustain the project; they do not gate it.',
+                title: 'Free for everyone',
+                desc: 'Access to accountability belongs to every person, whatever their finances. Every feature is included, always.',
               },
               {
-                title: 'Peer-Centered',
-                desc: 'Accountability must be relational. RF is a tool for people who already have, or are building, relationships of trust. The app facilitates; the people do the real work.',
+                title: 'People at the center',
+                desc: 'Accountability is relational. The app keeps people connected, and the people do the real work.',
               },
               {
-                title: 'Faith-Grounded',
-                desc: 'RF is built from a Christian perspective and reflects a biblical view of purity, covenant, and community. That said, the app itself is open to anyone who finds its accountability model valuable.',
+                title: 'Grounded in faith',
+                desc: 'Remain Faithful is built from a Christian perspective on purity, covenant, and community, and it is open to anyone who finds the model valuable.',
               },
             ].map((v) => (
-              <div key={v.title} className="p-6 rounded-sm border border-hairline bg-paper-deep">
-                <h3 className="font-serif text-lg font-semibold text-ink mb-2">{v.title}</h3>
-                <p className="text-sm text-ink-soft leading-relaxed">{v.desc}</p>
+              <div key={v.title} className="border-t border-hairline py-8">
+                <dt className="heading">{v.title}</dt>
+                <dd className="mt-3 max-w-[52ch] leading-relaxed">{v.desc}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Open Source */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="font-serif text-2xl font-bold text-ink mb-5">Open Source Commitment</h2>
-              <p className="text-ink-soft leading-relaxed mb-4">
-                Remain Faithful is open source. Every line of code (iOS app, Go backend, and this website) is publicly available on GitHub.
-              </p>
-              <p className="text-ink-soft leading-relaxed mb-4">
-                For an app that handles intimate personal behavioral data, open source is not optional. The iOS app, backend, and website source are public so you can inspect how the product is built.
-              </p>
-              <p className="text-ink-soft leading-relaxed mb-6">
-                Security researchers, privacy advocates, and curious developers are welcome to inspect and contribute.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-sm border border-hairline bg-paper-deep text-ink text-sm font-semibold hover:border-wax/50 transition-colors"
-                >
-                  <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                  </svg>
-                  View on GitHub
-                </a>
-                <Link
-                  href="/privacy-architecture"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-sm border border-wax/30 bg-wax/10 text-wax text-sm font-semibold hover:bg-wax/20 transition-colors"
-                >
-                  Privacy Architecture →
-                </Link>
-              </div>
-            </div>
-            <div className="rounded-sm p-6 border border-hairline bg-paper-deep">
-              <p className="text-xs text-wax font-semibold uppercase tracking-widest mb-3">How it actually works</p>
-              <p className="text-ink-soft leading-relaxed mb-4">
-                {ALERT_TRIGGER}
-              </p>
-              <p className="text-ink-soft leading-relaxed">
-                {FAQ_STREAMING}{' '}
-                <Link href="/privacy" className="text-wax hover:underline">The privacy policy</Link> says what can leave the phone. The public repo is the source of truth.
-              </p>
+      <section className="section">
+        <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">Open for anyone to inspect</h2>
+            <p className="lede mt-6 max-w-[52ch]">
+              The iPhone app, the backend, and this website are open source. Security researchers, privacy advocates, and curious developers are welcome to read the code and contribute.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                View on GitHub
+              </a>
+              <Link href="/privacy-architecture" className="btn-ghost">Privacy architecture</Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {donationsEnabled() && <section className="py-20 bg-paper-deep border-y border-hairline">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-serif text-3xl font-bold text-ink mb-5">Why Donations, Not Subscriptions</h2>
-          <p className="text-ink-soft leading-relaxed mb-8">
-            A subscription model creates a perverse incentive: we benefit when you stay subscribed, not necessarily when you succeed. Donations reverse this. We depend on users who find real value in the app, users who are succeeding. At friends-and-family size the stack is on the order of a few dozen dollars a month, not a fee per person.
-          </p>
-          <div className="grid sm:grid-cols-3 gap-4 text-left mb-10">
-            {[
-              { label: 'Server costs', amount: 'A few dozen dollars', desc: 'Friends-and-family size, per month' },
-              { label: 'Stripe fees', amount: '2.9% + 30¢', desc: 'Per donation transaction' },
-              { label: 'Development', amount: 'Volunteer', desc: 'Founder donates time' },
-            ].map((c) => (
-              <div key={c.label} className="p-5 rounded-sm border border-hairline bg-paper-deep">
-                <p className="text-xs text-ink-soft uppercase tracking-wide mb-1">{c.label}</p>
-                <p className="font-serif font-bold text-wax text-xl mb-1">{c.amount}</p>
-                <p className="text-xs text-ink-soft">{c.desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-sm text-ink-faint mb-8">
-            Donations are made through Woodfield Foundation, Inc., a 501(c)(3) nonprofit organization, and are tax-deductible to the extent allowed by law. Processed securely via Stripe.
-          </p>
-          <Link
-            href="/#donate"
-            className="btn-wax"
-          >
-            Support the Project
-          </Link>
-        </div>
-      </section>}
-
-      {/* Contact */}
-      <section id="contact" className="py-20">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold text-ink mb-4">Get in Touch</h2>
-            <p className="text-ink-soft">
-              Questions, feedback, bug reports, or partnership inquiries: we read everything. Remain Faithful is a project of Woodfield Foundation, Inc., a 501(c)(3) nonprofit.
+          <div className="surface p-7 sm:p-10">
+            <h3 className="heading">How it works</h3>
+            <p className="mt-4 leading-relaxed">{ALERT_TRIGGER}</p>
+            <p className="mt-4 leading-relaxed">
+              {FAQ_DEEP_SCAN} The <Link href="/privacy" className="link">privacy policy</Link> has every detail.
             </p>
           </div>
-          <ContactForm />
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 text-center sm:text-left">
-            <div className="flex-1 p-5 rounded-sm border border-hairline bg-paper-deep">
-              <p className="text-xs text-ink-soft uppercase tracking-wide mb-1">Email</p>
-              <a href="mailto:support@remainfaithful.com" className="text-wax text-sm hover:underline">
-                support@remainfaithful.com
-              </a>
+        </div>
+      </section>
+
+      {donationsEnabled() && (
+        <section className="section bg-white">
+          <div className="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">Why donations</h2>
+              <p className="lede mt-6 max-w-[52ch]">
+                Donations keep our goals and yours the same. We depend on people who find real value in the app, and we are free to build whatever helps you most.
+              </p>
+              <Link href="/give" className="btn-wax mt-8">Support the project</Link>
             </div>
-            <div className="flex-1 p-5 rounded-sm border border-hairline bg-paper-deep">
-              <p className="text-xs text-ink-soft uppercase tracking-wide mb-1">Bug Reports</p>
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-wax text-sm hover:underline"
-              >
-                GitHub Issues
-              </a>
+            <div>
+              <dl>
+                {[
+                  { label: 'Servers, per month', amount: 'A few dozen dollars' },
+                  { label: 'Stripe fees, per gift', amount: '2.9% + 30¢' },
+                  { label: 'Development', amount: 'Volunteered by the founder' },
+                ].map((c) => (
+                  <div key={c.label} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-hairline py-5">
+                    <dt>{c.label}</dt>
+                    <dd className="font-serif text-xl font-semibold tabular-nums text-ink">{c.amount}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="border-t border-hairline pt-5 text-[0.95rem] leading-relaxed">
+                Remain Faithful is a nonprofit project. The giving page has the full details, and every gift is processed securely by Stripe.
+              </p>
             </div>
+          </div>
+        </section>
+      )}
+
+      <section id="contact" className="section scroll-mt-16">
+        <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+          <div>
+            <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">Get in touch</h2>
+            <p className="lede mt-6 max-w-[40ch]">
+              Questions, feedback, bug reports, or partnership ideas: we read everything.
+            </p>
+            <dl className="mt-8">
+              <div className="border-t border-hairline py-4">
+                <dt>Email</dt>
+                <dd><a href="mailto:support@remainfaithful.com" className="link inline-flex min-h-11 items-center font-semibold">support@remainfaithful.com</a></dd>
+              </div>
+              <div className="border-y border-hairline py-4">
+                <dt>Bug reports</dt>
+                <dd><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center font-semibold">GitHub Issues</a></dd>
+              </div>
+            </dl>
+          </div>
+          <div className="surface p-6 sm:p-10">
+            <ContactForm />
           </div>
         </div>
       </section>
+
+      <ClosingCta title="Walk with someone">Free on iPhone with iOS 17 or later.</ClosingCta>
     </>
   )
 }

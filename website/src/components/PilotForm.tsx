@@ -140,7 +140,7 @@ export default function PilotForm() {
       </Field>
 
       {error && (
-        <p className="form-error text-sm" role="alert">
+        <p className="form-error text-base" role="alert">
           {error}
         </p>
       )}
@@ -152,8 +152,8 @@ export default function PilotForm() {
       >
         {loading ? 'Submitting...' : 'Register Your Church'}
       </button>
-      <p className="text-center font-mono text-[11px] tracking-[0.08em] uppercase text-ink-faint">
-        We&apos;ll be in touch before launch. No spam, ever.
+      <p className="text-center text-base font-medium text-ink-faint">
+        We only write about ministry updates and group setup.
       </p>
       </div>
     </form>
@@ -162,12 +162,12 @@ export default function PilotForm() {
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <div>
-      <label className="block font-mono text-[12px] tracking-[0.06em] text-ink mb-2">
+    <label className="block">
+      <span className="mb-2 block text-base font-medium text-ink">
         {label}
-        {required && <span className="text-wax ml-1">*</span>}
-      </label>
+        {required && <span className="ml-1 text-wax">*</span>}
+      </span>
       {children}
-    </div>
+    </label>
   )
 }

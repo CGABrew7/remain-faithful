@@ -52,7 +52,7 @@ export default function WaitlistForm({
   if (submitted) {
     return (
       <div className="py-4">
-        <p className="text-wax font-serif text-lg">You&apos;re on the list.</p>
+        <p className="font-serif text-2xl font-semibold text-ink">You&apos;re on the list.</p>
         <p className="text-ink-soft mt-1">
           We&apos;ll write when there is Android news.
         </p>
@@ -136,7 +136,7 @@ export default function WaitlistForm({
         {shield.slot}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
-            <label htmlFor="waitlist-name" className="mb-2 block text-sm text-white">
+            <label htmlFor="waitlist-name" className="mb-2 block text-base font-medium text-ink">
               Name
             </label>
             <input
@@ -150,7 +150,7 @@ export default function WaitlistForm({
             />
           </div>
           <div className="flex-1">
-            <label htmlFor="waitlist-email" className="mb-2 block text-sm text-white">
+            <label htmlFor="waitlist-email" className="mb-2 block text-base font-medium text-ink">
               Email
             </label>
             <input

@@ -89,7 +89,7 @@ export const guideParts: GuidePart[] = [
           {
             name: 'Your name',
             does: 'The name your partners and group see.',
-            why: 'Use the name they know you by. Accountability only works when your partners know who they are walking with.',
+            why: 'Use the name they know you by. Accountability works best when your partners know who they are walking with.',
           },
           {
             name: 'Email address',
@@ -180,7 +180,7 @@ export const guideParts: GuidePart[] = [
             does: 'Moves on to choosing apps. This button does not start Deep Scan. You start it later from Control Center.',
           },
         ],
-        note: 'The screen says what Deep Scan does, how to open Control Center, and how to add Screen Recording in Settings if it is missing. It also says protected video such as Netflix is not visible, and that stopping or pausing Deep Scan notifies your partners.',
+        note: 'The screen says what Deep Scan does, how to open Control Center, and how to add Screen Recording in Settings if it is missing. It also covers how protected video such as Netflix stays in its own player, and that stopping or pausing Deep Scan notifies your partners.',
       },
     ],
   },
@@ -255,7 +255,7 @@ export const guideParts: GuidePart[] = [
             does: 'Swipe down from the top-right corner to open Control Center. If Screen Recording is missing, open Settings, then Control Center, and add Screen Recording. Touch and hold Screen Recording, choose Remain Faithful, then tap Start Broadcast.',
           },
         ],
-        note: 'While Deep Scan runs, your phone checks what is on screen, on the phone itself. iOS shows its red recording indicator so you always know it is on. Streaming apps like Netflix, Disney+, and Hulu show up black to Deep Scan, so it cannot check them. Stopping or pausing Deep Scan notifies your partners. Screenshots and the text on your screen never leave your phone.',
+        note: 'While Deep Scan runs, your phone checks what is on screen, on the phone itself. iOS shows its red recording indicator so you always know it is on. It covers browsers, photos, social media, and most other apps, while streaming video such as Netflix stays in its own protected player. Stopping or pausing Deep Scan notifies your partners. Screenshots and the text on your screen never leave your phone.',
       },
       {
         id: 'alert-detail',
@@ -353,7 +353,7 @@ export const guideParts: GuidePart[] = [
           },
           {
             name: 'Group Covenant',
-            does: 'Shows the wording saved for your group. Edit Covenant saves it and notifies the other members. They are not asked to sign it again. The notice does not include the wording.',
+            does: 'Shows the wording saved for your group. Edit Covenant saves it and notifies the other members. The notice does not include the wording.',
           },
           {
             name: 'Invite Member',

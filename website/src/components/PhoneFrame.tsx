@@ -9,7 +9,6 @@ type Props = {
 export default function PhoneFrame({ src, alt, priority = false }: Props) {
   return (
     <figure className="phone">
-      <div className="phone-glow" aria-hidden="true" />
       <div className="phone-bezel">
         <span className="phone-btn phone-btn-silent" aria-hidden="true" />
         <span className="phone-btn phone-btn-vol" aria-hidden="true" />
@@ -21,7 +20,7 @@ export default function PhoneFrame({ src, alt, priority = false }: Props) {
             width={390}
             height={844}
             priority={priority}
-            sizes="(max-width: 768px) 68vw, 280px"
+            sizes="(max-width: 768px) 76vw, 340px"
             className="phone-screen"
           />
         </div>

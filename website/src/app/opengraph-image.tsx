@@ -1,79 +1,13 @@
-import { ImageResponse } from 'next/og'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
-export const runtime = 'edge'
-export const alt = 'Remain Faithful. Accountability That Works'
+export const alt = 'Remain faithful, together. Free accountability on iPhone, with the people you trust.'
 export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
+export const contentType = 'image/jpeg'
+export const dynamic = 'force-static'
 
+/** Keeps the long-standing /opengraph-image address while serving a finished image. */
 export default async function Image() {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          background: '#12214C',
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '64px',
-        }}
-      >
-        <div
-          style={{
-            background: '#1C3066',
-            width: '100%',
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            padding: '72px 80px',
-          }}
-        >
-          <div
-            style={{
-              fontSize: 18,
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
-              color: '#F0D030',
-              marginBottom: 24,
-            }}
-          >
-            Free forever
-          </div>
-          <div
-            style={{
-              fontSize: 72,
-              color: '#FFFFFF',
-              lineHeight: 1.05,
-              letterSpacing: '-1px',
-            }}
-          >
-            Remain Faithful
-          </div>
-          <div
-            style={{
-              marginTop: 20,
-              fontSize: 28,
-              color: '#C5CBE0',
-              lineHeight: 1.35,
-              maxWidth: 720,
-            }}
-          >
-            Free peer accountability. Always-on filtering. Screenshots and raw content stay on your device.
-          </div>
-          <div
-            style={{
-              marginTop: 36,
-              width: 48,
-              height: 48,
-              borderRadius: 24,
-              background: '#F0D030',
-            }}
-          />
-        </div>
-      </div>
-    ),
-    { ...size }
-  )
+  const file = await readFile(join(process.cwd(), 'src/app/social-card.jpg'))
+  return new Response(new Uint8Array(file), { headers: { 'Content-Type': contentType } })
 }
