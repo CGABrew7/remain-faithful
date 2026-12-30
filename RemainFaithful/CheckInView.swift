@@ -102,7 +102,7 @@ struct CheckInView: View {
                                 .foregroundStyle(Color(red: 0.20, green: 0.78, blue: 0.45))
                         }
 
-                        RFButton(title: sent ? "Close" : "Send check-in", isLoading: sending) {
+                        RFButton(title: sent ? "Close" : "Send check-in", isLoading: sending, fillsWhileLoading: true) {
                             if sent { dismiss() } else { Task { await send() } }
                         }
                         .disabled(sending)

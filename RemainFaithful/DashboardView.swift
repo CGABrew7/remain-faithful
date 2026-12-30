@@ -867,7 +867,13 @@ private struct StreakCard: View {
             }
         }
         .padding(20)
-        .background(card)
+        .background {
+            ZStack(alignment: .bottom) {
+                card
+                RFStreakFill(marks: marks)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: RFMetrics.cardRadius, style: .continuous))
+        }
     }
 
     private func markFill(_ mark: StreakMark) -> Color {

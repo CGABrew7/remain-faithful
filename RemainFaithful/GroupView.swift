@@ -709,15 +709,25 @@ private struct MemberDetailView: View {
                             Button {
                                 sendEncouragement()
                             } label: {
-                                HStack(spacing: 10) {
-                                    Image(systemName: encouragementSent ? "checkmark.circle.fill" : "hand.raised.fill")
-                                        .font(.system(size: 16))
-                                    Text(encouragementSent ? "Encouragement Sent" : "Send Encouragement")
-                                        .font(.system(size: 16, weight: .semibold))
+                                ZStack(alignment: .leading) {
+                                    if isSendingEncouragement {
+                                        GeometryReader { geo in
+                                            RoundedRectangle(cornerRadius: 14)
+                                                .fill(Color(red: 0.28, green: 0.56, blue: 0.95).opacity(0.28))
+                                                .frame(width: geo.size.width * 0.86)
+                                        }
+                                    }
+                                    HStack(spacing: 10) {
+                                        Image(systemName: encouragementSent ? "checkmark.circle.fill" : "hand.raised.fill")
+                                            .font(.system(size: 16))
+                                        Text(encouragementSent ? "Encouragement Sent" : (isSendingEncouragement ? "Sending" : "Send Encouragement"))
+                                            .font(.system(size: 16, weight: .semibold))
+                                    }
+                                    .foregroundStyle(encouragementSent
+                                        ? Color(red: 0.20, green: 0.78, blue: 0.45)
+                                        : Color(red: 0.28, green: 0.56, blue: 0.95))
+                                    .frame(maxWidth: .infinity)
                                 }
-                                .foregroundStyle(encouragementSent
-                                    ? Color(red: 0.20, green: 0.78, blue: 0.45)
-                                    : Color(red: 0.28, green: 0.56, blue: 0.95))
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 54)
                                 .background(
@@ -730,9 +740,12 @@ private struct MemberDetailView: View {
                                                      ? Color(red: 0.20, green: 0.78, blue: 0.45)
                                                      : Color(red: 0.28, green: 0.56, blue: 0.95)).opacity(0.35), lineWidth: 1.5))
                                 )
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
                             }
                             .disabled(encouragementSent || isSendingEncouragement)
                             .animation(.easeInOut(duration: 0.25), value: encouragementSent)
+                            .accessibilityLabel(encouragementSent ? "Encouragement Sent" : "Send Encouragement")
+                            .accessibilityValue(isSendingEncouragement ? "Working" : "")
 
                             if let encouragementError {
                                 Text(encouragementError)

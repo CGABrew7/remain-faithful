@@ -157,7 +157,7 @@ struct FutureSelfRecordView: View {
             }
 
             if FutureSelfStore.exists(.why) || FutureSelfStore.exists(.remember) {
-                RFButton(title: FutureSelfCopy.delete, role: .destructive) {
+                RFHoldConfirmButton(title: FutureSelfCopy.delete) {
                     player.stop()
                     FutureSelfStore.wipe()
                     recorder.message = nil

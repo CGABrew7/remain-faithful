@@ -56,6 +56,7 @@
 		B10D00000000000000000001 /* Build10Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10D00000000000000000002 /* Build10Models.swift */; };
 		B10D00000000000000000003 /* RFButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10D00000000000000000004 /* RFButton.swift */; };
 		B10D00000000000000000009 /* RFTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10D0000000000000000000A /* RFTheme.swift */; };
+		HC1000000000000000000002 /* RFHoldConfirm.swift in Sources */ = {isa = PBXBuildFile; fileRef = HC1000000000000000000001 /* RFHoldConfirm.swift */; };
 		LA1000000000000000000002 /* RFLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA1000000000000000000001 /* RFLaunch.swift */; };
 		B10D00000000000000000005 /* ProtectionAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10D00000000000000000006 /* ProtectionAlerts.swift */; };
 		B10D00000000000000000007 /* Build10Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10D00000000000000000008 /* Build10Tests.swift */; };
@@ -201,6 +202,7 @@
 		B10D00000000000000000002 /* Build10Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Build10Models.swift; sourceTree = "<group>"; };
 		B10D00000000000000000004 /* RFButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RFButton.swift; sourceTree = "<group>"; };
 		B10D0000000000000000000A /* RFTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RFTheme.swift; sourceTree = "<group>"; };
+		HC1000000000000000000001 /* RFHoldConfirm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RFHoldConfirm.swift; sourceTree = "<group>"; };
 		LA1000000000000000000001 /* RFLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RFLaunch.swift; sourceTree = "<group>"; };
 		B10D00000000000000000006 /* ProtectionAlerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtectionAlerts.swift; sourceTree = "<group>"; };
 		B10D00000000000000000008 /* Build10Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Build10Tests.swift; sourceTree = "<group>"; };
@@ -377,6 +379,7 @@
 				B10D00000000000000000002 /* Build10Models.swift */,
 				B10D00000000000000000004 /* RFButton.swift */,
 				B10D0000000000000000000A /* RFTheme.swift */,
+				HC1000000000000000000001 /* RFHoldConfirm.swift */,
 				LA1000000000000000000001 /* RFLaunch.swift */,
 				B10D00000000000000000006 /* ProtectionAlerts.swift */,
 				SS1000000000000000000001 /* SessionShield.swift */,
@@ -751,6 +754,7 @@
 				B10D00000000000000000001 /* Build10Models.swift in Sources */,
 				B10D00000000000000000003 /* RFButton.swift in Sources */,
 				B10D00000000000000000009 /* RFTheme.swift in Sources */,
+				HC1000000000000000000002 /* RFHoldConfirm.swift in Sources */,
 				LA1000000000000000000002 /* RFLaunch.swift in Sources */,
 				B10D00000000000000000005 /* ProtectionAlerts.swift in Sources */,
 				SS1000000000000000000002 /* SessionShield.swift in Sources */,
