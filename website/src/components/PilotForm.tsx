@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import ProgressSubmit from '@/components/ProgressSubmit'
 import { useFormShield } from '@/components/FormShield'
 
 export default function PilotForm() {
@@ -145,13 +146,9 @@ export default function PilotForm() {
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="btn-wax w-full"
-      >
-        {loading ? 'Submitting...' : 'Register Your Church'}
-      </button>
+      <ProgressSubmit pending={loading} pendingLabel="Sending" className="w-full">
+        Register Your Church
+      </ProgressSubmit>
       <p className="text-center text-base font-medium text-ink-faint">
         We only write about ministry updates and group setup.
       </p>

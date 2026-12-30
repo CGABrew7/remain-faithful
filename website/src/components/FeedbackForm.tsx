@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import ProgressSubmit from '@/components/ProgressSubmit'
 import { useFormShield } from '@/components/FormShield'
 
 const TYPES = [
@@ -79,7 +80,8 @@ export default function FeedbackForm() {
       setSubmitted(true)
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Unknown error'
-      setError(`${msg}. You can also email support@remainfaithful.com.`)
+      const trimmed = msg.replace(/\.+$/, '')
+      setError(`${trimmed}. You can also email support@remainfaithful.com.`)
     } finally {
       shield.reset()
       setLoading(false)
@@ -259,9 +261,9 @@ export default function FeedbackForm() {
         </p>
       )}
 
-      <button type="submit" disabled={loading} className="btn-wax w-full sm:w-auto">
-        {loading ? 'Sending...' : `Send ${type.toLowerCase()}`}
-      </button>
+      <ProgressSubmit pending={loading} pendingLabel="Sending" className="w-full sm:w-auto">
+        {`Send ${type.toLowerCase()}`}
+      </ProgressSubmit>
     </form>
   )
 }

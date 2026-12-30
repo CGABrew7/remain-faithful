@@ -31,7 +31,7 @@ export default function GivePage() {
         <div className="shell grid items-start gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">
           <div className="surface p-6 sm:p-10 lg:order-2" data-clarity-mask="true">
             <h2 className="heading mb-7 text-center">Choose a gift</h2>
-            <DonateButton />
+            <DonateButton touchUi />
           </div>
           <div>
             <h2 className="title !text-[clamp(1.9rem,1.4rem+2vw,2.9rem)]">What your gift does</h2>
