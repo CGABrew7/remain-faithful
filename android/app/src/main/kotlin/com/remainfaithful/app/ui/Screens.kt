@@ -77,10 +77,15 @@ import com.remainfaithful.app.theme.rfFieldColors
 import com.remainfaithful.core.AuthRules
 import com.remainfaithful.core.CategoryLabels
 import com.remainfaithful.core.Conversation
+import com.remainfaithful.core.CheckInRules
+import com.remainfaithful.core.CoachWarmth
 import com.remainfaithful.core.Copy
 import com.remainfaithful.core.FeedbackRules
 import com.remainfaithful.core.GroupPolicy
+import com.remainfaithful.core.InviteLinks
+import com.remainfaithful.core.PermissionPromptCopy
 import com.remainfaithful.core.PinCheck
+import com.remainfaithful.core.SessionShieldCopy
 import com.remainfaithful.core.StreakMark
 
 @Composable
@@ -134,7 +139,7 @@ private fun Onboarding(model: AppModel) {
                 Copy.usageBody,
                 Copy.alertsRow,
                 Copy.blockingRow,
-                "Allow usage access",
+                PermissionPromptCopy.continueButton,
                 nextStep = if (BuildConfig.DEEP_SCAN_ENABLED) 5 else 6,
             ) {
                 model.askSystem("usage")
@@ -210,9 +215,11 @@ private fun CreateAccount(model: AppModel) {
     }
     Text(Copy.operatorLine, color = RfColors.textTertiary, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
     RfButton(if (model.busy) Copy.creating else Copy.getStarted, onClick = { model.register() }, enabled = !model.busy)
-    OrDivider()
-    GoogleButton(Copy.googleContinue, enabled = model.adult && !model.busy) {
-        model.continueWithGoogle(context, fromCreate = true)
+    if (model.googleConfigured) {
+        OrDivider()
+        GoogleButton(Copy.googleContinue, enabled = model.adult && !model.busy) {
+            model.continueWithGoogle(context, fromCreate = true)
+        }
     }
 }
 
@@ -226,7 +233,7 @@ private fun InviteStep(model: AppModel) {
     RfButton("Send invite", onClick = { if (address.contains("@")) model.invitePartner(address) })
     val context = LocalContext.current
     RfButton("Share a link", onClick = {
-        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Copy.sharePartner)
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, InviteLinks.partnerShare())
         context.startActivity(Intent.createChooser(send, "Share"))
     }, secondary = true)
     RfButton(Copy.inviteSkip, onClick = { model.step = 4 }, secondary = true)
@@ -295,7 +302,7 @@ private fun ChooseStep(model: AppModel) {
             Text(app.label, color = RfColors.textPrimary)
         }
     }
-    RfButton("Allow notifications", onClick = { model.askSystem("notifications") }, secondary = true)
+    RfButton(PermissionPromptCopy.continueButton, onClick = { model.askSystem("notifications") }, secondary = true)
     RfButton("I'll do this later", onClick = { model.step = 7 }, secondary = true)
     RfButton("Continue", onClick = { model.step = 7 })
 }
@@ -329,10 +336,14 @@ private fun LoginScreen(model: AppModel) {
         Field("Password", model.formPassword, KeyboardType.Password, password = true) { model.formPassword = it }
         Text(Copy.forgot, color = RfColors.gold, modifier = Modifier.clickable { model.sheet = Sheet.Forgot }.padding(vertical = 8.dp))
         RfButton(Copy.signIn, onClick = { model.login() }, enabled = !model.busy)
-        OrDivider()
-        val context = LocalContext.current
-        GoogleButton(Copy.google, enabled = !model.busy) {
-            model.continueWithGoogle(context, fromCreate = false)
+        Text(Copy.appleSignInHint, color = RfColors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp))
+        Text(Copy.appleHideMyEmail, color = RfColors.textTertiary, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+        if (model.googleConfigured) {
+            OrDivider()
+            val context = LocalContext.current
+            GoogleButton(Copy.google, enabled = !model.busy) {
+                model.continueWithGoogle(context, fromCreate = false)
+            }
         }
         TextButtonRow(Copy.newHere, Copy.createAccount) {
             model.phase = Phase.Onboarding
@@ -528,6 +539,8 @@ private fun SettingsScreen(model: AppModel) {
         }
         item { SectionLabel("ACCOUNTABILITY") }
         item { SettingsRow("Manage Partners") { model.sheet = Sheet.Partners } }
+        item { SettingsRow("Manage Groups") { model.tab = 1 } }
+        item { SettingsRow("View Covenant") { model.tab = 1 } }
         item { SettingsRow("Edit Profile") { model.sheet = Sheet.Profile } }
         item { SectionLabel("CHECK-INS") }
         item {
@@ -582,9 +595,20 @@ private fun SettingsScreen(model: AppModel) {
                 }
             }
         }
+        item {
+            Row(Modifier.rfCard(), verticalAlignment = Alignment.CenterVertically) {
+                Text(Copy.writingHelper, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
+                Switch(
+                    checked = model.writingOn,
+                    onCheckedChange = { model.setWriting(it) },
+                    colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
+                )
+            }
+        }
         item { SettingsRow(Copy.voiceTitle) { model.sheet = Sheet.Voice } }
+        item { SettingsRow(CheckInRules.sendTitle) { model.sheet = Sheet.CheckIn } }
         item { SectionLabel("MONITORING") }
-        item { SettingsRow("Notifications") { model.askSystem("notifications") } }
+        item { SettingsRow("Notifications") { model.sheet = Sheet.Notify } }
         item { SectionLabel("BLOCKING") }
         item { SettingsRow("Blocking") { model.openMonitoring() } }
         item { SectionLabel("PROTECTION") }
@@ -592,8 +616,13 @@ private fun SettingsScreen(model: AppModel) {
             Row(Modifier.rfCard(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (BuildConfig.DEEP_SCAN_ENABLED) Copy.lockoutTitle else Copy.lockoutTitleNoScan,
+                        SessionShieldCopy.title,
                         color = RfColors.textPrimary,
+                    )
+                    Text(
+                        if (model.lockoutOn) SessionShieldCopy.onDetail else SessionShieldCopy.offDetail,
+                        color = RfColors.textSecondary,
+                        fontSize = 13.sp,
                     )
                 }
                 Switch(
@@ -637,6 +666,7 @@ private fun SettingsScreen(model: AppModel) {
             }
         }
         item { SectionLabel("PRIVACY") }
+        item { Text(Copy.privacyOnPhone, color = RfColors.textSecondary, modifier = Modifier.rfCard()) }
         item { SettingsRow("View My Activity Log") { model.sheet = Sheet.Activity } }
         item { SectionLabel("APP") }
         item {
@@ -662,6 +692,13 @@ private fun SettingsScreen(model: AppModel) {
             }
         }
         item { SettingsRow(Copy.how) { model.sheet = Sheet.How } }
+        item {
+            val context = LocalContext.current
+            SettingsRow(Copy.contact) {
+                val mail = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${Copy.supportEmail}"))
+                runCatching { context.startActivity(mail) }
+            }
+        }
         item { SettingsRow(Copy.replay) { model.replayTour() } }
         item {
             val context = LocalContext.current
@@ -728,6 +765,25 @@ private fun SheetHost(model: AppModel) {
                 Sheet.RemoveDevice -> RemoveDeviceSheet(model)
                 Sheet.Coach -> CoachSheet(model)
                 Sheet.Voice -> VoiceStep(model) { model.sheet = null }
+                Sheet.CheckIn -> CheckInSheet(model)
+                Sheet.Notify -> PermissionSheet(
+                    PermissionPromptCopy.notifyTitle,
+                    Copy.notifyBody,
+                    onContinue = { model.askSystem("notifications"); model.sheet = null },
+                    onClose = { model.sheet = null },
+                )
+                Sheet.Overlay -> PermissionSheet(
+                    PermissionPromptCopy.overlayTitle,
+                    Copy.overlayBody,
+                    onContinue = { model.askSystem("overlay"); model.sheet = null },
+                    onClose = { model.sheet = null },
+                )
+                Sheet.Foreground -> PermissionSheet(
+                    PermissionPromptCopy.foregroundTitle,
+                    PermissionPromptCopy.foregroundBody,
+                    onContinue = { model.confirmForeground(); model.sheet = null },
+                    onClose = { model.sheet = null },
+                )
                 null -> Unit
             }
         }
@@ -867,6 +923,11 @@ private fun PartnersSheet(model: AppModel) {
     }
     Field("Partner email", email, KeyboardType.Email) { email = it }
     RfButton("Invite", onClick = { model.invitePartner(email) }, enabled = email.contains("@"))
+    val context = LocalContext.current
+    RfButton("Share a link", onClick = {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, InviteLinks.partnerShare())
+        context.startActivity(Intent.createChooser(send, "Share"))
+    }, secondary = true)
 }
 
 @Composable
@@ -875,11 +936,11 @@ private fun MonitoringSheet(model: AppModel) {
     Text(Copy.pauseNotice, color = RfColors.textTertiary, fontSize = 13.sp, modifier = Modifier.padding(vertical = 8.dp))
     if (!model.usageGranted) {
         Text(Copy.usageBody, color = RfColors.textPrimary)
-        RfButton(Copy.usageTitle, onClick = { model.askSystem("usage") })
+        RfButton(PermissionPromptCopy.continueButton, onClick = { model.askSystem("usage") })
     }
     if (!model.overlayGranted) {
         Text(Copy.overlayBody, color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 8.dp))
-        RfButton(Copy.overlayTitle, onClick = { model.askSystem("overlay") }, secondary = true)
+        RfButton(PermissionPromptCopy.continueButton, onClick = { model.sheet = Sheet.Overlay }, secondary = true)
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text("Alerts", color = RfColors.textPrimary, modifier = Modifier.weight(1f))
@@ -1036,9 +1097,49 @@ private fun GoogleButton(title: String, enabled: Boolean, onClick: () -> Unit) {
 @Composable
 private fun CoachSheet(model: AppModel) {
     Text(Copy.checkInTitle, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 28.sp)
-    Text(Copy.checkInBody, color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 12.dp))
+    Text(model.checkInBody(), color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 12.dp))
     RfButton(Copy.checkInNow, onClick = { model.acceptCoach() })
     RfButton(Copy.notNow, onClick = { model.dismissCoach() }, secondary = true)
+}
+
+@Composable
+private fun PermissionSheet(title: String, body: String, onContinue: () -> Unit, onClose: () -> Unit) {
+    Text(title, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 24.sp)
+    Text(body, color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 12.dp))
+    RfButton(PermissionPromptCopy.continueButton, onClick = onContinue)
+    RfButton("Not now", onClick = onClose, secondary = true)
+}
+
+@Composable
+private fun CheckInSheet(model: AppModel) {
+    var status by remember { mutableStateOf(CheckInRules.statuses.first().first) }
+    var note by remember { mutableStateOf("") }
+    Text(CheckInRules.sendTitle, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 24.sp)
+    Text(CheckInRules.sendBody, color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 12.dp))
+    CheckInRules.statuses.forEach { (id, label) ->
+        Text(
+            label,
+            color = if (status == id) RfColors.navy else RfColors.textPrimary,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 4.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(if (status == id) RfColors.gold else RfColors.card)
+                .clickable { status = id }
+                .padding(horizontal = 12.dp, vertical = 12.dp),
+        )
+    }
+    Field("A short note", note) { note = it.take(CheckInRules.maxNote) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(CheckInRules.remindOnce, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
+        Switch(
+            checked = model.reminderOn,
+            onCheckedChange = { model.setReminder(it) },
+            colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
+        )
+    }
+    RfButton(CheckInRules.sendButton, onClick = { model.sendCheckIn(status, note) })
+    RfButton("Close", onClick = { model.sheet = null }, secondary = true)
 }
 
 @Composable

@@ -427,9 +427,9 @@ object MonitoringStatus {
             return MonitoringPresentation(
                 MonitoringKind.NeedsPermission,
                 "Setup needed",
-                "Usage access is off. Alerts and Blocking stay off until you allow it.",
+                "Usage access is off. Alerts and Blocking stay off until usage access is on.",
                 deep,
-                "Allow usage access",
+                PermissionPromptCopy.continueButton,
                 false,
             )
         }

@@ -60,7 +60,7 @@ object RfColors {
     val stroke = Color.White.copy(alpha = 0.16f)
     val scrim = Color(0xC712214C)
 
-    val page: Brush = Brush.verticalGradient(listOf(navy, navy))
+    val page: Brush = Brush.verticalGradient(listOf(navy, navyMid))
 }
 
 object RfMetrics {
@@ -133,12 +133,12 @@ fun RfButton(
     val scale by animateFloatAsState(if (pressed && enabled) 0.98f else 1f, label = "press")
     val container = when {
         destructive -> RfColors.danger
-        secondary -> Color.Transparent
+        secondary -> RfColors.navy
         else -> RfColors.gold
     }
     val content = when {
         destructive -> RfColors.textPrimary
-        secondary -> RfColors.gold
+        secondary -> RfColors.textPrimary
         else -> RfColors.navy
     }
     Button(
@@ -160,7 +160,7 @@ fun RfButton(
             disabledContainerColor = RfColors.gold.copy(alpha = 0.35f),
             disabledContentColor = RfColors.navy.copy(alpha = 0.6f),
         ),
-        border = if (secondary) androidx.compose.foundation.BorderStroke(1.dp, RfColors.gold) else null,
+        border = if (secondary) androidx.compose.foundation.BorderStroke(1.5.dp, RfColors.gold) else null,
     ) {
         Text(title, fontWeight = FontWeight.SemiBold)
     }

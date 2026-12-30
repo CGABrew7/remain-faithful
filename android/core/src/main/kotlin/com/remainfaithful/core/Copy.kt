@@ -5,12 +5,12 @@ object Copy {
     const val giftCovenant = "A covenant group"
     const val giftPartner = "A partner who has your back"
     const val giftCheckIn = "A daily check-in"
-    const val giftShield = "App Lockout"
+    const val giftShield = "Session Shield"
     const val createLead = "Your covenant group, your partner, and your daily check-in live with this account."
     const val inviteLead = "A partner who has your back."
-    const val usageLead = "Alerts, Blocking, and App Lockout."
+    const val usageLead = "Alerts, Blocking, and Session Shield."
     const val deepScanLead = "You decide when a deeper look runs."
-    const val chooseLead = "You choose the apps App Lockout covers with you."
+    const val chooseLead = "You choose the apps Session Shield covers with you."
     const val doneLead = "Your partner can stand with what you set up."
     const val welcomeSubtitle = "Accountability between\ntrusted friends"
     const val scripture = "But you must remain faithful to the things you have been taught."
@@ -35,10 +35,10 @@ object Copy {
     const val inviteSkip = "Skip for now"
     const val groupCap = "Groups hold up to 12 people."
     const val sharePartner = "I would like you as my accountability partner on Remain Faithful. https://www.remainfaithful.com"
-    const val usageTitle = "Allow usage access"
-    const val usageBody = "Remain Faithful reads which apps are open on this phone so it can time the apps you choose. The app name stays on this phone. Your partner receives an alert category, a short summary, and a heartbeat. Photos, messages, web addresses, and the screen stay here."
+    const val usageTitle = "Usage access"
+    const val usageBody = "Remain Faithful reads which apps are open on this phone so it can time the apps you choose. The app name stays on this phone. Your partner receives an alert category, a short summary, and a heartbeat. Photos, messages, web addresses, images, and screen content stay on this phone."
     const val alertsRow = "Your partner is told at 1, 5, 15, and 30 minutes of use in an app you choose."
-    const val blockingRow = "Chosen apps can be covered by a shield you turn on. You can dismiss it when App Lockout is off."
+    const val blockingRow = "Chosen apps can be covered by a shield you turn on. You can dismiss it when Session Shield is off."
     const val deepScanTitle = "Deep Scan"
     const val deepScanSubtitle = "Optional. It does not replace Alerts or Blocking."
     const val deepScanSummary = "Deep Scan looks at this phone only while you start it in Remain Faithful. Alerts and Blocking stay as you set them."
@@ -79,15 +79,19 @@ object Copy {
     const val deleteBody = "This will permanently delete your account, all your data, and notify your accountability partners that you've left. This cannot be undone."
     const val pinTitle = "Partner PIN Required"
     const val pinBody = "Your partner set this PIN. They are the one who knows it."
-    const val lockoutTitle = "Keep apps blocked unless Deep Scan is running"
-    const val lockoutTitleNoScan = "Keep chosen apps covered by the shield"
+    const val lockoutTitle = "Session Shield"
+    const val lockoutTitleNoScan = "Session Shield"
     const val shieldLockoutPin = "Ask your partner for the Partner PIN."
     const val pinActive = "Active. Your partner controls gated actions."
     const val pinMissing = "Not set. Ask your partner to enable it in Manage Partners."
-    const val overlayTitle = "Allow the shield"
-    const val overlayBody = "Remain Faithful can draw a shield over an app you chose to block. The shield does not read the screen. It does not see web addresses or the app name, and it does not send them. You can turn this off in system settings."
-    const val notifyTitle = "Allow notifications"
+    const val overlayTitle = "Display over other apps"
+    const val overlayBody = "Remain Faithful can draw a shield over an app you chose to block. The shield does not read the screen. It does not see web addresses or the app name, and it does not send them. Images and screen content stay on this phone. You can turn this off in system settings."
+    const val notifyTitle = "Notifications"
     const val notifyBody = "Remain Faithful uses notifications for partner alerts, the urgent prayer request, and the monitoring reminder while Alerts or Blocking are on."
+    const val privacyOnPhone = "Images and screen content stay on this phone."
+    const val writingHelper = "Warm the check-in words on this phone"
+    const val appleSignInHint = AppleAccountPath.loginHint
+    const val appleHideMyEmail = AppleAccountPath.hideMyEmail
     const val ideas = "Send Ideas or Report a Problem"
     const val contact = "Contact Support"
     const val rate = "Rate the App"
@@ -145,7 +149,7 @@ object Copy {
     )
 
     fun forgotSent(email: String): String =
-        "If an account exists for $email, you'll get an email with a link to remainfaithful.com/reset-password. Open that page on this phone. The link works for one hour."
+        "If an account exists for $email, you'll get an email with a link to RemainFaithful.com/reset-password. Open that page on this phone. The link works for one hour."
 
     fun allStrings(): List<String> {
         val base = listOf(
@@ -170,6 +174,9 @@ object Copy {
             partnerSentence, awayTitle, awayBody, voiceTitle, voiceBody, voiceRecord, voiceStop,
             voicePlayTitle, voicePlayAgain, voiceSkip, voiceRemember, voiceLater, voiceShort,
             voiceDelete, voiceSaved, blurTitle, blurBody, blurSensitivity,
+            privacyOnPhone, writingHelper, appleSignInHint, appleHideMyEmail,
+            PermissionPromptCopy.continueButton, PermissionPromptCopy.foregroundBody,
+            CheckInRules.sendTitle, CheckInRules.sendBody, SessionShieldCopy.onDetail,
         )
         val verses = Verses.all.flatMap { listOf(it.text, it.ref) }
         val starters = Conversation.starters.values.flatten()

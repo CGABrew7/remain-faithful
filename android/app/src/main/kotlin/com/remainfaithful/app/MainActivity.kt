@@ -80,11 +80,7 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIntent(intent: Intent?) {
         val uri = intent?.data
-        val token = uri?.getQueryParameter("token")
-        if (!token.isNullOrBlank()) {
-            val type = uri.getQueryParameter("type") ?: if (uri.path.orEmpty().contains("group")) "group" else "partner"
-            model.acceptLink(token, type)
-        }
+        if (uri != null) model.openInvite(uri.toString())
         when (intent?.getStringExtra(EXTRA_OPEN)) {
             OPEN_PANIC -> model.sheet = Sheet.Panic
             OPEN_DEEP_SCAN -> if (BuildConfig.DEEP_SCAN_ENABLED) model.askSystem("capture")
@@ -98,6 +94,7 @@ class MainActivity : ComponentActivity() {
             "PANIC_ALERT" -> model.sheet = Sheet.Panic
             "CONTENT_FLAGGED", "PROTECTION_ALERT" -> model.tab = 0
             "COACH_CHECK_IN" -> model.sheet = Sheet.Coach
+            "DAILY_CHECK_IN", "CHECK_IN" -> model.sheet = Sheet.CheckIn
         }
     }
 

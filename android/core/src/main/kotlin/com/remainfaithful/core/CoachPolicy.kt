@@ -120,6 +120,8 @@ object CoachKeys {
         "coachCheckedInDay",
         "coachOwnerUserID",
         "coachPendingNudgeUser",
+        "coachWritingHelper",
+        "dailyCheckInReminderOn",
     )
 
     fun wipe(raw: MutableMap<String, Any?>) {

@@ -283,6 +283,34 @@ class Repository private constructor(context: Context) {
     fun setLateStart(hour: Int) { prefs.edit().putInt(KEY_LATE_START, hour).apply() }
     fun setLateEnd(hour: Int) { prefs.edit().putInt(KEY_LATE_END, hour).apply() }
 
+    var writingHelper: Boolean
+        get() = prefs.getBoolean(KEY_WRITING, false)
+        set(value) { prefs.edit().putBoolean(KEY_WRITING, value).apply() }
+
+    var checkInReminder: Boolean
+        get() = prefs.getBoolean(KEY_REMINDER, false)
+        set(value) { prefs.edit().putBoolean(KEY_REMINDER, value).apply() }
+
+    var foregroundDisclosed: Boolean
+        get() = prefs.getBoolean(KEY_FOREGROUND, false)
+        set(value) { prefs.edit().putBoolean(KEY_FOREGROUND, value).apply() }
+
+    var pendingInviteToken: String?
+        get() = prefs.getString(KEY_INVITE_TOKEN, null)
+        set(value) {
+            val editor = prefs.edit()
+            if (value.isNullOrBlank()) editor.remove(KEY_INVITE_TOKEN) else editor.putString(KEY_INVITE_TOKEN, value)
+            editor.apply()
+        }
+
+    var pendingInviteType: String?
+        get() = prefs.getString(KEY_INVITE_TYPE, null)
+        set(value) {
+            val editor = prefs.edit()
+            if (value.isNullOrBlank()) editor.remove(KEY_INVITE_TYPE) else editor.putString(KEY_INVITE_TYPE, value)
+            editor.apply()
+        }
+
     fun markCoachPrompt(now: ZonedDateTime = ZonedDateTime.now()) {
         prefs.edit().putLong(KEY_PROMPT, now.toInstant().toEpochMilli()).apply()
     }
@@ -373,6 +401,11 @@ class Repository private constructor(context: Context) {
         private const val KEY_CHECKED = "coachCheckedInDay"
         private const val KEY_PENDING_NUDGE = "coachPendingNudgeUser"
         private const val KEY_BLUR = "blurSensitivity"
+        private const val KEY_WRITING = "coachWritingHelper"
+        private const val KEY_REMINDER = "dailyCheckInReminderOn"
+        private const val KEY_INVITE_TOKEN = "pendingInviteToken"
+        private const val KEY_INVITE_TYPE = "pendingInviteType"
+        private const val KEY_FOREGROUND = "foregroundDisclosed"
     }
 }
 

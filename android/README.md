@@ -19,7 +19,15 @@ The debug APK is `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions upl
 
 The login and create-account screens send a Google ID token to `POST /auth/google`, the same call the iOS app uses. The token audience is the Web client id.
 
-Set `GOOGLE_WEB_CLIENT_ID` in `android/local.properties` or in the environment. Do not commit a real client id. On the server, add that same Web client id to `GOOGLE_CLIENT_IDS` (comma-separated, next to the iOS client id). Until the id is set, the button says Google Sign In is not available.
+Set `GOOGLE_WEB_CLIENT_ID` in `android/local.properties` or in the environment. Do not commit a real client id. On the server, add that same Web client id to `GOOGLE_CLIENT_IDS` (comma-separated, next to the iOS client id). Until the id is set, the Google button stays hidden.
+
+## Sign in with Apple
+
+An account created with Sign in with Apple has no password until one is set. On Android, use Forgot Password with the email on that account, including a Hide My Email address if that is what Apple stored. After the reset, sign in with that email and the new password. If Apple shared no mailbox, add an email on the iPhone first.
+
+## App Links
+
+Invite paths `/invite`, `/accept-invite`, and `/join` are claimed by the Android app. `https://www.remainfaithful.com/.well-known/assetlinks.json` reads `ANDROID_APP_LINK_SHA256` (comma-separated release SHA-256 fingerprints). Leave that unset until the Play signing certificate exists. Debug installs can still open the links through the browser chooser.
 
 ## Deep Scan
 

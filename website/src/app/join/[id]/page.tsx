@@ -3,7 +3,7 @@ import InviteLanding from '@/components/InviteLanding'
 
 export const metadata: Metadata = {
   title: 'Join a group',
-  description: 'How to join a Remain Faithful accountability group on iPhone.',
+  description: 'How to join a Remain Faithful accountability group.',
   robots: { index: false, follow: false },
   referrer: 'no-referrer',
   alternates: { canonical: 'https://www.remainfaithful.com/join' },

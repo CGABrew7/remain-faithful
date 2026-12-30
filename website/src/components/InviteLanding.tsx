@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import AppStoreLink from '@/components/AppStoreLink'
+import StoreLinks from '@/components/StoreLinks'
 import AcceptInviteForm from '@/components/AcceptInviteForm'
 
 export type InviteVariant = 'group' | 'partner' | 'link'
@@ -12,7 +12,7 @@ const copy: Record<InviteVariant, { kicker: string; title: string; lede: string;
     steps: [
       {
         title: 'Get the app',
-        body: 'Remain Faithful is on the App Store for iPhone (iOS 17+).',
+        body: 'Remain Faithful is on the App Store for iPhone and on Google Play for Android.',
       },
       {
         title: 'Create your account with this email',
@@ -31,7 +31,7 @@ const copy: Record<InviteVariant, { kicker: string; title: string; lede: string;
     steps: [
       {
         title: 'Get the app',
-        body: 'Remain Faithful is on the App Store for iPhone (iOS 17+).',
+        body: 'Remain Faithful is on the App Store for iPhone and on Google Play for Android.',
       },
       {
         title: 'Create your account with this email',
@@ -50,7 +50,7 @@ const copy: Record<InviteVariant, { kicker: string; title: string; lede: string;
     steps: [
       {
         title: 'Get the app',
-        body: 'Remain Faithful is on the App Store for iPhone (iOS 17+).',
+        body: 'Remain Faithful is on the App Store for iPhone and on Google Play for Android.',
       },
       {
         title: 'Ask to be invited by email',
@@ -97,16 +97,16 @@ export default function InviteLanding({
           </ol>
 
           <p className="relative mt-8 text-center text-[0.95rem] leading-relaxed text-ink-faint">
-            You choose accountability for yourself, and you pick the apps to block on your own iPhone. Your images and screen
-            content stay on your phone, and they are never uploaded to the cloud.
+            You choose accountability for yourself, and you pick the apps to block on your own phone. Your images and screen
+            content stay on your phone.
           </p>
 
           {token && variant !== 'link' && (
             <AcceptInviteForm token={token} type={variant === 'group' ? 'group' : 'partner'} />
           )}
 
-          <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <AppStoreLink />
+          <StoreLinks />
+          <div className="relative mt-4 flex justify-center">
             <Link href="/how-it-works" className="btn-ghost">
               How it works
             </Link>

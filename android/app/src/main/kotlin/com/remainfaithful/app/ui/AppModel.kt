@@ -25,8 +25,12 @@ import com.remainfaithful.app.monitoring.MonitorService
 import com.remainfaithful.app.monitoring.UsageAccess
 import com.remainfaithful.app.data.RemoteDevice
 import com.remainfaithful.core.AuthRules
+import com.remainfaithful.core.CheckInRules
 import com.remainfaithful.core.CoachPolicy
 import com.remainfaithful.core.CoachReply
+import com.remainfaithful.core.CoachWarmth
+import com.remainfaithful.core.InviteLinks
+import com.remainfaithful.core.SessionShieldCopy
 import com.remainfaithful.core.DevicePolicy
 import com.remainfaithful.core.CategoryLabels
 import com.remainfaithful.core.Copy
@@ -47,7 +51,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 
 enum class Phase { Loading, Onboarding, Login, App }
-enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice }
+enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice, CheckIn, Notify, Overlay, Foreground }
 
 data class DeviceRow(
     val id: String,
@@ -127,6 +131,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var lateEnd by mutableIntStateOf(CoachPolicy.defaultLateEnd)
     var micGranted by mutableStateOf(false)
     var voiceNote by mutableStateOf<String?>(null)
+    var writingOn by mutableStateOf(false)
+    var reminderOn by mutableStateOf(false)
+    val googleConfigured: Boolean get() = BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank()
 
     var adult by mutableStateOf(false)
     var formName by mutableStateOf("")
@@ -212,7 +219,23 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         awayOn = signals.imAway
         lateStart = signals.lateStartHour
         lateEnd = signals.lateEndHour
+        writingOn = repo.writingHelper
+        reminderOn = repo.checkInReminder
     }
+
+    fun setWriting(on: Boolean) {
+        writingOn = on
+        repo.writingHelper = on
+    }
+
+    fun setReminder(on: Boolean) {
+        reminderOn = on
+        repo.checkInReminder = on
+        com.remainfaithful.app.monitoring.CheckInReminder.schedule(getApplication(), on)
+    }
+
+    fun checkInBody(): String =
+        CoachWarmth.checkInBody(writingOn, java.time.LocalDate.now().dayOfYear)
 
     fun setCoach(on: Boolean) {
         coachOn = on
@@ -295,10 +318,19 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun syncMonitoring() {
         val context = getApplication<Application>()
         if ((alertsOn || blockingOn) && usageGranted) {
+            if (!repo.foregroundDisclosed) {
+                sheet = Sheet.Foreground
+                return
+            }
             MonitorService.start(context)
         } else if (!alertsOn && !blockingOn) {
             MonitorService.stop(context)
         }
+    }
+
+    fun confirmForeground() {
+        repo.foregroundDisclosed = true
+        syncMonitoring()
     }
 
     fun refresh() {
@@ -410,6 +442,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             phase = Phase.App
             refresh()
             maybeTour(false)
+            redeemPendingInvite()
         }
     }
 
@@ -435,6 +468,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         refresh()
         syncMonitoring()
         maybeTour(false)
+        redeemPendingInvite()
     }
 
     fun signOut() {
@@ -548,7 +582,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             gate {
                 lockoutOn = false
                 repo.lockoutOn = false
-                launchIo { repo.protection("lockout_disabled", "App Lockout was turned off.") }
+                launchIo { repo.protection("lockout_disabled", SessionShieldCopy.turnedOff) }
             }
         } else if (on) {
             lockoutOn = true
@@ -668,10 +702,58 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun declineGroup(id: Long) = launchIo { repo.api().declineGroupInvite(id); refresh() }
 
     fun acceptLink(token: String, type: String?) {
+        if (!repo.isSignedIn) {
+            repo.pendingInviteToken = token
+            repo.pendingInviteType = type ?: "partner"
+            banner = "Sign in to accept this invite."
+            return
+        }
         launchIo {
             if (type == "group") repo.api().acceptGroupToken(token) else repo.api().acceptPartnerToken(token)
             banner = "Invite accepted."
             refresh()
+        }
+    }
+
+    fun openInvite(raw: String?) {
+        val open = InviteLinks.parse(raw) ?: return
+        if (open.groupId != null) {
+            tab = 1
+            if (repo.isSignedIn) refresh()
+        }
+        val token = open.token ?: return
+        acceptLink(token, open.type)
+    }
+
+    fun redeemPendingInvite() {
+        val token = repo.pendingInviteToken ?: return
+        val type = repo.pendingInviteType
+        repo.pendingInviteToken = null
+        repo.pendingInviteType = null
+        acceptLink(token, type)
+    }
+
+    fun sendCheckIn(status: String, note: String) {
+        if (!CheckInRules.validStatus(status)) {
+            banner = "Choose a status."
+            return
+        }
+        launchIo {
+            try {
+                repo.api().sendCheckIn(
+                    status = status,
+                    note = CheckInRules.cleanNote(note),
+                    shieldingOn = blockingOn,
+                    sessionShieldOn = lockoutOn,
+                    scheduleOn = alertsOn,
+                    deepScanOn = deepScanOn,
+                )
+                repo.markCheckedIn()
+                banner = CheckInRules.sent
+                sheet = null
+            } catch (_: Exception) {
+                banner = CheckInRules.retry
+            }
         }
     }
 
@@ -949,7 +1031,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     fun inviteLink(): String {
         val id = group?.id ?: repo.primaryGroupId
-        return "https://www.remainfaithful.com/join/$id"
+        return InviteLinks.groupJoin(id)
     }
 }
 
