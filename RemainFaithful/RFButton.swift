@@ -22,11 +22,14 @@ struct RFButton: View {
     var isEnabled: Bool = true
     /// Shows a spinner, keeps the title, and blocks input without greying out.
     var isLoading: Bool = false
+    /// When loading, the button itself fills as the progress bar.
+    var fillsWhileLoading: Bool = false
     /// Set when motion would be distracting (a static control, or Reduce Motion).
     var staticPress: Bool = false
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var loadFill: CGFloat = 0
 
     /// Loading is interactive-looking but not tappable.
     private var isInteractive: Bool { isEnabled && !isLoading }
@@ -49,9 +52,30 @@ struct RFButton: View {
                 .padding(.vertical, 12)
                 .padding(.horizontal, 16)
                 .background(face)
+                .overlay(alignment: .leading) {
+                    if fillsWhileLoading && isLoading {
+                        GeometryReader { geo in
+                            shape
+                                .fill(Color.rfNavy.opacity(0.16))
+                                .frame(width: geo.size.width * loadFill, height: geo.size.height)
+                        }
+                        .allowsHitTesting(false)
+                    }
+                }
                 .overlay(border)
                 .clipShape(shape)
                 .contentShape(shape)
+        }
+        .onChange(of: isLoading) { _, loading in
+            guard fillsWhileLoading else { return }
+            if loading {
+                loadFill = reduceMotion ? 1 : 0.12
+                if !reduceMotion {
+                    withAnimation(.easeInOut(duration: 0.9)) { loadFill = 0.86 }
+                }
+            } else {
+                loadFill = 0
+            }
         }
         .buttonStyle(
             RFPressStyle(
@@ -75,7 +99,7 @@ struct RFButton: View {
 
     private var label: some View {
         HStack(spacing: 10) {
-            if isLoading {
+            if isLoading && !fillsWhileLoading {
                 ProgressView()
                     .progressViewStyle(.circular)
                     .controlSize(.small)

@@ -914,24 +914,13 @@ private struct DeleteAccountSheet: View {
                     .padding(.bottom, 20)
 
                 VStack(spacing: 12) {
-                    Button {
+                    RFHoldConfirmButton(
+                        title: "Delete Account",
+                        isEnabled: confirmText == "DELETE",
+                        isLoading: isLoading
+                    ) {
                         Task { await performDelete() }
-                    } label: {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 14)
-                                .fill(canConfirm ? red : red.opacity(0.30))
-                                .frame(height: 52)
-                            if isLoading {
-                                ProgressView().tint(.white)
-                            } else {
-                                Text("Delete Account")
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundStyle(.white)
-                            }
-                        }
-                        .frame(maxWidth: .infinity)
                     }
-                    .disabled(!canConfirm)
 
                     Button { dismiss() } label: {
                         Text("Cancel")
@@ -1037,16 +1026,9 @@ private struct DestructiveConfirmSheet: View {
                     .padding(.bottom, 20)
 
                 VStack(spacing: 12) {
-                    Button {
+                    RFHoldConfirmButton(title: confirmLabel) {
                         onConfirm()
                         dismiss()
-                    } label: {
-                        Text(confirmLabel)
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 52)
-                            .background(RoundedRectangle(cornerRadius: 14).fill(red))
                     }
 
                     Button { dismiss() } label: {
@@ -1067,7 +1049,7 @@ private struct DestructiveConfirmSheet: View {
                 .padding(.bottom, 36)
             }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
     }
 }
 
@@ -1120,8 +1102,13 @@ private struct ManagePartnersView: View {
             EditProfileSheet()
                 .presentationDetents([.medium])
         }
-        .alert("Remove Partner", isPresented: $showRemoveConfirm) {
-            Button("Remove", role: .destructive) {
+        .sheet(isPresented: $showRemoveConfirm) {
+            DestructiveConfirmSheet(
+                title: "Remove Partner",
+                message: "This will end your accountability partnership.",
+                warning: "\(partnerToRemove?.name ?? "Your partner") will be notified.",
+                confirmLabel: "Remove Partner"
+            ) {
                 guard let p = partnerToRemove else { return }
                 Task {
                     do {
@@ -1132,12 +1119,14 @@ private struct ManagePartnersView: View {
                     }
                 }
             }
-            Button("Cancel", role: .cancel) { }
-        } message: {
-            Text("This will end your accountability partnership. \(partnerToRemove?.name ?? "") will be notified.")
         }
-        .alert("Remove Protection PIN", isPresented: $showRemovePINConfirm) {
-            Button("Remove PIN", role: .destructive) {
+        .sheet(isPresented: $showRemovePINConfirm) {
+            DestructiveConfirmSheet(
+                title: "Remove Protection PIN",
+                message: "This will remove the protection PIN for \(pinPartner?.name ?? "this person").",
+                warning: "They will be able to change protection settings without a PIN.",
+                confirmLabel: "Remove Protection PIN"
+            ) {
                 guard let p = pinPartner else { return }
                 Task {
                     do {
@@ -1153,9 +1142,6 @@ private struct ManagePartnersView: View {
                     await loadPartners()
                 }
             }
-            Button("Cancel", role: .cancel) { }
-        } message: {
-            Text("This will remove the protection PIN for \(pinPartner?.name ?? "this person"). They will be able to change protection settings without a PIN.")
         }
         .sheet(isPresented: $showSetPINSheet) {
             if let p = pinPartner {
