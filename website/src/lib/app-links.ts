@@ -8,6 +8,11 @@ export function playStoreUrl(raw = process.env.NEXT_PUBLIC_PLAY_STORE_URL || '')
 
 export const PLAY_STORE_URL = playStoreUrl()
 
+/** Off until testers set NEXT_PUBLIC_ANDROID_OPEN_APP=true. The public cannot install the app yet. */
+export function androidOpenAppEnabled(raw = process.env.NEXT_PUBLIC_ANDROID_OPEN_APP || ''): boolean {
+  return raw.trim() === 'true'
+}
+
 export function androidFingerprints(raw = process.env.ANDROID_APP_LINK_SHA256 || ''): string[] {
   return raw
     .split(',')

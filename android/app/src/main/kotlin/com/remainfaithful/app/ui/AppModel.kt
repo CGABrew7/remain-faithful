@@ -56,7 +56,7 @@ object ScreenshotMode {
 }
 
 enum class Phase { Loading, Onboarding, Login, App }
-enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice, CheckIn, Notify, Overlay, Foreground, Covenant, RenameGroup, InviteMember }
+enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Groups, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice, CheckIn, Notify, Overlay, Foreground, Covenant, RenameGroup, InviteMember }
 
 data class DeviceRow(
     val id: String,
@@ -188,6 +188,22 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             "voice" -> {
                 phase = Phase.Onboarding
                 step = 2
+            }
+            "invite" -> {
+                phase = Phase.Onboarding
+                step = 3
+            }
+            "disclosure" -> {
+                phase = Phase.Onboarding
+                step = 4
+            }
+            "choose" -> {
+                phase = Phase.Onboarding
+                step = 6
+            }
+            "done" -> {
+                phase = Phase.Onboarding
+                step = 7
             }
             "support" -> {
                 seedSignedIn(tabIndex = 0)
@@ -897,11 +913,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun leaveGroup() {
-        val current = group ?: return
+    fun leaveGroup(groupId: Long? = group?.id) {
+        val id = groupId ?: return
         launchIo {
-            repo.api().leaveGroup(current.id)
-            repo.primaryGroupId = 0
+            repo.api().leaveGroup(id)
+            if (group?.id == id) repo.primaryGroupId = 0
             refresh()
         }
     }

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -89,13 +88,15 @@ private val scheme = darkColorScheme(
 )
 
 private val type = androidx.compose.material3.Typography(
-    headlineLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 34.sp, color = RfColors.textPrimary),
-    headlineMedium = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = RfColors.textPrimary),
-    titleLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = RfColors.textPrimary),
-    titleMedium = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, color = RfColors.gold),
-    bodyLarge = TextStyle(fontSize = 16.sp, color = RfColors.textPrimary),
-    bodyMedium = TextStyle(fontSize = 15.sp, color = RfColors.textSecondary),
-    labelSmall = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = RfColors.gold),
+    // Leave color unset. A color on the text style overrides the button content color,
+    // which painted white labels on the yellow buttons.
+    headlineLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 34.sp),
+    headlineMedium = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 26.sp),
+    titleLarge = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 22.sp),
+    titleMedium = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, fontSize = 18.sp),
+    bodyLarge = TextStyle(fontSize = 16.sp),
+    bodyMedium = TextStyle(fontSize = 15.sp),
+    labelSmall = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
 )
 
 @Composable
@@ -103,14 +104,13 @@ fun RfTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = scheme, typography = type, content = content)
 }
 
-fun Modifier.rfCard(inset: Boolean = false): Modifier {
+fun Modifier.rfCard(inset: Boolean = false, padding: androidx.compose.ui.unit.Dp = 18.dp): Modifier {
     val shape = RoundedCornerShape(RfMetrics.card)
+    // Draw the fill on the rounded shape. A clipped shadow left a hard inner rectangle in the renders.
     return this
-        .shadow(if (inset) 0.dp else 8.dp, shape, clip = false)
-        .clip(shape)
-        .background(if (inset) RfColors.cardInset else RfColors.card)
+        .background(if (inset) RfColors.cardInset else RfColors.card, shape)
         .border(1.dp, RfColors.stroke, shape)
-        .padding(18.dp)
+        .padding(padding)
 }
 
 @Composable
@@ -169,7 +169,11 @@ fun RfButton(
         ),
         border = if (secondary) androidx.compose.foundation.BorderStroke(1.5.dp, RfColors.gold) else null,
     ) {
-        Text(title, fontWeight = FontWeight.SemiBold)
+        Text(
+            title,
+            color = if (enabled) content else if (destructive || secondary) content.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.70f),
+            fontWeight = FontWeight.SemiBold,
+        )
     }
 }
 
@@ -190,6 +194,7 @@ fun SectionLabel(title: String) {
     Text(
         title,
         style = MaterialTheme.typography.labelSmall,
+        color = RfColors.gold,
         modifier = Modifier.fillMaxWidth(),
     )
 }
@@ -199,7 +204,7 @@ fun SettingsSection(title: String, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         SectionLabel(title)
         Spacer(Modifier.height(10.dp))
-        Column(Modifier.fillMaxWidth().rfCard()) {
+        Column(Modifier.fillMaxWidth().rfCard(padding = 16.dp)) {
             content()
         }
     }

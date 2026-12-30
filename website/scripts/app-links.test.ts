@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
   androidAppHref,
+  androidOpenAppEnabled,
   androidFingerprints,
   appleAppSiteAssociation,
   assetLinksBody,
@@ -35,6 +36,12 @@ describe('app links', () => {
       playStoreUrl('https://play.google.com/store/apps/details?id=com.remainfaithful.app'),
       'https://play.google.com/store/apps/details?id=com.remainfaithful.app',
     )
+  })
+
+  it('hides the Android open link until NEXT_PUBLIC_ANDROID_OPEN_APP is true', () => {
+    assert.equal(androidOpenAppEnabled(''), false)
+    assert.equal(androidOpenAppEnabled('false'), false)
+    assert.equal(androidOpenAppEnabled('true'), true)
   })
 
   it('builds a custom-scheme link that opens the installed Android app', () => {

@@ -2,7 +2,7 @@ import Link from 'next/link'
 import StoreLinks from '@/components/StoreLinks'
 import OpenAndroidApp from '@/components/OpenAndroidApp'
 import AcceptInviteForm from '@/components/AcceptInviteForm'
-import { playStoreUrl } from '@/lib/app-links'
+import { androidOpenAppEnabled, playStoreUrl } from '@/lib/app-links'
 
 export type InviteVariant = 'group' | 'partner' | 'link'
 
@@ -112,7 +112,7 @@ export default function InviteLanding({
             <AcceptInviteForm token={token} type={variant === 'group' ? 'group' : 'partner'} />
           )}
 
-          <OpenAndroidApp token={token} type={type} groupId={groupId} />
+          {androidOpenAppEnabled() ? <OpenAndroidApp token={token} type={type} groupId={groupId} /> : null}
           <StoreLinks />
           <div className="relative mt-4 flex justify-center">
             <Link href="/how-it-works" className="btn-ghost">

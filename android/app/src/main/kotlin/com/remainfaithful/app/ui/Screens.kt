@@ -36,9 +36,29 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Group
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.RemoveCircle
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.ExitToApp
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -133,10 +153,14 @@ private fun Onboarding(model: AppModel) {
             1 -> CreateAccount(model)
             2 -> Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 VoiceStep(model) { model.step = 3 }
             }
-            else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(RfMetrics.gutter)) {
+            else -> Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(RfMetrics.gutter),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 when (model.step) {
                     3 -> InviteStep(model)
                     4 -> DisclosureStep(
@@ -553,13 +577,14 @@ private fun HomeScreen(model: AppModel) {
         if (model.alerts.isEmpty()) item { Text(Copy.partnerEmpty, color = RfColors.textSecondary) }
         items(model.alerts, key = { it.key }) { event -> EventRow(event) { model.openAlert(event) } }
         item { SectionLabel("YOUR ACTIVITY") }
-        if (model.mine.isEmpty()) item { Text(Copy.noAlerts, color = RfColors.textSecondary) }
+        if (model.mine.isEmpty()) item { Text(Copy.noActivity, color = RfColors.textSecondary) }
         items(model.mine, key = { it.key }) { event -> EventRow(event) { model.openAlert(event) } }
         item {
-            Text(Copy.pauseNotice, color = RfColors.textTertiary, fontSize = 13.sp)
             Spacer(Modifier.height(8.dp))
+            Text(Copy.pauseNotice, color = RfColors.textTertiary, fontSize = 13.sp)
+            Spacer(Modifier.height(20.dp))
             SupportButton { model.sheet = Sheet.Panic }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(28.dp))
         }
     }
 }
@@ -664,11 +689,8 @@ private fun GroupScreen(model: AppModel) {
                             Text("Group Covenant", color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold)
                             Text("The agreement all members signed", color = RfColors.textTertiary, fontSize = 12.sp)
                         }
-                        Text(">", color = RfColors.textTertiary)
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = RfColors.textTertiary)
                     }
-                }
-                item {
-                    RfButton("Leave group", onClick = { model.leaveGroup() }, destructive = true)
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
@@ -718,31 +740,40 @@ private fun SettingsScreen(model: AppModel) {
         }
         item {
             SettingsSection("ACCOUNTABILITY") {
-                SettingsRow("Manage Partners") { model.sheet = Sheet.Partners }
-                SettingsRow("Manage Groups") { model.tab = 1 }
-                SettingsRow("View Covenant") { model.sheet = Sheet.Covenant }
+                SettingsRow("Manage Partners", Icons.Filled.Person) { model.sheet = Sheet.Partners }
+                SettingsDivider()
+                SettingsRow("Manage Groups", Icons.Filled.Groups) { model.sheet = Sheet.Groups }
+                SettingsDivider()
+                SettingsRow("View Covenant", Icons.Filled.Description) { model.sheet = Sheet.Covenant }
             }
         }
         item {
             SettingsSection("CHECK-INS") {
                 SettingsToggle("Check-ins", model.coachOn) { model.setCoach(it) }
+                SettingsDivider()
                 SettingsToggle(Copy.partnerTitle, model.partnerOn, Copy.partnerBody) { model.setPartnerNudge(it) }
+                SettingsDivider()
                 SettingsToggle(Copy.awayTitle, model.awayOn, Copy.awayBody) { model.setAway(it) }
+                SettingsDivider()
                 HourRow("Late night starts", model.lateStart, { model.shiftLateStart(-1) }, { model.shiftLateStart(1) })
+                SettingsDivider()
                 HourRow("Late night ends", model.lateEnd, { model.shiftLateEnd(-1) }, { model.shiftLateEnd(1) })
+                SettingsDivider()
                 SettingsToggle(Copy.writingHelper, model.writingOn) { model.setWriting(it) }
-                SettingsRow(Copy.voiceTitle) { model.sheet = Sheet.Voice }
-                SettingsRow(CheckInRules.sendTitle) { model.sheet = Sheet.CheckIn }
+                SettingsDivider()
+                SettingsRow(Copy.voiceTitle, Icons.Filled.Mic) { model.sheet = Sheet.Voice }
+                SettingsDivider()
+                SettingsRow(CheckInRules.sendTitle, Icons.Filled.Send) { model.sheet = Sheet.CheckIn }
             }
         }
         item {
             SettingsSection("MONITORING") {
-                SettingsRow("Notifications") { model.sheet = Sheet.Notify }
+                SettingsRow("Notifications", Icons.Filled.Notifications) { model.sheet = Sheet.Notify }
             }
         }
         item {
             SettingsSection("BLOCKING") {
-                SettingsRow("Blocking") { model.openMonitoring() }
+                SettingsRow("Blocking", Icons.Filled.Lock) { model.openMonitoring() }
             }
         }
         item {
@@ -799,7 +830,8 @@ private fun SettingsScreen(model: AppModel) {
         item {
             SettingsSection("PRIVACY") {
                 Text(Copy.privacyOnPhone, color = RfColors.textSecondary)
-                SettingsRow("View My Activity Log") { model.sheet = Sheet.Activity }
+                SettingsDivider()
+                SettingsRow("View My Activity Log", Icons.Filled.List) { model.sheet = Sheet.Activity }
             }
         }
         item {
@@ -816,25 +848,31 @@ private fun SettingsScreen(model: AppModel) {
                     Text(Copy.supportProject, color = RfColors.textPrimary)
                     Text(Copy.supportProjectBody, color = RfColors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
                 }
-                SettingsRow(Copy.how) { model.sheet = Sheet.How }
-                SettingsRow(Copy.contact) {
+                SettingsDivider()
+                SettingsRow(Copy.how, Icons.Filled.Help) { model.sheet = Sheet.How }
+                SettingsDivider()
+                SettingsRow(Copy.contact, Icons.Filled.Email) {
                     val mail = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${Copy.supportEmail}"))
                     runCatching { context.startActivity(mail) }
                 }
-                SettingsRow(Copy.replay) { model.replayTour() }
-                SettingsRow(Copy.rate) {
+                SettingsDivider()
+                SettingsRow(Copy.replay, Icons.Filled.PlayCircle) { model.replayTour() }
+                SettingsDivider()
+                SettingsRow(Copy.rate, Icons.Filled.Star) {
                     val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${context.packageName}"))
                     runCatching { context.startActivity(market) }.onFailure {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}")))
                     }
                 }
-                SettingsRow(Copy.ideas) { model.sheet = Sheet.Feedback }
+                SettingsDivider()
+                SettingsRow(Copy.ideas, Icons.Filled.Lightbulb) { model.sheet = Sheet.Feedback }
             }
         }
         item {
             SettingsSection("DANGER ZONE") {
-                SettingsRow("Leave All Groups") { model.leaveAll() }
-                SettingsRow("Delete Account") { model.sheet = Sheet.Delete }
+                SettingsRow("Leave All Groups", Icons.Filled.ExitToApp, destructive = true) { model.leaveAll() }
+                SettingsDivider()
+                SettingsRow("Delete Account", Icons.Filled.Delete, destructive = true) { model.sheet = Sheet.Delete }
             }
         }
         item {
@@ -852,14 +890,31 @@ private fun SettingsScreen(model: AppModel) {
 }
 
 @Composable
-private fun SettingsRow(label: String, onClick: () -> Unit) {
+private fun SettingsRow(
+    label: String,
+    icon: ImageVector,
+    destructive: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val tint = if (destructive) Color(0xFFE64D4D) else RfColors.gold
     Row(
-        Modifier.fillMaxWidth().heightIn(min = RfMetrics.minTap).clickable(onClick = onClick),
+        Modifier.fillMaxWidth().heightIn(min = RfMetrics.minTap).clickable(onClick = onClick).padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
-        Text(">", color = RfColors.textTertiary)
+        Box(
+            Modifier.size(34.dp).clip(RoundedCornerShape(8.dp)).background(tint.copy(alpha = 0.15f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+        }
+        Text(label, color = if (destructive) tint else RfColors.textPrimary, modifier = Modifier.weight(1f).padding(horizontal = 14.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = tint.copy(alpha = 0.45f))
     }
+}
+
+@Composable
+private fun SettingsDivider() {
+    Box(Modifier.fillMaxWidth().padding(start = 48.dp).height(1.dp).background(RfColors.hairline))
 }
 
 @Composable
@@ -883,9 +938,19 @@ private fun SettingsToggle(title: String, checked: Boolean, detail: String? = nu
 private fun HourRow(title: String, hour: Int, onEarlier: () -> Unit, onLater: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
-        Text("Earlier", color = RfColors.gold, modifier = Modifier.clickable(onClick = onEarlier).padding(8.dp))
+        Icon(
+            Icons.Filled.RemoveCircle,
+            contentDescription = "Earlier $title",
+            tint = RfColors.gold,
+            modifier = Modifier.size(44.dp).clickable(onClick = onEarlier).padding(8.dp),
+        )
         Text(com.remainfaithful.core.CoachPolicy.hourLabel(hour), color = RfColors.gold, fontWeight = FontWeight.SemiBold)
-        Text("Later", color = RfColors.gold, modifier = Modifier.clickable(onClick = onLater).padding(8.dp))
+        Icon(
+            Icons.Filled.AddCircle,
+            contentDescription = "Later $title",
+            tint = RfColors.gold,
+            modifier = Modifier.size(44.dp).clickable(onClick = onLater).padding(8.dp),
+        )
     }
 }
 
@@ -923,6 +988,7 @@ private fun SheetHost(model: AppModel) {
                 .clickable(enabled = false) {}
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             when (model.sheet) {
                 Sheet.Panic -> PanicSheet(model)
@@ -962,6 +1028,7 @@ private fun SheetHost(model: AppModel) {
                 Sheet.Covenant -> CovenantSheet(model)
                 Sheet.RenameGroup -> RenameGroupSheet(model)
                 Sheet.InviteMember -> InviteMemberSheet(model)
+                Sheet.Groups -> ManageGroupsSheet(model)
                 null -> Unit
             }
         }
@@ -1109,7 +1176,7 @@ private fun ActivitySheet(model: AppModel) {
     model.mine.forEach { event ->
         Text("${CategoryLabels.label(event.category)}: ${event.summary}", color = RfColors.textPrimary, modifier = Modifier.padding(vertical = 6.dp))
     }
-    if (model.mine.isEmpty()) Text(Copy.noAlerts, color = RfColors.textSecondary)
+    if (model.mine.isEmpty()) Text(Copy.noActivity, color = RfColors.textSecondary)
 }
 
 @Composable
@@ -1326,6 +1393,54 @@ private fun CovenantSheet(model: AppModel) {
 }
 
 @Composable
+private fun ManageGroupsSheet(model: AppModel) {
+    var pendingLeave by remember { mutableStateOf<Long?>(null) }
+    Text("Manage Groups", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 24.sp)
+    Text("Groups you belong to", color = RfColors.textSecondary)
+    if (model.groups.isEmpty()) {
+        Text("You're not in any groups yet.", color = RfColors.textSecondary)
+    }
+    model.groups.forEach { group ->
+        Column(Modifier.fillMaxWidth().rfCard()) {
+            Text(group.name, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold)
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                GroupChip("Invite Member", destructive = false) {
+                    model.sheet = Sheet.InviteMember
+                }
+                GroupChip("Leave Group", destructive = true) { pendingLeave = group.id }
+            }
+        }
+    }
+    val leaving = pendingLeave
+    if (leaving != null) {
+        Text("Leave this group? The other members will be told.", color = RfColors.textSecondary)
+        RfButton("Leave Group", onClick = {
+            model.leaveGroup(leaving)
+            pendingLeave = null
+            model.sheet = null
+        }, destructive = true)
+        RfButton("Cancel", onClick = { pendingLeave = null }, secondary = true)
+    }
+    RfButton("Close", onClick = { model.sheet = null }, secondary = true)
+}
+
+@Composable
+private fun GroupChip(label: String, destructive: Boolean, onClick: () -> Unit) {
+    val tint = if (destructive) Color(0xFFE64D4D) else RfColors.gold
+    Text(
+        label,
+        color = tint,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 12.sp,
+        modifier = Modifier
+            .clip(RoundedCornerShape(20.dp))
+            .background(tint.copy(alpha = 0.12f))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+    )
+}
+
+@Composable
 private fun RenameGroupSheet(model: AppModel) {
     var name by remember(model.group?.id) { mutableStateOf(model.group?.name.orEmpty()) }
     Text("Rename Group", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 24.sp)
@@ -1363,7 +1478,7 @@ private fun Field(
     OutlinedTextField(
         value = value,
         onValueChange = onChange,
-        label = { Text(label) },
+        label = { Text(label, color = RfColors.textTertiary) },
         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
         singleLine = label != "Details" && label != "Covenant",
         visualTransformation = if (password) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
@@ -1459,8 +1574,10 @@ private fun VoiceStep(model: AppModel, onDone: () -> Unit) {
             if (session.recording) model.voiceNote = session.stop(save = true)
         }
     }
-    Text(Copy.voiceTitle, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 28.sp)
-    Text(Copy.voiceBody, color = Color.White.copy(alpha = 0.78f), modifier = Modifier.padding(top = 16.dp, bottom = 16.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+   
+    Text(Copy.voiceTitle, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 28.sp)
+    Text(Copy.voiceBody, color = Color.White.copy(alpha = 0.78f), modifier = Modifier.padding(top = 4.dp))
     model.voiceNote?.let { Text(it, color = RfColors.gold) }
     val allowed = model.micGranted || ContextCompat.checkSelfPermission(
         context,
@@ -1526,6 +1643,7 @@ private fun VoiceStep(model: AppModel, onDone: () -> Unit) {
         if (session.recording) model.voiceNote = session.stop(save = true)
         onDone()
     }, secondary = true)
+    }
 }
 
 private fun playClip(context: android.content.Context, name: String) {

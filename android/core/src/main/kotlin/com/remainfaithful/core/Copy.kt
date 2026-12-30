@@ -57,6 +57,7 @@ object Copy {
     const val pauseNotice = "Pausing or turning off monitoring notifies your partners"
     const val panic = "I Need Support Right Now"
     const val noAlerts = "No alerts yet."
+    const val noActivity = "No activity yet."
     const val partnerEmpty = "No alerts yet. This does not mean their Blocking is on."
     const val appUsed = "An app you chose was used"
     const val appUsedDetail = "Alerts and Blocking stay as you set them. Deep Scan is optional."
@@ -162,7 +163,7 @@ object Copy {
             blockingRow, deepScanTitle, deepScanSubtitle, deepScanSummary, deepScanStep,
             deepScanLimits, setUpLater, youAreSet, deepScanHomeNote, goHome, welcomeBack,
             signInSubtitle, forgot, newHere, createAccount, networkError, pauseNotice, panic,
-            noAlerts, partnerEmpty, appUsed, appUsedDetail, skipTour, signOutBody,
+            noAlerts, noActivity, partnerEmpty, appUsed, appUsedDetail, skipTour, signOutBody,
             howItWorksPrivacy, deleteBody, pinTitle, pinBody, lockoutTitle, lockoutTitleNoScan,
             deviceRemoved, myDevices, myDevicesBody, thisPhone, devicesEmpty, devicesUnavailable,
             removeDevice, removeDeviceTitle, removeDeviceBody, removeDeviceConfirm,

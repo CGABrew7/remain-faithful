@@ -34,9 +34,15 @@ class ScreenCaptureTest {
     @Config(sdk = [34], qualifiers = "w411dp-h1100dp-420dpi", application = com.remainfaithful.app.RfApplication::class)
     fun home() = capture("home")
     @Test fun group() = capture("group")
-    @Test fun settings() = capture("settings")
+    @Test
+    @Config(sdk = [34], qualifiers = "w411dp-h1400dp-420dpi", application = com.remainfaithful.app.RfApplication::class)
+    fun settings() = capture("settings")
     @Test fun recordWhy() = capture("voice")
     @Test fun support() = capture("support")
+    @Test fun invite() = capture("invite")
+    @Test fun disclosure() = capture("disclosure")
+    @Test fun choose() = capture("choose")
+    @Test fun done() = capture("done")
 
     private fun capture(scene: String) {
         val app = ApplicationProvider.getApplicationContext<Application>()

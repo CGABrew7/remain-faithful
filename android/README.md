@@ -27,7 +27,7 @@ An account created with Sign in with Apple has no password until one is set. On 
 
 ## App Links
 
-Invite paths `/invite`, `/accept-invite`, and `/join` are claimed by the Android app. Invite emails use `https://www.remainfaithful.com`. The apex host `remainfaithful.com` redirects to www, and App Link verification does not follow redirects, so only `www.remainfaithful.com` is auto-verified. `https://www.remainfaithful.com/.well-known/assetlinks.json` reads `ANDROID_APP_LINK_SHA256` (comma-separated release SHA-256 fingerprints). Leave that unset until the Play signing certificate exists. Until verification succeeds, the invite page shows Open in the Remain Faithful app on Android, which uses `remainfaithful://invite`.
+Invite paths `/invite`, `/accept-invite`, and `/join` are claimed by the Android app. Invite emails use `https://www.remainfaithful.com`. The apex host `remainfaithful.com` redirects to www, and App Link verification does not follow redirects, so only `www.remainfaithful.com` is auto-verified. `https://www.remainfaithful.com/.well-known/assetlinks.json` reads `ANDROID_APP_LINK_SHA256` (comma-separated release SHA-256 fingerprints). Leave that unset until the Play signing certificate exists. Until verification succeeds, testers can open the installed app from the invite page. That Open in the Remain Faithful app link stays hidden unless `NEXT_PUBLIC_ANDROID_OPEN_APP` is exactly `true`. Leave it unset on the public site until people can install the app. The link uses `remainfaithful://invite`.
 
 The Google Play button and Google Play wording on invite pages appear only when `NEXT_PUBLIC_PLAY_STORE_URL` is set. Leave that unset until the Play listing is live.
 
