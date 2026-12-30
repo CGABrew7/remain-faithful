@@ -60,11 +60,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.remainfaithful.app.BuildConfig
@@ -110,7 +112,8 @@ fun RootScreen(model: AppModel) {
                     .clickable { model.banner = null },
             )
         }
-        if (model.sheet != null) SheetHost(model)
+        if (model.sheet == Sheet.Panic) PanicHost(model)
+        else if (model.sheet != null) SheetHost(model)
         if (model.tourOn && model.phase == Phase.App) TourCard(model)
     }
     }
@@ -122,32 +125,37 @@ private fun Onboarding(model: AppModel) {
         Welcome(model)
         return
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(RfMetrics.gutter)) {
-        if (model.step in 1..7) {
-            val total = if (BuildConfig.DEEP_SCAN_ENABLED) 7 else 6
-            val shown = if (!BuildConfig.DEEP_SCAN_ENABLED && model.step >= 6) model.step - 1 else model.step
-            Text("$shown of $total", color = RfColors.gold, fontSize = 13.sp)
-            Spacer(Modifier.height(12.dp))
-        }
+    val total = if (BuildConfig.DEEP_SCAN_ENABLED) 7 else 6
+    val shown = if (!BuildConfig.DEEP_SCAN_ENABLED && model.step >= 6) model.step - 1 else model.step
+    Column(Modifier.fillMaxSize()) {
+        if (model.step in 1..7) StepDots(shown, total)
         when (model.step) {
             1 -> CreateAccount(model)
-            2 -> VoiceStep(model) { model.step = 3 }
-            3 -> InviteStep(model)
-            4 -> DisclosureStep(
-                model,
-                Copy.usageLead,
-                Copy.usageTitle,
-                Copy.usageBody,
-                Copy.alertsRow,
-                Copy.blockingRow,
-                PermissionPromptCopy.continueButton,
-                nextStep = if (BuildConfig.DEEP_SCAN_ENABLED) 5 else 6,
+            2 -> Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 12.dp),
             ) {
-                model.askSystem("usage")
+                VoiceStep(model) { model.step = 3 }
             }
-            5 -> if (BuildConfig.DEEP_SCAN_ENABLED) DeepScanStep(model) else ChooseStep(model)
-            6 -> ChooseStep(model)
-            else -> DoneStep(model)
+            else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(RfMetrics.gutter)) {
+                when (model.step) {
+                    3 -> InviteStep(model)
+                    4 -> DisclosureStep(
+                        model,
+                        Copy.usageLead,
+                        Copy.usageTitle,
+                        Copy.usageBody,
+                        Copy.alertsRow,
+                        Copy.blockingRow,
+                        PermissionPromptCopy.continueButton,
+                        nextStep = if (BuildConfig.DEEP_SCAN_ENABLED) 5 else 6,
+                    ) {
+                        model.askSystem("usage")
+                    }
+                    5 -> if (BuildConfig.DEEP_SCAN_ENABLED) DeepScanStep(model) else ChooseStep(model)
+                    6 -> ChooseStep(model)
+                    else -> DoneStep(model)
+                }
+            }
         }
     }
 }
@@ -155,72 +163,120 @@ private fun Onboarding(model: AppModel) {
 @Composable
 private fun Welcome(model: AppModel) {
     val topInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        LaunchLockup(maxHeight = maxHeight, modifier = Modifier.align(Alignment.TopCenter))
-        Column(
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .launchReveal()
-                .padding(horizontal = RfMetrics.gutter)
-                .padding(top = topInset + 128.dp, bottom = 28.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            listOf(Copy.giftCovenant, Copy.giftPartner, Copy.giftCheckIn, Copy.giftShield).forEach { line ->
-                Text(line, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontSize = 20.sp)
-                Spacer(Modifier.height(6.dp))
-            }
-            Spacer(Modifier.height(16.dp))
-            Text(
-                Copy.welcomeSubtitle,
-                color = RfColors.textSecondary,
-                fontFamily = FontFamily.Serif,
-                fontSize = 18.sp,
-            )
-            Spacer(Modifier.height(20.dp))
-            Text(Copy.scripture, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontSize = 16.sp)
-            Text(Copy.scriptureRef, color = RfColors.gold, modifier = Modifier.padding(top = 8.dp))
-            Spacer(Modifier.height(36.dp))
-            RfButton(Copy.begin, onClick = { model.step = 1 })
-            TextButtonRow(Copy.alreadyAccount, Copy.signIn) { model.phase = Phase.Login }
+    Column(
+        Modifier
+            .fillMaxSize()
+            .launchReveal()
+            .padding(horizontal = 32.dp)
+            .padding(top = topInset + 8.dp, bottom = 44.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 136.dp), contentAlignment = Alignment.Center) {
+            CompactLockup()
         }
+        Spacer(Modifier.height(8.dp))
+        listOf(Copy.giftCovenant, Copy.giftPartner, Copy.giftCheckIn, Copy.giftShield).forEach { line ->
+            Text(
+                line,
+                color = Color.White.copy(alpha = 0.92f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 20.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(6.dp))
+        }
+        Text(
+            Copy.welcomeSubtitle,
+            color = Color.White.copy(alpha = 0.75f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 19.sp,
+            textAlign = TextAlign.Center,
+            lineHeight = 26.sp,
+            modifier = Modifier.fillMaxWidth().padding(top = 22.dp),
+        )
+        Text(
+            "\"${Copy.scripture}\"    ${Copy.scriptureRef}",
+            color = Color.White.copy(alpha = 0.72f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 13.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
+        )
+        Spacer(Modifier.weight(1f))
+        RfButton(Copy.begin, onClick = { model.step = 1 })
+        Spacer(Modifier.height(16.dp))
+        TextButtonRow(Copy.alreadyAccount, Copy.signIn) { model.phase = Phase.Login }
     }
 }
 
 @Composable
 private fun CreateAccount(model: AppModel) {
-    Lead(Copy.createLead)
-    Text(Copy.createTitle, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 34.sp)
-    Text(Copy.createSubtitle, color = RfColors.textSecondary, modifier = Modifier.padding(top = 8.dp, bottom = 16.dp))
-    Field("Name", model.formName) { model.formName = it }
-    Field("Email", model.formEmail, KeyboardType.Email) { model.formEmail = it }
-    Field("Password", model.formPassword, KeyboardType.Password, password = true) { model.formPassword = it }
-    Text(AuthRules.passwordHint(model.formPassword), color = RfColors.textTertiary, fontSize = 13.sp)
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
-        Checkbox(
-            checked = model.adult,
-            onCheckedChange = { model.adult = it },
-            colors = CheckboxDefaults.colors(checkedColor = RfColors.gold, checkmarkColor = RfColors.navy),
-        )
-        Text(Copy.ageGate, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
-    }
     val context = LocalContext.current
-    Text(Copy.legalLead, color = RfColors.textTertiary, fontSize = 13.sp)
-    Row {
-        Text(Copy.terms, color = RfColors.gold, modifier = Modifier.clickable {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Copy.termsUrl)))
-        }.padding(end = 16.dp, top = 8.dp, bottom = 8.dp))
-        Text(Copy.privacy, color = RfColors.gold, modifier = Modifier.clickable {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Copy.privacyUrl)))
-        }.padding(top = 8.dp, bottom = 8.dp))
-    }
-    Text(Copy.operatorLine, color = RfColors.textTertiary, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
-    RfButton(if (model.busy) Copy.creating else Copy.getStarted, onClick = { model.register() }, enabled = !model.busy)
-    if (model.googleConfigured) {
-        OrDivider()
-        GoogleButton(Copy.googleContinue, enabled = model.adult && !model.busy) {
-            model.continueWithGoogle(context, fromCreate = true)
+    val canSubmit = model.formName.trim().isNotEmpty() &&
+        model.formEmail.contains("@") && model.formEmail.contains(".") &&
+        AuthRules.passwordOk(model.formPassword) &&
+        model.adult &&
+        !model.busy
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp)
+            .padding(bottom = 52.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Spacer(Modifier.height(12.dp))
+        StepHeader(Copy.createLead, Copy.createTitle, Copy.createSubtitle)
+        Spacer(Modifier.height(36.dp))
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            IconField("Your name", model.formName, FieldIcon.Person) { model.formName = it }
+            IconField("Email address", model.formEmail, FieldIcon.Email, KeyboardType.Email) { model.formEmail = it }
+            IconField("Password", model.formPassword, FieldIcon.Lock, KeyboardType.Password, password = true) {
+                model.formPassword = it
+            }
+            Text(
+                AuthRules.passwordHint(model.formPassword),
+                color = if (AuthRules.passwordOk(model.formPassword)) RfColors.success else RfColors.textSecondary,
+                fontSize = 13.sp,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            AgeGate(model.adult) { model.adult = !model.adult }
         }
+        Column(
+            Modifier.fillMaxWidth().padding(top = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(Copy.legalLead, color = RfColors.textSecondary, fontSize = 13.sp, textAlign = TextAlign.Center)
+            Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.padding(top = 4.dp)) {
+                Text(Copy.terms, color = RfColors.gold, modifier = Modifier.clickable {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Copy.termsUrl)))
+                }.padding(horizontal = 6.dp, vertical = 8.dp))
+                Text("and", color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 8.dp))
+                Text(Copy.privacy, color = RfColors.gold, modifier = Modifier.clickable {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(Copy.privacyUrl)))
+                }.padding(horizontal = 6.dp, vertical = 8.dp))
+            }
+            Text(
+                Copy.operatorLine,
+                color = RfColors.textSecondary,
+                fontSize = 13.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+            )
+        }
+        if (model.googleConfigured) {
+            OrDivider()
+            GoogleButton(Copy.googleContinue, enabled = model.adult && !model.busy) {
+                model.continueWithGoogle(context, fromCreate = true)
+            }
+        }
+        Spacer(Modifier.height(28.dp))
+        RfButton(
+            if (model.busy) Copy.creating else Copy.getStarted,
+            onClick = { model.register() },
+            enabled = canSubmit,
+        )
     }
 }
 
@@ -321,24 +377,62 @@ private fun DoneStep(model: AppModel) {
 @Composable
 private fun LoginScreen(model: AppModel) {
     val topInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        LaunchLockup(maxHeight = maxHeight, modifier = Modifier.align(Alignment.TopCenter))
-        Column(
-            Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .launchReveal()
-                .padding(horizontal = RfMetrics.gutter)
-                .padding(top = topInset + 128.dp, bottom = 28.dp),
-        ) {
-        Text(Copy.welcomeBack, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 36.sp)
-        Text(Copy.signInSubtitle, color = RfColors.textSecondary, modifier = Modifier.padding(bottom = 20.dp))
-        Field("Email", model.formEmail, KeyboardType.Email) { model.formEmail = it }
-        Field("Password", model.formPassword, KeyboardType.Password, password = true) { model.formPassword = it }
-        Text(Copy.forgot, color = RfColors.gold, modifier = Modifier.clickable { model.sheet = Sheet.Forgot }.padding(vertical = 8.dp))
-        RfButton(Copy.signIn, onClick = { model.login() }, enabled = !model.busy)
-        Text(Copy.appleSignInHint, color = RfColors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp))
-        Text(Copy.appleHideMyEmail, color = RfColors.textTertiary, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+    val canSubmit = model.formEmail.contains("@") && model.formEmail.contains(".") &&
+        model.formPassword.isNotEmpty() && !model.busy
+    Column(
+        Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .launchReveal()
+            .padding(horizontal = 24.dp)
+            .padding(top = topInset + 28.dp, bottom = 48.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        CompactLockup()
+        Spacer(Modifier.height(16.dp))
+        Text(
+            Copy.welcomeBack,
+            color = RfColors.textPrimary,
+            fontFamily = FontFamily.Serif,
+            fontWeight = FontWeight.Bold,
+            fontSize = 34.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Text(
+            Copy.signInSubtitle,
+            color = RfColors.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 28.dp),
+        )
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            IconField("Email address", model.formEmail, FieldIcon.Email, KeyboardType.Email) { model.formEmail = it }
+            IconField("Password", model.formPassword, FieldIcon.Lock, KeyboardType.Password, password = true) {
+                model.formPassword = it
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        RfButton(Copy.signIn, onClick = { model.login() }, enabled = canSubmit)
+        Text(
+            Copy.forgot,
+            color = RfColors.gold,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clickable { model.sheet = Sheet.Forgot }.padding(vertical = 14.dp),
+        )
+        Text(
+            Copy.appleSignInHint,
+            color = RfColors.textSecondary,
+            fontSize = 13.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        )
+        Text(
+            Copy.appleHideMyEmail,
+            color = RfColors.textTertiary,
+            fontSize = 13.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+        )
         if (model.googleConfigured) {
             OrDivider()
             val context = LocalContext.current
@@ -349,7 +443,6 @@ private fun LoginScreen(model: AppModel) {
         TextButtonRow(Copy.newHere, Copy.createAccount) {
             model.phase = Phase.Onboarding
             model.step = 1
-        }
         }
     }
 }
@@ -392,17 +485,33 @@ private fun MainTabs(model: AppModel) {
 
 @Composable
 private fun HomeScreen(model: AppModel) {
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = RfMetrics.gutter), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    LazyColumn(
+        Modifier.fillMaxSize().padding(horizontal = RfMetrics.gutter),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 28.dp),
+    ) {
         item { Spacer(Modifier.height(18.dp)) }
         item {
-            Text(model.greeting(), color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 32.sp)
-            Text(Copy.glad, color = RfColors.textSecondary)
+            val first = model.name.trim().substringBefore(" ").ifBlank { "there" }
+            Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(model.greeting(), color = Color.White.copy(alpha = 0.62f), fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Text(first, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 28.sp)
+                    Text(Copy.glad, color = Color.White.copy(alpha = 0.78f), fontSize = 15.sp)
+                }
+                Box(
+                    Modifier.size(44.dp).clip(CircleShape).background(RfColors.gold.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(first.take(1).uppercase(), color = RfColors.gold, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+                }
+            }
             if (!model.verified) {
                 Text("Confirm your email.", color = RfColors.gold, modifier = Modifier.clickable { model.resend() }.padding(top = 8.dp))
             }
         }
         item {
-            Column(Modifier.rfCard()) {
+            Column(Modifier.fillMaxWidth().rfCard()) {
                 Text(model.status.title, color = RfColors.textPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Text(model.status.detail, color = RfColors.textSecondary, modifier = Modifier.padding(top = 6.dp))
                 if (model.status.deepScanLine.isNotBlank()) {
@@ -416,14 +525,14 @@ private fun HomeScreen(model: AppModel) {
         }
         item {
             val verse = model.verse()
-            Column(Modifier.rfCard()) {
+            Column(Modifier.fillMaxWidth().rfCard()) {
                 Text(Copy.verseLabel, color = RfColors.gold, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                 Text(verse.text, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, modifier = Modifier.padding(top = 8.dp))
                 Text(verse.ref, color = RfColors.gold, modifier = Modifier.padding(top = 8.dp))
             }
         }
         item {
-            Column(Modifier.rfCard()) {
+            Column(Modifier.fillMaxWidth().rfCard()) {
                 Text(model.streak.toString(), color = RfColors.textPrimary, fontSize = 42.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Serif, style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"))
                 Text("days you've stayed with it", color = RfColors.textSecondary)
                 Text("Best: ${model.best}d", color = RfColors.gold, fontSize = 13.sp)
@@ -449,8 +558,8 @@ private fun HomeScreen(model: AppModel) {
         item {
             Text(Copy.pauseNotice, color = RfColors.textTertiary, fontSize = 13.sp)
             Spacer(Modifier.height(8.dp))
-            RfButton(Copy.panic, onClick = { model.sheet = Sheet.Panic }, destructive = true)
-            Spacer(Modifier.height(24.dp))
+            SupportButton { model.sheet = Sheet.Panic }
+            Spacer(Modifier.height(12.dp))
         }
     }
 }
@@ -472,8 +581,7 @@ private fun GroupScreen(model: AppModel) {
             Modifier.weight(1f).padding(horizontal = RfMetrics.gutter),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Spacer(Modifier.height(18.dp)) }
-            item { Text("Group", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 32.sp) }
+            item { Spacer(Modifier.height(8.dp)) }
             if (model.groupInvites.isNotEmpty()) {
                 item { SectionLabel("INVITES") }
                 items(model.groupInvites, key = { it.id }) { inviteRow ->
@@ -504,7 +612,7 @@ private fun GroupScreen(model: AppModel) {
                             Icon(Icons.Filled.Group, contentDescription = null, tint = RfColors.gold)
                         }
                         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
-                            Text(current.name, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                            Text(current.name, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 22.sp, maxLines = 2)
                             Text("${current.members.size} members", color = RfColors.textTertiary, fontSize = 13.sp)
                         }
                         Text(
@@ -782,6 +890,28 @@ private fun HourRow(title: String, hour: Int, onEarlier: () -> Unit, onLater: ()
 }
 
 @Composable
+private fun PanicHost(model: AppModel) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(Color(0xFF0A122E))
+            .padding(horizontal = 24.dp),
+    ) {
+        Row(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp), horizontalArrangement = Arrangement.End) {
+            Text(
+                "Close",
+                color = RfColors.gold,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clickable { model.sheet = null }.padding(8.dp),
+            )
+        }
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+            PanicSheet(model)
+        }
+    }
+}
+
+@Composable
 private fun SheetHost(model: AppModel) {
     Box(Modifier.fillMaxSize().background(RfColors.scrim).clickable { model.sheet = null }) {
         Column(
@@ -853,10 +983,82 @@ private fun RemoveDeviceSheet(model: AppModel) {
 
 @Composable
 private fun PanicSheet(model: AppModel) {
-    Text(Copy.panic, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 26.sp)
-    Text("This sends an urgent notice to your partners and your group.", color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 12.dp))
-    RfButton("Send", onClick = { model.panic() }, destructive = true)
-    RfButton("Close", onClick = { model.sheet = null }, secondary = true)
+    val partner = model.rels.firstOrNull { it.status == "accepted" && it.isPrimary }
+        ?: model.rels.firstOrNull { it.status == "accepted" }
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(140.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(140.dp).clip(CircleShape).background(RfColors.gold.copy(alpha = 0.07f)))
+            Box(Modifier.size(100.dp).clip(CircleShape).background(RfColors.gold.copy(alpha = 0.11f)))
+            FilledShield(Modifier.size(36.dp, 42.dp))
+        }
+        Text(
+            "You Are Not Alone",
+            color = RfColors.textPrimary,
+            fontFamily = FontFamily.Serif,
+            fontWeight = FontWeight.Bold,
+            fontSize = 32.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 22.dp),
+        )
+        Text(
+            "Your accountability partners want to hear from you right now. Reaching out is a sign of strength.",
+            color = Color.White.copy(alpha = 0.58f),
+            fontSize = 15.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 28.dp),
+        )
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(RfColors.gold.copy(alpha = 0.07f))
+                .border(1.dp, RfColors.gold.copy(alpha = 0.20f), RoundedCornerShape(16.dp))
+                .padding(18.dp),
+        ) {
+            Text("HOLD ON TO THIS", color = RfColors.gold.copy(alpha = 0.75f), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.4.sp)
+            Text(
+                "\"No temptation has overtaken you except what is common to mankind. And God is faithful; he will not let you be tempted beyond what you can bear. But when you are tempted, he will also provide a way out so that you can endure it.\"",
+                color = RfColors.textPrimary,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                modifier = Modifier.padding(top = 10.dp),
+            )
+            Text("1 Corinthians 10:13", color = Color.White.copy(alpha = 0.45f), fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp))
+        }
+        Text(
+            "YOUR ACCOUNTABILITY PARTNER",
+            color = Color.White.copy(alpha = 0.38f),
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.2.sp,
+            modifier = Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 12.dp),
+        )
+        if (partner != null) {
+            Row(Modifier.fillMaxWidth().rfCard(), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(52.dp).clip(CircleShape).background(RfColors.gold.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(GroupPolicy.initials(partner.partnerName), color = RfColors.gold, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+                }
+                Column(Modifier.padding(start = 16.dp)) {
+                    Text(partner.partnerName, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    Text("Accountability Partner", color = Color.White.copy(alpha = 0.42f), fontSize = 12.sp)
+                }
+            }
+        } else {
+            Text(
+                "Add an accountability partner to use this feature",
+                color = Color.White.copy(alpha = 0.55f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().rfCard(),
+            )
+        }
+        Spacer(Modifier.height(28.dp))
+        RfButton("Alert Partners and Group", onClick = { model.panic() })
+        Spacer(Modifier.height(12.dp))
+        RfButton("I'm okay, close this", onClick = { model.sheet = null }, secondary = true)
+    }
 }
 
 @Composable
@@ -1257,8 +1459,8 @@ private fun VoiceStep(model: AppModel, onDone: () -> Unit) {
             if (session.recording) model.voiceNote = session.stop(save = true)
         }
     }
-    Text(Copy.voiceTitle, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 32.sp)
-    Text(Copy.voiceBody, color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 8.dp))
+    Text(Copy.voiceTitle, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 28.sp)
+    Text(Copy.voiceBody, color = Color.White.copy(alpha = 0.78f), modifier = Modifier.padding(top = 16.dp, bottom = 16.dp))
     model.voiceNote?.let { Text(it, color = RfColors.gold) }
     val allowed = model.micGranted || ContextCompat.checkSelfPermission(
         context,
@@ -1280,7 +1482,11 @@ private fun VoiceStep(model: AppModel, onDone: () -> Unit) {
             }.onFailure { model.voiceNote = Copy.voiceLater }
         }
     })
-    RfButton(Copy.voiceRemember, onClick = {
+    if (java.io.File(FutureSelfFiles.directory(context.filesDir), FutureSelfFiles.whyName).isFile) {
+        RfButton(Copy.voicePlayAgain, onClick = { playClip(context, FutureSelfFiles.whyName) }, secondary = true)
+    }
+    Text(Copy.voiceRemember, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, modifier = Modifier.padding(top = 8.dp, bottom = 8.dp))
+    RfButton(if (recording) Copy.voiceStop else Copy.voiceRecord, onClick = {
         if (!allowed) {
             model.askSystem("record")
             return@RfButton
@@ -1295,13 +1501,14 @@ private fun VoiceStep(model: AppModel, onDone: () -> Unit) {
             }.onFailure { model.voiceNote = Copy.voiceLater }
         }
     }, secondary = true)
-    if (java.io.File(FutureSelfFiles.directory(context.filesDir), FutureSelfFiles.whyName).isFile) {
-        RfButton(Copy.voicePlayAgain, onClick = { playClip(context, FutureSelfFiles.whyName) }, secondary = true)
+    if (java.io.File(FutureSelfFiles.directory(context.filesDir), FutureSelfFiles.whyName).isFile ||
+        java.io.File(FutureSelfFiles.directory(context.filesDir), FutureSelfFiles.rememberName).isFile
+    ) {
         RfButton(Copy.voiceDelete, onClick = {
             if (session.recording) {
-            session.stop(save = false)
-            recording = false
-        }
+                session.stop(save = false)
+                recording = false
+            }
             FutureSelfFiles.wipe(context.filesDir)
             model.voiceNote = null
         }, secondary = true)

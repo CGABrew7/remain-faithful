@@ -164,8 +164,8 @@ fun RfButton(
         colors = ButtonDefaults.buttonColors(
             containerColor = container,
             contentColor = content,
-            disabledContainerColor = RfColors.gold.copy(alpha = 0.35f),
-            disabledContentColor = RfColors.navy.copy(alpha = 0.6f),
+            disabledContainerColor = if (destructive || secondary) container.copy(alpha = 0.35f) else Color.White.copy(alpha = 0.08f),
+            disabledContentColor = if (destructive || secondary) content.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.70f),
         ),
         border = if (secondary) androidx.compose.foundation.BorderStroke(1.5.dp, RfColors.gold) else null,
     ) {

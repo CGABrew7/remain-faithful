@@ -11,6 +11,11 @@ import java.util.Calendar
 object CheckInReminder {
     private const val REQUEST = 7105
 
+    fun restore(context: Context) {
+        val repo = com.remainfaithful.app.data.Repository.get(context)
+        schedule(context, repo.isSignedIn && repo.checkInReminder)
+    }
+
     fun schedule(context: Context, on: Boolean) {
         val app = context.applicationContext
         val alarm = app.getSystemService(AlarmManager::class.java)

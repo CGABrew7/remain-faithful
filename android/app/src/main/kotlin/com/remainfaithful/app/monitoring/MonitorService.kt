@@ -143,7 +143,11 @@ class MonitorService : Service() {
         )
         if (coach.showPrompt) {
             repo.markCoachPrompt(zoneNow)
-            Notify.alert(this, Copy.checkInTitle, Copy.checkInBody, CoachPolicy.notificationType)
+            val body = com.remainfaithful.core.CoachWarmth.checkInBody(
+                repo.writingHelper,
+                java.time.LocalDate.now().dayOfYear,
+            )
+            Notify.alert(this, Copy.checkInTitle, body, CoachPolicy.notificationType)
         }
         if (now - lastHeartbeat > 120_000) {
             lastHeartbeat = now
@@ -279,6 +283,7 @@ fun createChannels(context: Context) {
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         val repo = Repository.get(context)
+        CheckInReminder.restore(context)
         if (!repo.alertsOn && !repo.blockingOn) return
         Notify.alert(
             context,

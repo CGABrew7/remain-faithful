@@ -40,7 +40,7 @@ object InviteLinks {
             token != null -> "partner"
             else -> null
         }
-        val groupId = joinId(path)
+        val groupId = joinId(path) ?: query["group"]?.toLongOrNull()
         if (token == null && groupId == null && !path.startsWith("/join") &&
             !path.startsWith("/invite") && !path.startsWith("/accept-invite")
         ) {

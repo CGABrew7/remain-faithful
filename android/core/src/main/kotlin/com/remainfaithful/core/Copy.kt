@@ -27,8 +27,8 @@ object Copy {
     const val createSubtitle = "Your journey begins here"
     const val ageGate = "I am 18 or older, and I am setting this up for myself."
     const val legalLead = "By continuing you agree to our"
-    const val terms = "Terms"
-    const val privacy = "Privacy"
+    const val terms = "Terms of Service"
+    const val privacy = "Privacy Policy"
     const val getStarted = "Get Started"
     const val creating = "Creating account..."
     const val inviteTitle = "Invite your\naccountability partner"
@@ -89,7 +89,7 @@ object Copy {
     const val notifyTitle = "Notifications"
     const val notifyBody = "Remain Faithful uses notifications for partner alerts, the urgent prayer request, and the monitoring reminder while Alerts or Blocking are on."
     const val privacyOnPhone = "Images and screen content stay on this phone."
-    const val writingHelper = "Warm the check-in words on this phone"
+    const val writingHelper = "Fresh wording for check-ins"
     const val appleSignInHint = AppleAccountPath.loginHint
     const val appleHideMyEmail = AppleAccountPath.hideMyEmail
     const val ideas = "Send Ideas or Report a Problem"

@@ -11,6 +11,11 @@ export const metadata: Metadata = {
 
 // Shared from the app's Group tab invite sheet (www.remainfaithful.com/join/{groupId}).
 // The id is not displayed or used.
-export default function JoinGroupPage() {
-  return <InviteLanding variant="link" />
+export default async function JoinGroupPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  return <InviteLanding variant="link" groupId={id} />
 }

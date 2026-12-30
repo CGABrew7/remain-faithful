@@ -1,8 +1,12 @@
 export const ANDROID_PACKAGE = 'com.remainfaithful.app'
 export const APPLE_APP_ID = 'JM3RX5M7J9.com.remainfaithful.app'
-export const PLAY_STORE_URL =
-  process.env.NEXT_PUBLIC_PLAY_STORE_URL ||
-  'https://play.google.com/store/apps/details?id=com.remainfaithful.app'
+
+/** Play listing URL. Empty until NEXT_PUBLIC_PLAY_STORE_URL is set. */
+export function playStoreUrl(raw = process.env.NEXT_PUBLIC_PLAY_STORE_URL || ''): string {
+  return raw.trim()
+}
+
+export const PLAY_STORE_URL = playStoreUrl()
 
 export function androidFingerprints(raw = process.env.ANDROID_APP_LINK_SHA256 || ''): string[] {
   return raw
@@ -38,4 +42,14 @@ export function appleAppSiteAssociation() {
       ],
     },
   }
+}
+
+/** Custom-scheme link that opens the installed Android app before verified App Links. */
+export function androidAppHref(input: { token?: string; type?: string; groupId?: string }): string {
+  const params = new URLSearchParams()
+  if (input.token) params.set('token', input.token)
+  if (input.type) params.set('type', input.type)
+  if (input.groupId) params.set('group', input.groupId)
+  const query = params.toString()
+  return query ? `remainfaithful://invite?${query}` : 'remainfaithful://invite'
 }

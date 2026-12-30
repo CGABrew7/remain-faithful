@@ -50,6 +50,11 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
+/** Screenshot captures set this before constructing AppModel so boot does not call the API. */
+object ScreenshotMode {
+    @Volatile var enabled: Boolean = false
+}
+
 enum class Phase { Loading, Onboarding, Login, App }
 enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice, CheckIn, Notify, Overlay, Foreground, Covenant, RenameGroup, InviteMember }
 
@@ -152,7 +157,87 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     val inGroup get() = (group?.members?.size ?: 0) > 0 || groups.isNotEmpty()
 
     init {
-        viewModelScope.launch { boot() }
+        if (!ScreenshotMode.enabled) {
+            viewModelScope.launch { boot() }
+        }
+    }
+
+    fun seedScreenshot(scene: String) {
+        ScreenshotMode.enabled = true
+        banner = null
+        busy = false
+        sheet = null
+        tourOn = false
+        when (scene) {
+            "welcome" -> {
+                phase = Phase.Onboarding
+                step = 0
+            }
+            "create" -> {
+                phase = Phase.Onboarding
+                step = 1
+            }
+            "signin" -> {
+                phase = Phase.Login
+                formEmail = ""
+                formPassword = ""
+            }
+            "home" -> seedSignedIn(tabIndex = 0)
+            "group" -> seedSignedIn(tabIndex = 1)
+            "settings" -> seedSignedIn(tabIndex = 2)
+            "voice" -> {
+                phase = Phase.Onboarding
+                step = 2
+            }
+            "support" -> {
+                seedSignedIn(tabIndex = 0)
+                sheet = Sheet.Panic
+            }
+        }
+    }
+
+    private fun seedSignedIn(tabIndex: Int) {
+        phase = Phase.App
+        tab = tabIndex
+        name = "Ada Brooks"
+        email = "ada@example.com"
+        verified = true
+        userId = 7
+        streak = 12
+        best = 18
+        week = listOf(
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Off,
+            com.remainfaithful.core.StreakMark.Clean,
+        )
+        alertsOn = true
+        blockingOn = true
+        usageGranted = true
+        overlayGranted = true
+        chosen = setOf("sample.browser")
+        pinSet = true
+        pinKnown = true
+        alerts = listOf(
+            UiEvent("a1", 1, "app_usage", "medium", "An app you chose was used", "Today, 4:10 PM", false),
+        )
+        mine = emptyList()
+        rels = listOf(
+            com.remainfaithful.app.data.RemoteRel(1, 7, 8, "accepted", true, true, "Jordan Hale", "jordan@example.com"),
+        )
+        val members = listOf(
+            com.remainfaithful.app.data.GroupMember(7, "owner", "Ada Brooks", 0, 12),
+            com.remainfaithful.app.data.GroupMember(8, "member", "Jordan Hale", 1, 9),
+            com.remainfaithful.app.data.GroupMember(9, "member", "Sam Ortiz", 0, 4),
+        )
+        group = com.remainfaithful.app.data.RemoteGroup(12, "Brothers", "", members)
+        groups = listOf(group!!)
+        devices = listOf(DeviceRow("phone-1", "This phone", true, "Checked in today", true))
+        coachOn = true
+        writingOn = false
     }
 
     private suspend fun boot() {
@@ -164,6 +249,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         lockoutOn = repo.lockoutOn
         deepScanOn = repo.deepScanRunning
         loadCoach()
+        com.remainfaithful.app.monitoring.CheckInReminder.restore(context)
         chosen = repo.chosenPackages
         name = repo.userName
         email = repo.userEmail
@@ -506,6 +592,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private fun signOutLocal() {
         val context = getApplication<Application>()
         MonitorService.stop(context)
+        com.remainfaithful.app.monitoring.CheckInReminder.schedule(context, false)
         repo.clearSession()
         phase = Phase.Login
         sheet = null

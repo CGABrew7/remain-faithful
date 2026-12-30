@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { androidFingerprints, appleAppSiteAssociation, assetLinksBody } from '../src/lib/app-links.ts'
+import {
+  androidAppHref,
+  androidFingerprints,
+  appleAppSiteAssociation,
+  assetLinksBody,
+  playStoreUrl,
+} from '../src/lib/app-links.ts'
 
 describe('app links', () => {
   it('serves no Android fingerprints until config supplies them', () => {
@@ -20,5 +26,22 @@ describe('app links', () => {
     assert.ok(paths.includes('/invite*'))
     assert.ok(paths.includes('/accept-invite*'))
     assert.ok(paths.includes('/join/*'))
+  })
+
+  it('hides the Play listing until NEXT_PUBLIC_PLAY_STORE_URL is set', () => {
+    assert.equal(playStoreUrl(''), '')
+    assert.equal(playStoreUrl('  '), '')
+    assert.equal(
+      playStoreUrl('https://play.google.com/store/apps/details?id=com.remainfaithful.app'),
+      'https://play.google.com/store/apps/details?id=com.remainfaithful.app',
+    )
+  })
+
+  it('builds a custom-scheme link that opens the installed Android app', () => {
+    assert.equal(
+      androidAppHref({ token: 'abc123', type: 'partner' }),
+      'remainfaithful://invite?token=abc123&type=partner',
+    )
+    assert.equal(androidAppHref({ groupId: '12' }), 'remainfaithful://invite?group=12')
   })
 })

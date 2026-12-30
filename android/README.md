@@ -27,7 +27,13 @@ An account created with Sign in with Apple has no password until one is set. On 
 
 ## App Links
 
-Invite paths `/invite`, `/accept-invite`, and `/join` are claimed by the Android app. `https://www.remainfaithful.com/.well-known/assetlinks.json` reads `ANDROID_APP_LINK_SHA256` (comma-separated release SHA-256 fingerprints). Leave that unset until the Play signing certificate exists. Debug installs can still open the links through the browser chooser.
+Invite paths `/invite`, `/accept-invite`, and `/join` are claimed by the Android app. Invite emails use `https://www.remainfaithful.com`. The apex host `remainfaithful.com` redirects to www, and App Link verification does not follow redirects, so only `www.remainfaithful.com` is auto-verified. `https://www.remainfaithful.com/.well-known/assetlinks.json` reads `ANDROID_APP_LINK_SHA256` (comma-separated release SHA-256 fingerprints). Leave that unset until the Play signing certificate exists. Until verification succeeds, the invite page shows Open in the Remain Faithful app on Android, which uses `remainfaithful://invite`.
+
+The Google Play button and Google Play wording on invite pages appear only when `NEXT_PUBLIC_PLAY_STORE_URL` is set. Leave that unset until the Play listing is live.
+
+## iOS Universal Links follow-up
+
+Shipped iOS 1.0.5 has no Associated Domains entitlement and no invite-link handler. Adding the entitlement on this branch would risk the next iOS archive signing, so the entitlements stay unchanged. The website still serves `apple-app-site-association` for the same paths. That file is unused until a later iOS release adds Associated Domains for `www.remainfaithful.com` and a handler that opens `/invite`, `/accept-invite`, and `/join`.
 
 ## Deep Scan
 

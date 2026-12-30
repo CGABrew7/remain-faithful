@@ -24,6 +24,9 @@ class ParityRulesTest {
         val custom = InviteLinks.parse("remainfaithful://invite?token=zz&type=partner")
         assertEquals("zz", custom?.token)
 
+        val openApp = InviteLinks.parse("remainfaithful://invite?group=12")
+        assertEquals(12L, openApp?.groupId)
+
         assertNull(InviteLinks.parse("https://example.com/invite?token=abc"))
         assertEquals("https://www.remainfaithful.com/join/12", InviteLinks.groupJoin(12))
     }
@@ -41,8 +44,10 @@ class ParityRulesTest {
         assertEquals(Copy.checkInBody, CoachWarmth.checkInBody(false, 10))
         val warm = CoachWarmth.checkInBody(true, 10)
         assertTrue(warm.isNotBlank())
+        assertTrue(warm != Copy.checkInBody)
         assertFalse(warm.contains("\u2014"))
         assertFalse(warm.contains("\u2013"))
+        assertEquals("Fresh wording for check-ins", Copy.writingHelper)
     }
 
     @Test

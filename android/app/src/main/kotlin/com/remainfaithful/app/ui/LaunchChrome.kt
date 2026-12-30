@@ -82,7 +82,7 @@ val LocalLaunch = staticCompositionLocalOf {
 
 @Composable
 fun LaunchChrome(model: AppModel, content: @Composable () -> Unit) {
-    val reduce = rememberReduceMotion()
+    val reduce = rememberReduceMotion() || ScreenshotMode.enabled
     val resumed = rememberResumed()
     val launch = rememberLaunch(model, reduce, resumed)
     Box(Modifier.fillMaxSize().background(RfColors.page)) {
