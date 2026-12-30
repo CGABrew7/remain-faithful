@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import AppStoreLink from './AppStoreLink'
@@ -18,6 +18,9 @@ const navLinks = [
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLElement>(null)
+  const restoreFocus = useRef(false)
 
   useEffect(() => {
     setMenuOpen(false)
@@ -31,15 +34,44 @@ export default function Nav() {
   }, [menuOpen])
 
   useEffect(() => {
+    if (!menuOpen) {
+      if (restoreFocus.current) {
+        restoreFocus.current = false
+        menuButtonRef.current?.focus()
+      }
+      return
+    }
+    const timer = window.setTimeout(() => {
+      menuRef.current?.querySelector<HTMLElement>('a')?.focus()
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [menuOpen])
+
+  useEffect(() => {
     if (!menuOpen) return
     const close = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key === 'Escape') {
+        restoreFocus.current = true
+        setMenuOpen(false)
+      }
     }
     window.addEventListener('keydown', close)
     return () => window.removeEventListener('keydown', close)
   }, [menuOpen])
 
   const isCurrent = (href: string) => !href.includes('#') && pathname === href
+
+  function toggleMenu() {
+    setMenuOpen((open) => {
+      if (open) restoreFocus.current = true
+      return !open
+    })
+  }
+
+  function closeMenu() {
+    restoreFocus.current = true
+    setMenuOpen(false)
+  }
 
   return (
     <header className="site-nav fixed inset-x-0 top-0 z-50 bg-[#0A1638]/[0.97] text-ink-soft shadow-[0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md">
@@ -71,9 +103,10 @@ export default function Nav() {
             Get the app
           </AppStoreLink>
           <button
+            ref={menuButtonRef}
             type="button"
             className="relative -mr-2.5 flex h-11 w-11 flex-col items-center justify-center gap-1.5 text-white lg:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={toggleMenu}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -94,17 +127,15 @@ export default function Nav() {
 
       <div
         id="mobile-menu"
-        className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out lg:hidden ${
-          menuOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'
-        }`}
+        className={`mobile-menu grid lg:hidden ${menuOpen ? 'is-open visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
       >
         <div className="overflow-hidden">
-          <nav className="shell flex flex-col pb-8 pt-2" aria-label="Mobile">
+          <nav ref={menuRef} className="shell flex flex-col pb-8 pt-2" aria-label="Mobile">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={closeMenu}
                 aria-current={isCurrent(link.href) ? 'page' : undefined}
                 className={`flex min-h-[3.5rem] items-center border-b border-white/10 font-serif text-[1.4rem] ${
                   isCurrent(link.href) ? 'text-wax' : 'text-white'
