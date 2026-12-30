@@ -72,6 +72,7 @@ import com.remainfaithful.app.theme.RfButton
 import com.remainfaithful.app.theme.RfColors
 import com.remainfaithful.app.theme.RfMetrics
 import com.remainfaithful.app.theme.SectionLabel
+import com.remainfaithful.app.theme.SettingsSection
 import com.remainfaithful.app.theme.rfCard
 import com.remainfaithful.app.theme.rfFieldColors
 import com.remainfaithful.core.AuthRules
@@ -414,8 +415,16 @@ private fun HomeScreen(model: AppModel) {
             }
         }
         item {
+            val verse = model.verse()
             Column(Modifier.rfCard()) {
-                Text("$model.streak".let { model.streak.toString() }, color = RfColors.textPrimary, fontSize = 42.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Serif, style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"))
+                Text(Copy.verseLabel, color = RfColors.gold, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                Text(verse.text, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, modifier = Modifier.padding(top = 8.dp))
+                Text(verse.ref, color = RfColors.gold, modifier = Modifier.padding(top = 8.dp))
+            }
+        }
+        item {
+            Column(Modifier.rfCard()) {
+                Text(model.streak.toString(), color = RfColors.textPrimary, fontSize = 42.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Serif, style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"))
                 Text("days you've stayed with it", color = RfColors.textSecondary)
                 Text("Best: ${model.best}d", color = RfColors.gold, fontSize = 13.sp)
                 Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -429,14 +438,6 @@ private fun HomeScreen(model: AppModel) {
                         Box(Modifier.size(18.dp).clip(CircleShape).background(color))
                     }
                 }
-            }
-        }
-        item {
-            val verse = model.verse()
-            Column(Modifier.rfCard()) {
-                Text(Copy.verseLabel, color = RfColors.gold, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
-                Text(verse.text, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, modifier = Modifier.padding(top = 8.dp))
-                Text(verse.ref, color = RfColors.gold, modifier = Modifier.padding(top = 8.dp))
             }
         }
         item { SectionLabel("ALERTS") }
@@ -466,253 +467,268 @@ private fun EventRow(event: UiEvent, onClick: () -> Unit) {
 @Composable
 private fun GroupScreen(model: AppModel) {
     var groupName by remember { mutableStateOf("") }
-    var invite by remember { mutableStateOf("") }
-    var covenant by remember(model.group?.id) { mutableStateOf(model.group?.covenant.orEmpty()) }
-    val context = LocalContext.current
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = RfMetrics.gutter), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Spacer(Modifier.height(18.dp)) }
-        item { Text("Group", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 32.sp) }
-        if (model.groupInvites.isNotEmpty()) {
-            item { SectionLabel("INVITES") }
-            items(model.groupInvites, key = { it.id }) { inviteRow ->
-                Column(Modifier.rfCard()) {
-                    Text("${inviteRow.inviterName} invited you to ${inviteRow.groupName}.", color = RfColors.textPrimary)
-                    Text("You join after you accept.", color = RfColors.textSecondary, fontSize = 13.sp)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        RfButton("Accept", onClick = { model.acceptGroup(inviteRow.id) }, modifier = Modifier.weight(1f))
-                        RfButton("Decline", onClick = { model.declineGroup(inviteRow.id) }, secondary = true, modifier = Modifier.weight(1f))
+    Column(Modifier.fillMaxSize()) {
+        LazyColumn(
+            Modifier.weight(1f).padding(horizontal = RfMetrics.gutter),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item { Spacer(Modifier.height(18.dp)) }
+            item { Text("Group", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 32.sp) }
+            if (model.groupInvites.isNotEmpty()) {
+                item { SectionLabel("INVITES") }
+                items(model.groupInvites, key = { it.id }) { inviteRow ->
+                    Column(Modifier.rfCard()) {
+                        Text("${inviteRow.inviterName} invited you to ${inviteRow.groupName}.", color = RfColors.textPrimary)
+                        Text("You join after you accept.", color = RfColors.textSecondary, fontSize = 13.sp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            RfButton("Accept", onClick = { model.acceptGroup(inviteRow.id) }, modifier = Modifier.weight(1f))
+                            RfButton("Decline", onClick = { model.declineGroup(inviteRow.id) }, secondary = true, modifier = Modifier.weight(1f))
+                        }
                     }
                 }
             }
-        }
-        val current = model.group
-        if (current == null) {
-            item {
-                Text("Start a group here. A name is enough. ${Copy.groupCap}", color = RfColors.textSecondary)
-                Field("Group name", groupName) { groupName = it }
-                RfButton("Create group", onClick = { if (groupName.isNotBlank()) model.createGroup(groupName) }, enabled = groupName.isNotBlank())
-            }
-        } else {
-            item {
-                Text(current.name, color = RfColors.textPrimary, fontWeight = FontWeight.Bold, fontSize = 22.sp)
-                Text("${current.members.size} of ${GroupPolicy.maxMembers}", color = RfColors.gold, fontSize = 13.sp)
-            }
-            items(current.members, key = { it.userId }) { member ->
-                Column(Modifier.rfCard()) {
-                    Text(member.name, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                    Text("${member.streakDays} day streak. ${member.flagsLast30} flags in 30 days.", color = RfColors.textSecondary, fontSize = 13.sp)
-                    if (member.userId != model.userId) {
-                        RfButton("Encourage", onClick = { model.encourage(member) }, secondary = true)
+            val current = model.group
+            if (current == null) {
+                item {
+                    Text("Start a group here. A name is enough. ${Copy.groupCap}", color = RfColors.textSecondary)
+                    Field("Group name", groupName) { groupName = it }
+                    RfButton("Create group", onClick = { if (groupName.isNotBlank()) model.createGroup(groupName) }, enabled = groupName.isNotBlank())
+                }
+            } else {
+                item {
+                    Row(Modifier.fillMaxWidth().rfCard(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier.size(54.dp).clip(RoundedCornerShape(14.dp)).background(RfColors.gold.copy(alpha = 0.12f)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(Icons.Filled.Group, contentDescription = null, tint = RfColors.gold)
+                        }
+                        Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                            Text(current.name, color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                            Text("${current.members.size} members", color = RfColors.textTertiary, fontSize = 13.sp)
+                        }
+                        Text(
+                            "Rename",
+                            color = RfColors.gold,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.clickable { model.sheet = Sheet.RenameGroup }.padding(8.dp),
+                        )
                     }
                 }
+                item { Text("Members", color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 16.sp) }
+                items(current.members, key = { it.userId }) { member ->
+                    val health = GroupPolicy.healthLabel(member.flagsLast30)
+                    val healthColor = when (health) {
+                        "Strong" -> RfColors.success
+                        "Watchful" -> RfColors.gold
+                        else -> RfColors.flag
+                    }
+                    Row(Modifier.fillMaxWidth().rfCard(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier.size(44.dp).clip(CircleShape).background(RfColors.gold.copy(alpha = 0.14f)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(GroupPolicy.initials(member.name), color = RfColors.gold, fontWeight = FontWeight.SemiBold)
+                        }
+                        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                            Text(member.name, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                            Text(health, color = healthColor, fontSize = 13.sp)
+                            if (member.userId != model.userId) {
+                                Text(
+                                    "Encourage",
+                                    color = RfColors.gold,
+                                    modifier = Modifier.padding(top = 4.dp).clickable { model.encourage(member) },
+                                )
+                            }
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text("${member.streakDays}", color = RfColors.gold, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                            Text("day streak", color = RfColors.textTertiary, fontSize = 12.sp)
+                        }
+                    }
+                }
+                item {
+                    Row(
+                        Modifier.fillMaxWidth().rfCard().clickable { model.sheet = Sheet.Covenant },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Group Covenant", color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                            Text("The agreement all members signed", color = RfColors.textTertiary, fontSize = 12.sp)
+                        }
+                        Text(">", color = RfColors.textTertiary)
+                    }
+                }
+                item {
+                    RfButton("Leave group", onClick = { model.leaveGroup() }, destructive = true)
+                }
             }
-            item {
-                SectionLabel("COVENANT")
-                Field("Covenant", covenant) { covenant = it }
-                RfButton("Save covenant", onClick = { model.updateCovenant(covenant) }, secondary = true)
-            }
-            item {
-                val full = GroupPolicy.fullMessage(current.members.size)
-                if (full != null) Text(full, color = RfColors.gold)
-                Field("Member email", invite, KeyboardType.Email) { invite = it }
-                RfButton("Invite by email", onClick = { model.inviteMember(invite) }, enabled = full == null && invite.contains("@"))
-                RfButton("Share link", onClick = {
-                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, model.inviteLink())
-                    context.startActivity(Intent.createChooser(send, "Share"))
-                }, secondary = true)
-                RfButton("Leave group", onClick = { model.leaveGroup() }, destructive = true)
-            }
+            item { Spacer(Modifier.height(24.dp)) }
         }
-        item { Spacer(Modifier.height(24.dp)) }
+        if (model.group != null) {
+            RfButton(
+                "Invite Member",
+                onClick = { model.sheet = Sheet.InviteMember },
+                modifier = Modifier.padding(horizontal = RfMetrics.gutter, vertical = 12.dp),
+            )
+        }
     }
 }
 
 @Composable
 private fun SettingsScreen(model: AppModel) {
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = RfMetrics.gutter), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        item { Spacer(Modifier.height(18.dp)) }
+    val context = LocalContext.current
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = RfMetrics.gutter), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        item { Spacer(Modifier.height(8.dp)) }
         item {
-            Text("Settings", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 32.sp)
-            Text(model.name, color = RfColors.textPrimary, modifier = Modifier.padding(top = 8.dp))
-            Text(model.email, color = RfColors.textSecondary)
-            if (!model.verified) Text("Confirm your email.", color = RfColors.gold, modifier = Modifier.clickable { model.resend() })
-        }
-        item { SectionLabel("ACCOUNTABILITY") }
-        item { SettingsRow("Manage Partners") { model.sheet = Sheet.Partners } }
-        item { SettingsRow("Manage Groups") { model.tab = 1 } }
-        item { SettingsRow("View Covenant") { model.tab = 1 } }
-        item { SettingsRow("Edit Profile") { model.sheet = Sheet.Profile } }
-        item { SectionLabel("CHECK-INS") }
-        item {
-            Row(Modifier.rfCard(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Check-ins", color = RfColors.textPrimary, modifier = Modifier.weight(1f))
-                Switch(
-                    checked = model.coachOn,
-                    onCheckedChange = { model.setCoach(it) },
-                    colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
-                )
-            }
-        }
-        item {
-            Column(Modifier.rfCard()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(Copy.partnerTitle, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
-                    Switch(
-                        checked = model.partnerOn,
-                        onCheckedChange = { model.setPartnerNudge(it) },
-                        colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
-                    )
+            Row(Modifier.fillMaxWidth().rfCard(), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(64.dp).clip(CircleShape).background(RfColors.gold.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(GroupPolicy.initials(model.name), color = RfColors.gold, fontWeight = FontWeight.SemiBold, fontSize = 22.sp)
                 }
-                Text(Copy.partnerBody, color = RfColors.textSecondary, modifier = Modifier.padding(top = 6.dp))
-            }
-        }
-        item {
-            Column(Modifier.rfCard()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(Copy.awayTitle, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
-                    Switch(
-                        checked = model.awayOn,
-                        onCheckedChange = { model.setAway(it) },
-                        colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
-                    )
-                }
-                Text(Copy.awayBody, color = RfColors.textSecondary, modifier = Modifier.padding(top = 6.dp))
-            }
-        }
-        item {
-            Column(Modifier.rfCard()) {
-                Text("Late night starts", color = RfColors.textPrimary)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Earlier", color = RfColors.gold, modifier = Modifier.clickable { model.shiftLateStart(-1) }.padding(8.dp))
-                    Text(com.remainfaithful.core.CoachPolicy.hourLabel(model.lateStart), color = RfColors.textPrimary, modifier = Modifier.padding(horizontal = 8.dp))
-                    Text("Later", color = RfColors.gold, modifier = Modifier.clickable { model.shiftLateStart(1) }.padding(8.dp))
-                }
-                Text("Late night ends", color = RfColors.textPrimary, modifier = Modifier.padding(top = 8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Earlier", color = RfColors.gold, modifier = Modifier.clickable { model.shiftLateEnd(-1) }.padding(8.dp))
-                    Text(com.remainfaithful.core.CoachPolicy.hourLabel(model.lateEnd), color = RfColors.textPrimary, modifier = Modifier.padding(horizontal = 8.dp))
-                    Text("Later", color = RfColors.gold, modifier = Modifier.clickable { model.shiftLateEnd(1) }.padding(8.dp))
-                }
-            }
-        }
-        item {
-            Row(Modifier.rfCard(), verticalAlignment = Alignment.CenterVertically) {
-                Text(Copy.writingHelper, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
-                Switch(
-                    checked = model.writingOn,
-                    onCheckedChange = { model.setWriting(it) },
-                    colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
-                )
-            }
-        }
-        item { SettingsRow(Copy.voiceTitle) { model.sheet = Sheet.Voice } }
-        item { SettingsRow(CheckInRules.sendTitle) { model.sheet = Sheet.CheckIn } }
-        item { SectionLabel("MONITORING") }
-        item { SettingsRow("Notifications") { model.sheet = Sheet.Notify } }
-        item { SectionLabel("BLOCKING") }
-        item { SettingsRow("Blocking") { model.openMonitoring() } }
-        item { SectionLabel("PROTECTION") }
-        item {
-            Row(Modifier.rfCard(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        SessionShieldCopy.title,
-                        color = RfColors.textPrimary,
-                    )
-                    Text(
-                        if (model.lockoutOn) SessionShieldCopy.onDetail else SessionShieldCopy.offDetail,
-                        color = RfColors.textSecondary,
-                        fontSize = 13.sp,
-                    )
-                }
-                Switch(
-                    checked = model.lockoutOn,
-                    onCheckedChange = { model.setLockout(it) },
-                    colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
-                )
-            }
-        }
-        item {
-            Text("Partner PIN", color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold)
-            Text(if (model.pinSet) Copy.pinActive else Copy.pinMissing, color = RfColors.textSecondary)
-        }
-        item { SectionLabel("MY DEVICES") }
-        item {
-            Text(Copy.myDevicesBody, color = RfColors.textSecondary)
-        }
-        if (model.devicesUnavailable) {
-            item { Text(Copy.devicesUnavailable, color = RfColors.textSecondary, modifier = Modifier.rfCard()) }
-        } else if (model.devices.isEmpty()) {
-            item { Text(Copy.devicesEmpty, color = RfColors.textSecondary, modifier = Modifier.rfCard()) }
-        } else {
-            items(model.devices, key = { it.id }) { row ->
-                Column(Modifier.rfCard()) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(row.label, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold)
-                        if (row.current) Text(Copy.thisPhone, color = RfColors.gold, fontSize = 13.sp)
+                Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                    Text(model.name.ifBlank { "Your Name" }, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+                    Text(model.email.ifBlank { "your@email.com" }, color = RfColors.textTertiary, fontSize = 13.sp)
+                    if (!model.verified) {
+                        Text("Confirm your email.", color = RfColors.gold, modifier = Modifier.clickable { model.resend() }.padding(top = 4.dp))
                     }
-                    Text(
-                        if (row.monitoring) Copy.monitoringOnLabel else Copy.monitoringOffLabel,
-                        color = RfColors.textSecondary,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                    Text(row.lastCheckIn, color = RfColors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
-                    Text(
-                        Copy.removeDevice,
-                        color = RfColors.gold,
-                        modifier = Modifier.padding(top = 8.dp).clickable { model.askRemoveDevice(row) },
-                    )
                 }
-            }
-        }
-        item { SectionLabel("PRIVACY") }
-        item { Text(Copy.privacyOnPhone, color = RfColors.textSecondary, modifier = Modifier.rfCard()) }
-        item { SettingsRow("View My Activity Log") { model.sheet = Sheet.Activity } }
-        item { SectionLabel("APP") }
-        item {
-            val context = LocalContext.current
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = RfMetrics.minTap)
-                    .rfCard()
-                    .clickable {
-                        val view = Intent(Intent.ACTION_VIEW, Uri.parse(Copy.supportUrl))
-                        runCatching { context.startActivity(view) }
-                    }
-                    .padding(16.dp),
-            ) {
-                Text(Copy.supportProject, color = RfColors.textPrimary)
                 Text(
-                    Copy.supportProjectBody,
-                    color = RfColors.textSecondary,
+                    "Edit",
+                    color = RfColors.gold,
+                    fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp,
-                    modifier = Modifier.padding(top = 4.dp),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(RfColors.gold.copy(alpha = 0.12f))
+                        .clickable { model.sheet = Sheet.Profile }
+                        .padding(horizontal = 14.dp, vertical = 7.dp),
                 )
             }
         }
-        item { SettingsRow(Copy.how) { model.sheet = Sheet.How } }
         item {
-            val context = LocalContext.current
-            SettingsRow(Copy.contact) {
-                val mail = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${Copy.supportEmail}"))
-                runCatching { context.startActivity(mail) }
+            SettingsSection("ACCOUNTABILITY") {
+                SettingsRow("Manage Partners") { model.sheet = Sheet.Partners }
+                SettingsRow("Manage Groups") { model.tab = 1 }
+                SettingsRow("View Covenant") { model.sheet = Sheet.Covenant }
             }
         }
-        item { SettingsRow(Copy.replay) { model.replayTour() } }
         item {
-            val context = LocalContext.current
-            SettingsRow(Copy.rate) {
-                val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${context.packageName}"))
-                runCatching { context.startActivity(market) }.onFailure {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}")))
+            SettingsSection("CHECK-INS") {
+                SettingsToggle("Check-ins", model.coachOn) { model.setCoach(it) }
+                SettingsToggle(Copy.partnerTitle, model.partnerOn, Copy.partnerBody) { model.setPartnerNudge(it) }
+                SettingsToggle(Copy.awayTitle, model.awayOn, Copy.awayBody) { model.setAway(it) }
+                HourRow("Late night starts", model.lateStart, { model.shiftLateStart(-1) }, { model.shiftLateStart(1) })
+                HourRow("Late night ends", model.lateEnd, { model.shiftLateEnd(-1) }, { model.shiftLateEnd(1) })
+                SettingsToggle(Copy.writingHelper, model.writingOn) { model.setWriting(it) }
+                SettingsRow(Copy.voiceTitle) { model.sheet = Sheet.Voice }
+                SettingsRow(CheckInRules.sendTitle) { model.sheet = Sheet.CheckIn }
+            }
+        }
+        item {
+            SettingsSection("MONITORING") {
+                SettingsRow("Notifications") { model.sheet = Sheet.Notify }
+            }
+        }
+        item {
+            SettingsSection("BLOCKING") {
+                SettingsRow("Blocking") { model.openMonitoring() }
+            }
+        }
+        item {
+            SettingsSection("PROTECTION") {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(SessionShieldCopy.title, color = RfColors.textPrimary)
+                        Text(
+                            if (model.lockoutOn) SessionShieldCopy.onDetail else SessionShieldCopy.offDetail,
+                            color = RfColors.textSecondary,
+                            fontSize = 13.sp,
+                        )
+                    }
+                    Switch(
+                        checked = model.lockoutOn,
+                        onCheckedChange = { model.setLockout(it) },
+                        colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
+                    )
+                }
+                Text("Partner PIN", color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
+                Text(if (model.pinSet) Copy.pinActive else Copy.pinMissing, color = RfColors.textSecondary)
+            }
+        }
+        item {
+            SettingsSection("MY DEVICES") {
+                Text(Copy.myDevicesBody, color = RfColors.textSecondary)
+                if (model.devicesUnavailable) {
+                    Text(Copy.devicesUnavailable, color = RfColors.textSecondary, modifier = Modifier.padding(top = 8.dp))
+                } else if (model.devices.isEmpty()) {
+                    Text(Copy.devicesEmpty, color = RfColors.textSecondary, modifier = Modifier.padding(top = 8.dp))
+                } else {
+                    model.devices.forEach { row ->
+                        Column(Modifier.padding(top = 10.dp)) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text(row.label, color = RfColors.textPrimary, fontWeight = FontWeight.SemiBold)
+                                if (row.current) Text(Copy.thisPhone, color = RfColors.gold, fontSize = 13.sp)
+                            }
+                            Text(
+                                if (row.monitoring) Copy.monitoringOnLabel else Copy.monitoringOffLabel,
+                                color = RfColors.textSecondary,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                            Text(row.lastCheckIn, color = RfColors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+                            Text(
+                                Copy.removeDevice,
+                                color = RfColors.gold,
+                                modifier = Modifier.padding(top = 8.dp).clickable { model.askRemoveDevice(row) },
+                            )
+                        }
+                    }
                 }
             }
         }
-        item { SettingsRow(Copy.ideas) { model.sheet = Sheet.Feedback } }
-        item { SectionLabel("DANGER ZONE") }
-        item { SettingsRow("Leave All Groups") { model.leaveAll() } }
-        item { SettingsRow("Delete Account") { model.sheet = Sheet.Delete } }
+        item {
+            SettingsSection("PRIVACY") {
+                Text(Copy.privacyOnPhone, color = RfColors.textSecondary)
+                SettingsRow("View My Activity Log") { model.sheet = Sheet.Activity }
+            }
+        }
+        item {
+            SettingsSection("APP") {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = RfMetrics.minTap)
+                        .clickable {
+                            val view = Intent(Intent.ACTION_VIEW, Uri.parse(Copy.supportUrl))
+                            runCatching { context.startActivity(view) }
+                        },
+                ) {
+                    Text(Copy.supportProject, color = RfColors.textPrimary)
+                    Text(Copy.supportProjectBody, color = RfColors.textSecondary, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                }
+                SettingsRow(Copy.how) { model.sheet = Sheet.How }
+                SettingsRow(Copy.contact) {
+                    val mail = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${Copy.supportEmail}"))
+                    runCatching { context.startActivity(mail) }
+                }
+                SettingsRow(Copy.replay) { model.replayTour() }
+                SettingsRow(Copy.rate) {
+                    val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${context.packageName}"))
+                    runCatching { context.startActivity(market) }.onFailure {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}")))
+                    }
+                }
+                SettingsRow(Copy.ideas) { model.sheet = Sheet.Feedback }
+            }
+        }
+        item {
+            SettingsSection("DANGER ZONE") {
+                SettingsRow("Leave All Groups") { model.leaveAll() }
+                SettingsRow("Delete Account") { model.sheet = Sheet.Delete }
+            }
+        }
         item {
             var confirm by remember { mutableStateOf(false) }
             if (!confirm) {
@@ -729,11 +745,40 @@ private fun SettingsScreen(model: AppModel) {
 
 @Composable
 private fun SettingsRow(label: String, onClick: () -> Unit) {
-    Text(
-        label,
-        color = RfColors.textPrimary,
-        modifier = Modifier.fillMaxWidth().rfCard().clickable(onClick = onClick).heightIn(min = RfMetrics.minTap),
-    )
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = RfMetrics.minTap).clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
+        Text(">", color = RfColors.textTertiary)
+    }
+}
+
+@Composable
+private fun SettingsToggle(title: String, checked: Boolean, detail: String? = null, onChange: (Boolean) -> Unit) {
+    Column(Modifier.padding(vertical = 4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
+            Switch(
+                checked = checked,
+                onCheckedChange = onChange,
+                colors = SwitchDefaults.colors(checkedTrackColor = RfColors.gold, checkedThumbColor = RfColors.navy),
+            )
+        }
+        if (detail != null) {
+            Text(detail, color = RfColors.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(bottom = 6.dp))
+        }
+    }
+}
+
+@Composable
+private fun HourRow(title: String, hour: Int, onEarlier: () -> Unit, onLater: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = RfColors.textPrimary, modifier = Modifier.weight(1f))
+        Text("Earlier", color = RfColors.gold, modifier = Modifier.clickable(onClick = onEarlier).padding(8.dp))
+        Text(com.remainfaithful.core.CoachPolicy.hourLabel(hour), color = RfColors.gold, fontWeight = FontWeight.SemiBold)
+        Text("Later", color = RfColors.gold, modifier = Modifier.clickable(onClick = onLater).padding(8.dp))
+    }
 }
 
 @Composable
@@ -784,6 +829,9 @@ private fun SheetHost(model: AppModel) {
                     onContinue = { model.confirmForeground(); model.sheet = null },
                     onClose = { model.sheet = null },
                 )
+                Sheet.Covenant -> CovenantSheet(model)
+                Sheet.RenameGroup -> RenameGroupSheet(model)
+                Sheet.InviteMember -> InviteMemberSheet(model)
                 null -> Unit
             }
         }
@@ -1043,6 +1091,63 @@ private fun TourCard(model: AppModel) {
             }
         }
     }
+}
+
+@Composable
+private fun CovenantSheet(model: AppModel) {
+    var editing by remember { mutableStateOf(false) }
+    var covenant by remember(model.group?.id) { mutableStateOf(model.group?.covenant.orEmpty()) }
+    Text("Group Covenant", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 24.sp)
+    if (model.group == null) {
+        Text("Start a group to write a covenant.", color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 12.dp))
+        RfButton("Close", onClick = { model.sheet = null }, secondary = true)
+        return
+    }
+    Text(model.group?.name.orEmpty(), color = RfColors.gold, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
+    if (editing) {
+        Field("Covenant", covenant) { covenant = it }
+        RfButton("Save covenant", onClick = {
+            model.updateCovenant(covenant)
+            editing = false
+            model.sheet = null
+        })
+    } else {
+        Text(
+            covenant.ifBlank { "Add a covenant for this group." },
+            color = RfColors.textPrimary,
+            fontFamily = FontFamily.Serif,
+            modifier = Modifier.padding(bottom = 12.dp),
+        )
+        RfButton("Edit covenant", onClick = { editing = true }, secondary = true)
+    }
+    RfButton("Close", onClick = { model.sheet = null }, secondary = true)
+}
+
+@Composable
+private fun RenameGroupSheet(model: AppModel) {
+    var name by remember(model.group?.id) { mutableStateOf(model.group?.name.orEmpty()) }
+    Text("Rename Group", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 24.sp)
+    Text("Choose a new name for this group", color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 8.dp))
+    Field("Group name", name) { name = it }
+    RfButton("Save", onClick = { model.renameGroup(name) }, enabled = name.isNotBlank())
+    RfButton("Cancel", onClick = { model.sheet = null }, secondary = true)
+}
+
+@Composable
+private fun InviteMemberSheet(model: AppModel) {
+    var invite by remember { mutableStateOf("") }
+    val context = LocalContext.current
+    val full = GroupPolicy.fullMessage(model.group?.members?.size ?: 0)
+    Text("Invite a Member", color = RfColors.textPrimary, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 24.sp)
+    Text("They accept in the app after you send the email. ${Copy.groupCap}", color = RfColors.textSecondary, modifier = Modifier.padding(vertical = 12.dp))
+    if (full != null) Text(full, color = RfColors.gold, modifier = Modifier.padding(bottom = 8.dp))
+    Field("Member email", invite, KeyboardType.Email) { invite = it }
+    RfButton("Send Invite", onClick = { model.inviteMember(invite) }, enabled = full == null && invite.contains("@"))
+    RfButton("Share Invite Link", onClick = {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, model.inviteLink())
+        context.startActivity(Intent.createChooser(send, "Share"))
+    }, secondary = true)
+    RfButton("Close", onClick = { model.sheet = null }, secondary = true)
 }
 
 @Composable

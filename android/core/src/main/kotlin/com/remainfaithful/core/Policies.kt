@@ -264,6 +264,19 @@ object GroupPolicy {
 
     fun fullMessage(memberCount: Int): String? =
         if (memberCount >= maxMembers) "Groups hold up to 12 people." else null
+
+    fun healthLabel(flagsLast30: Int): String = when {
+        flagsLast30 <= 0 -> "Strong"
+        flagsLast30 <= 2 -> "Watchful"
+        else -> "Struggling"
+    }
+
+    fun initials(name: String): String {
+        val parts = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val first = parts.firstOrNull()?.firstOrNull()?.uppercaseChar()?.toString().orEmpty()
+        val last = if (parts.size > 1) parts.last().firstOrNull()?.uppercaseChar()?.toString().orEmpty() else ""
+        return (first + last).ifBlank { "?" }
+    }
 }
 
 object AuthRules {

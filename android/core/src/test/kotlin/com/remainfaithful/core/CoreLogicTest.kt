@@ -126,6 +126,11 @@ class CoreLogicTest {
         assertFalse(GroupPolicy.canInvite(12))
         assertEquals("Groups hold up to 12 people.", GroupPolicy.fullMessage(12))
         assertEquals("Groups hold up to 12 people.", friendlyServerMessage("group has reached the maximum of 12 members"))
+        assertEquals("Strong", GroupPolicy.healthLabel(0))
+        assertEquals("Watchful", GroupPolicy.healthLabel(2))
+        assertEquals("Struggling", GroupPolicy.healthLabel(3))
+        assertEquals("MT", GroupPolicy.initials("Michael T."))
+        assertEquals("?", GroupPolicy.initials("  "))
     }
 
     @Test

@@ -6,9 +6,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -101,9 +106,11 @@ fun RfTheme(content: @Composable () -> Unit) {
 fun Modifier.rfCard(inset: Boolean = false): Modifier {
     val shape = RoundedCornerShape(RfMetrics.card)
     return this
+        .shadow(if (inset) 0.dp else 8.dp, shape, clip = false)
         .clip(shape)
         .background(if (inset) RfColors.cardInset else RfColors.card)
         .border(1.dp, RfColors.stroke, shape)
+        .padding(18.dp)
 }
 
 @Composable
@@ -185,6 +192,17 @@ fun SectionLabel(title: String) {
         style = MaterialTheme.typography.labelSmall,
         modifier = Modifier.fillMaxWidth(),
     )
+}
+
+@Composable
+fun SettingsSection(title: String, content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        SectionLabel(title)
+        Spacer(Modifier.height(10.dp))
+        Column(Modifier.fillMaxWidth().rfCard()) {
+            content()
+        }
+    }
 }
 
 @Composable

@@ -51,7 +51,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 
 enum class Phase { Loading, Onboarding, Login, App }
-enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice, CheckIn, Notify, Overlay, Foreground }
+enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice, CheckIn, Notify, Overlay, Foreground, Covenant, RenameGroup, InviteMember }
 
 data class DeviceRow(
     val id: String,
@@ -787,6 +787,17 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         val current = group ?: return
         launchIo {
             repo.api().updateGroup(current.id, null, text)
+            refresh()
+        }
+    }
+
+    fun renameGroup(name: String) {
+        val current = group ?: return
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return
+        launchIo {
+            repo.api().updateGroup(current.id, trimmed, null)
+            sheet = null
             refresh()
         }
     }
