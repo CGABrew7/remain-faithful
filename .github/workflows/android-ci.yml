@@ -44,6 +44,26 @@ jobs:
             exit 1
           fi
 
+      - name: Use Firebase config when the secret is present
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            echo "GOOGLE_SERVICES_JSON_BASE64 is unset, so the placeholder google-services.json stays in place."
+            exit 0
+          fi
+          umask 077
+          printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
+          python3 - <<'PY'
+          import json
+          data = json.load(open("android/app/google-services.json", encoding="utf-8"))
+          project = data.get("project_info", {}).get("project_id")
+          package = data["client"][0]["client_info"]["android_client_info"]["package_name"]
+          if project != "remain-faithful" or package != "com.remainfaithful.app":
+              raise SystemExit("Decoded google-services.json is not the Remain Faithful Android app.")
+          print("Decoded Firebase config for project remain-faithful.")
+          PY
+
       - name: Setup Java
         uses: actions/setup-java@6a0805fcefea3d4657a47ac4c165951e33482018 # v4.2.2
         with:
@@ -58,6 +78,22 @@ jobs:
         env:
           GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
         run: chmod +x gradlew && ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug --stacktrace
+
+      - name: Confirm debug build Firebase project
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            exit 0
+          fi
+          values=$(find android/app/build/generated -path '*GoogleServices*' -name values.xml | head -n 1)
+          test -n "$values"
+          grep -q 'remain-faithful' "$values"
+          if grep -q 'remain-faithful-placeholder' "$values"; then
+            echo "Debug build still used the placeholder Firebase config."
+            exit 1
+          fi
+          echo "Debug build used Firebase project remain-faithful."
 
       - name: Deep Scan stays out of the v1 manifest
         working-directory: android
@@ -82,6 +118,33 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Reject real Firebase keys
+        run: |
+          if grep -R "AIza" android/app/google-services.json; then
+            echo "google-services.json must stay a placeholder in this public repo."
+            exit 1
+          fi
+
+      - name: Use Firebase config when the secret is present
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            echo "GOOGLE_SERVICES_JSON_BASE64 is unset, so the placeholder google-services.json stays in place."
+            exit 0
+          fi
+          umask 077
+          printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
+          python3 - <<'PY'
+          import json
+          data = json.load(open("android/app/google-services.json", encoding="utf-8"))
+          project = data.get("project_info", {}).get("project_id")
+          package = data["client"][0]["client_info"]["android_client_info"]["package_name"]
+          if project != "remain-faithful" or package != "com.remainfaithful.app":
+              raise SystemExit("Decoded google-services.json is not the Remain Faithful Android app.")
+          print("Decoded Firebase config for project remain-faithful.")
+          PY
 
       - name: Setup Java
         uses: actions/setup-java@6a0805fcefea3d4657a47ac4c165951e33482018 # v4.2.2
@@ -119,6 +182,34 @@ jobs:
         env:
           GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
         run: chmod +x gradlew && ./gradlew :app:bundleRelease --stacktrace
+
+      - name: Confirm the release bundle is signed with the upload key
+        if: steps.sign.outputs.present == 'true'
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          aab=android/app/build/outputs/bundle/release/app-release.aab
+          test -f "$aab"
+          jarsigner -verify "$aab"
+          keytool -printcert -jarfile "$aab" > "$RUNNER_TEMP/aab-cert.txt"
+          grep -q "SHA256:" "$RUNNER_TEMP/aab-cert.txt"
+          echo "Release bundle signature verified."
+          if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            values=$(find android/app/build/generated -path '*GoogleServices*' -name values.xml | head -n 1)
+            test -n "$values"
+            grep -q 'remain-faithful' "$values"
+            if grep -q 'remain-faithful-placeholder' "$values"; then
+              echo "Release build still used the placeholder Firebase config."
+              exit 1
+            fi
+            echo "Release build used Firebase project remain-faithful."
+          fi
+          if [ "$KEY_ALIAS" != "upload" ]; then
+            echo "ANDROID_KEY_ALIAS is not the upload alias."
+            exit 1
+          fi
+          echo "Release bundle was signed with the upload alias."
 
       - name: Upload release AAB
         if: steps.sign.outputs.present == 'true'

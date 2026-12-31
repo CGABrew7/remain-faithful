@@ -13,7 +13,7 @@ cd android
 
 The debug APK is `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions uploads that file as the artifact `remain-faithful-android-debug` on pull requests that touch `android/`.
 
-`app/google-services.json` in this public repo is a placeholder. Replace it on a release machine with the file from Firebase. Do not commit a real service-account private key.
+`app/google-services.json` in this public repo is a placeholder. CI checks that committed file first. When `GOOGLE_SERVICES_JSON_BASE64` is set, the Android workflow decodes it over that file at build time. Leave the secret unset on forks. Do not commit the real file, and do not commit a real service-account private key.
 
 ## Google sign-in
 
@@ -64,7 +64,7 @@ If this phone was removed from the account, the server answers `409` with code `
 1. Sign up for Google Play Console. The registration fee is $25 once.
 2. In Firebase, add an Android app with package name `com.remainfaithful.app`. Download `google-services.json` and use it for the release build. Keep it out of this public repo.
 3. Create a Firebase service account that can send Cloud Messaging. On Fly, set `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, and `FCM_PRIVATE_KEY`. Leave the Apple APNs key as it is.
-4. Create an upload keystore and store it somewhere safe, not in git. Turn on Play App Signing. In GitHub Actions secrets, add `ANDROID_KEYSTORE_BASE64` (the keystore file, base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Also add `GOOGLE_WEB_CLIENT_ID` when the Firebase Web client exists. The release job builds `app-release.aab` only after those four signing secrets are set, and uploads it as `remain-faithful-android-release`.
+4. Create an upload keystore and store it somewhere safe, not in git. Turn on Play App Signing. In GitHub Actions secrets, add `ANDROID_KEYSTORE_BASE64` (the keystore file, base64), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`. Also add `GOOGLE_SERVICES_JSON_BASE64` (the real `google-services.json`, base64) and `GOOGLE_WEB_CLIENT_ID` when the Firebase Web client exists. The release job builds `app-release.aab` only after those four signing secrets are set, and uploads it as `remain-faithful-android-release`.
 5. Play listing: adults 18 and up, self-chosen accountability, privacy policy `https://remainfaithful.com/privacy`. Data safety answers for this v1 build:
    - Account info: name and email, from the form or from Google sign-in. Required for the account. Sent to the Remain Faithful server.
    - Device or other IDs: the Firebase push token, so partner alerts can arrive, and an opaque device id so this phone has its own heartbeat. That id is not an advertising id.
