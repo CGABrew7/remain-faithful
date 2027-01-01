@@ -22,9 +22,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -127,6 +130,7 @@ fun RootScreen(model: AppModel) {
                 color = RfColors.textPrimary,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
                     .padding(16.dp)
                     .rfCard()
                     .clickable { model.banner = null },
@@ -147,7 +151,7 @@ private fun Onboarding(model: AppModel) {
     }
     val total = if (BuildConfig.DEEP_SCAN_ENABLED) 7 else 6
     val shown = if (!BuildConfig.DEEP_SCAN_ENABLED && model.step >= 6) model.step - 1 else model.step
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
         if (model.step in 1..7) StepDots(shown, total)
         when (model.step) {
             1 -> CreateAccount(model)
@@ -191,6 +195,7 @@ private fun Welcome(model: AppModel) {
         Modifier
             .fillMaxSize()
             .launchReveal()
+            .navigationBarsPadding()
             .padding(horizontal = 32.dp)
             .padding(top = topInset + 8.dp, bottom = 44.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -408,6 +413,8 @@ private fun LoginScreen(model: AppModel) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .launchReveal()
+            .navigationBarsPadding()
+            .imePadding()
             .padding(horizontal = 24.dp)
             .padding(top = topInset + 28.dp, bottom = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -485,7 +492,7 @@ private fun Lead(text: String) {
 @Composable
 private fun MainTabs(model: AppModel) {
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f)) {
+        Box(Modifier.weight(1f).statusBarsPadding()) {
             when (model.tab) {
                 0 -> HomeScreen(model)
                 1 -> GroupScreen(model)
@@ -960,6 +967,8 @@ private fun PanicHost(model: AppModel) {
         Modifier
             .fillMaxSize()
             .background(Color(0xFF0A122E))
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(horizontal = 24.dp),
     ) {
         Row(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp), horizontalArrangement = Arrangement.End) {
@@ -986,6 +995,8 @@ private fun SheetHost(model: AppModel) {
                 .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
                 .background(RfColors.navyMid)
                 .clickable(enabled = false) {}
+                .navigationBarsPadding()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -1343,7 +1354,7 @@ private fun TourCard(model: AppModel) {
     val steps = model.tourSteps
     val step = steps.getOrNull(model.tourIndex) ?: return
     Box(Modifier.fillMaxSize().background(RfColors.scrim)) {
-        Column(Modifier.align(Alignment.BottomCenter).padding(16.dp).rfCard()) {
+        Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp).rfCard()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(step.title, color = RfColors.gold, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 20.sp, modifier = Modifier.weight(1f))
                 Text(Copy.skipTour, color = RfColors.textPrimary, modifier = Modifier.clickable { model.skipTour() }.padding(8.dp))

@@ -23,14 +23,15 @@ val keystorePath = setting("ANDROID_KEYSTORE_PATH")
 
 android {
     namespace = "com.remainfaithful.app"
-    compileSdk = 35
+    compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.remainfaithful.app"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.2"
+        targetSdk = 36
+        versionCode = 2
+        versionName = "1.0.5"
         buildConfigField("String", "API_BASE_URL", "\"https://remain-faithful-api.fly.dev\"")
         buildConfigField("Boolean", "DEEP_SCAN_ENABLED", deepScanEnabled.toString())
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
@@ -56,6 +57,9 @@ android {
             )
             if (keystorePath.isNotBlank()) {
                 signingConfig = signingConfigs.getByName("release")
+            }
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
             }
         }
     }

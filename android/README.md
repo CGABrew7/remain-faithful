@@ -11,7 +11,7 @@ cd android
 ./gradlew :core:test :app:assembleDebug
 ```
 
-The debug APK is `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions uploads that file as the artifact `remain-faithful-android-debug` on pull requests that touch `android/`.
+The debug APK is `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions uploads that file as the artifact `remain-faithful-android-debug` on pull requests that touch `android/`. This build targets API 36, and the Play version is `versionCode` 2 with `versionName` 1.0.5.
 
 `app/google-services.json` in this public repo is a placeholder. CI checks that committed file first. When `GOOGLE_SERVICES_JSON_BASE64` is set, the Android workflow decodes it over that file at build time. Leave the secret unset on forks. Do not commit the real file, and do not commit a real service-account private key.
 
