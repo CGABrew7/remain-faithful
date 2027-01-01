@@ -25,8 +25,12 @@ import com.remainfaithful.app.monitoring.MonitorService
 import com.remainfaithful.app.monitoring.UsageAccess
 import com.remainfaithful.app.data.RemoteDevice
 import com.remainfaithful.core.AuthRules
+import com.remainfaithful.core.CheckInRules
 import com.remainfaithful.core.CoachPolicy
 import com.remainfaithful.core.CoachReply
+import com.remainfaithful.core.CoachWarmth
+import com.remainfaithful.core.InviteLinks
+import com.remainfaithful.core.SessionShieldCopy
 import com.remainfaithful.core.DevicePolicy
 import com.remainfaithful.core.CategoryLabels
 import com.remainfaithful.core.Copy
@@ -46,8 +50,13 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
+/** Screenshot captures set this before constructing AppModel so boot does not call the API. */
+object ScreenshotMode {
+    @Volatile var enabled: Boolean = false
+}
+
 enum class Phase { Loading, Onboarding, Login, App }
-enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice }
+enum class Sheet { Panic, Feedback, Pin, Activity, How, Delete, Partners, Groups, Monitoring, DeepScan, Alert, Profile, Forgot, RemoveDevice, Coach, Voice, CheckIn, Notify, Overlay, Foreground, Covenant, RenameGroup, InviteMember }
 
 data class DeviceRow(
     val id: String,
@@ -127,6 +136,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var lateEnd by mutableIntStateOf(CoachPolicy.defaultLateEnd)
     var micGranted by mutableStateOf(false)
     var voiceNote by mutableStateOf<String?>(null)
+    var writingOn by mutableStateOf(false)
+    var reminderOn by mutableStateOf(false)
+    val googleConfigured: Boolean get() = BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank()
 
     var adult by mutableStateOf(false)
     var formName by mutableStateOf("")
@@ -145,7 +157,103 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     val inGroup get() = (group?.members?.size ?: 0) > 0 || groups.isNotEmpty()
 
     init {
-        viewModelScope.launch { boot() }
+        if (!ScreenshotMode.enabled) {
+            viewModelScope.launch { boot() }
+        }
+    }
+
+    fun seedScreenshot(scene: String) {
+        ScreenshotMode.enabled = true
+        banner = null
+        busy = false
+        sheet = null
+        tourOn = false
+        when (scene) {
+            "welcome" -> {
+                phase = Phase.Onboarding
+                step = 0
+            }
+            "create" -> {
+                phase = Phase.Onboarding
+                step = 1
+            }
+            "signin" -> {
+                phase = Phase.Login
+                formEmail = ""
+                formPassword = ""
+            }
+            "home" -> seedSignedIn(tabIndex = 0)
+            "group" -> seedSignedIn(tabIndex = 1)
+            "settings" -> seedSignedIn(tabIndex = 2)
+            "voice" -> {
+                phase = Phase.Onboarding
+                step = 2
+            }
+            "invite" -> {
+                phase = Phase.Onboarding
+                step = 3
+            }
+            "disclosure" -> {
+                phase = Phase.Onboarding
+                step = 4
+            }
+            "choose" -> {
+                phase = Phase.Onboarding
+                step = 6
+            }
+            "done" -> {
+                phase = Phase.Onboarding
+                step = 7
+            }
+            "support" -> {
+                seedSignedIn(tabIndex = 0)
+                sheet = Sheet.Panic
+            }
+        }
+    }
+
+    private fun seedSignedIn(tabIndex: Int) {
+        phase = Phase.App
+        tab = tabIndex
+        name = "Ada Brooks"
+        email = "ada@example.com"
+        verified = true
+        userId = 7
+        streak = 12
+        best = 18
+        week = listOf(
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Clean,
+            com.remainfaithful.core.StreakMark.Off,
+            com.remainfaithful.core.StreakMark.Clean,
+        )
+        alertsOn = true
+        blockingOn = true
+        usageGranted = true
+        overlayGranted = true
+        chosen = setOf("sample.browser")
+        pinSet = true
+        pinKnown = true
+        alerts = listOf(
+            UiEvent("a1", 1, "app_usage", "medium", "An app you chose was used", "Today, 4:10 PM", false),
+        )
+        mine = emptyList()
+        rels = listOf(
+            com.remainfaithful.app.data.RemoteRel(1, 7, 8, "accepted", true, true, "Jordan Hale", "jordan@example.com"),
+        )
+        val members = listOf(
+            com.remainfaithful.app.data.GroupMember(7, "owner", "Ada Brooks", 0, 12),
+            com.remainfaithful.app.data.GroupMember(8, "member", "Jordan Hale", 1, 9),
+            com.remainfaithful.app.data.GroupMember(9, "member", "Sam Ortiz", 0, 4),
+        )
+        group = com.remainfaithful.app.data.RemoteGroup(12, "Brothers", "", members)
+        groups = listOf(group!!)
+        devices = listOf(DeviceRow("phone-1", "This phone", true, "Checked in today", true))
+        coachOn = true
+        writingOn = false
     }
 
     private suspend fun boot() {
@@ -157,6 +265,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         lockoutOn = repo.lockoutOn
         deepScanOn = repo.deepScanRunning
         loadCoach()
+        com.remainfaithful.app.monitoring.CheckInReminder.restore(context)
         chosen = repo.chosenPackages
         name = repo.userName
         email = repo.userEmail
@@ -212,7 +321,23 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         awayOn = signals.imAway
         lateStart = signals.lateStartHour
         lateEnd = signals.lateEndHour
+        writingOn = repo.writingHelper
+        reminderOn = repo.checkInReminder
     }
+
+    fun setWriting(on: Boolean) {
+        writingOn = on
+        repo.writingHelper = on
+    }
+
+    fun setReminder(on: Boolean) {
+        reminderOn = on
+        repo.checkInReminder = on
+        com.remainfaithful.app.monitoring.CheckInReminder.schedule(getApplication(), on)
+    }
+
+    fun checkInBody(): String =
+        CoachWarmth.checkInBody(writingOn, java.time.LocalDate.now().dayOfYear)
 
     fun setCoach(on: Boolean) {
         coachOn = on
@@ -295,10 +420,19 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun syncMonitoring() {
         val context = getApplication<Application>()
         if ((alertsOn || blockingOn) && usageGranted) {
+            if (!repo.foregroundDisclosed) {
+                sheet = Sheet.Foreground
+                return
+            }
             MonitorService.start(context)
         } else if (!alertsOn && !blockingOn) {
             MonitorService.stop(context)
         }
+    }
+
+    fun confirmForeground() {
+        repo.foregroundDisclosed = true
+        syncMonitoring()
     }
 
     fun refresh() {
@@ -410,6 +544,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             phase = Phase.App
             refresh()
             maybeTour(false)
+            redeemPendingInvite()
         }
     }
 
@@ -435,6 +570,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         refresh()
         syncMonitoring()
         maybeTour(false)
+        redeemPendingInvite()
     }
 
     fun signOut() {
@@ -472,6 +608,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private fun signOutLocal() {
         val context = getApplication<Application>()
         MonitorService.stop(context)
+        com.remainfaithful.app.monitoring.CheckInReminder.schedule(context, false)
         repo.clearSession()
         phase = Phase.Login
         sheet = null
@@ -548,7 +685,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             gate {
                 lockoutOn = false
                 repo.lockoutOn = false
-                launchIo { repo.protection("lockout_disabled", "App Lockout was turned off.") }
+                launchIo { repo.protection("lockout_disabled", SessionShieldCopy.turnedOff) }
             }
         } else if (on) {
             lockoutOn = true
@@ -668,10 +805,58 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     fun declineGroup(id: Long) = launchIo { repo.api().declineGroupInvite(id); refresh() }
 
     fun acceptLink(token: String, type: String?) {
+        if (!repo.isSignedIn) {
+            repo.pendingInviteToken = token
+            repo.pendingInviteType = type ?: "partner"
+            banner = "Sign in to accept this invite."
+            return
+        }
         launchIo {
             if (type == "group") repo.api().acceptGroupToken(token) else repo.api().acceptPartnerToken(token)
             banner = "Invite accepted."
             refresh()
+        }
+    }
+
+    fun openInvite(raw: String?) {
+        val open = InviteLinks.parse(raw) ?: return
+        if (open.groupId != null) {
+            tab = 1
+            if (repo.isSignedIn) refresh()
+        }
+        val token = open.token ?: return
+        acceptLink(token, open.type)
+    }
+
+    fun redeemPendingInvite() {
+        val token = repo.pendingInviteToken ?: return
+        val type = repo.pendingInviteType
+        repo.pendingInviteToken = null
+        repo.pendingInviteType = null
+        acceptLink(token, type)
+    }
+
+    fun sendCheckIn(status: String, note: String) {
+        if (!CheckInRules.validStatus(status)) {
+            banner = "Choose a status."
+            return
+        }
+        launchIo {
+            try {
+                repo.api().sendCheckIn(
+                    status = status,
+                    note = CheckInRules.cleanNote(note),
+                    shieldingOn = blockingOn,
+                    sessionShieldOn = lockoutOn,
+                    scheduleOn = alertsOn,
+                    deepScanOn = deepScanOn,
+                )
+                repo.markCheckedIn()
+                banner = CheckInRules.sent
+                sheet = null
+            } catch (_: Exception) {
+                banner = CheckInRules.retry
+            }
         }
     }
 
@@ -709,6 +894,17 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun renameGroup(name: String) {
+        val current = group ?: return
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return
+        launchIo {
+            repo.api().updateGroup(current.id, trimmed, null)
+            sheet = null
+            refresh()
+        }
+    }
+
     fun encourage(member: GroupMember) {
         val current = group ?: return
         launchIo {
@@ -717,11 +913,11 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun leaveGroup() {
-        val current = group ?: return
+    fun leaveGroup(groupId: Long? = group?.id) {
+        val id = groupId ?: return
         launchIo {
-            repo.api().leaveGroup(current.id)
-            repo.primaryGroupId = 0
+            repo.api().leaveGroup(id)
+            if (group?.id == id) repo.primaryGroupId = 0
             refresh()
         }
     }
@@ -949,7 +1145,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     fun inviteLink(): String {
         val id = group?.id ?: repo.primaryGroupId
-        return "https://www.remainfaithful.com/join/$id"
+        return InviteLinks.groupJoin(id)
     }
 }
 

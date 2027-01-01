@@ -39,6 +39,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | No | Cloudflare Turnstile site key. Public. Set on Vercel. When unset, forms skip the widget. |
 | `TURNSTILE_SECRET_KEY` | Yes in production | Cloudflare Turnstile secret. Set on Vercel for the site API routes (invite, password reset, email confirmation, owner sign-in). Also set the same value on Fly so the Go API can check `POST /contact` and `POST /waitlist`. Production refuses those checks when the secret is missing. |
 | `NEXT_PUBLIC_DONATIONS_ENABLED` | No | Shows `/give`, the homepage giving section, and the footer donate link when exactly `true`. |
+| `NEXT_PUBLIC_PLAY_STORE_URL` | No | Invite pages show the Google Play button and Google Play wording only when this is set. |
+| `NEXT_PUBLIC_ANDROID_OPEN_APP` | No | Invite pages show Open in the Remain Faithful app to Android visitors only when this is exactly `true`. Leave it unset until testers need that link. |
 | `DONATIONS_ENABLED` | No | Server donate routes stay off unless this is exactly `true`. Leave it unset while payments are on hold. |
 
 ## Deploying to Vercel

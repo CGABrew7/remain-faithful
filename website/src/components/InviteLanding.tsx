@@ -1,57 +1,61 @@
 import Link from 'next/link'
-import AppStoreLink from '@/components/AppStoreLink'
+import StoreLinks from '@/components/StoreLinks'
+import OpenAndroidApp from '@/components/OpenAndroidApp'
 import AcceptInviteForm from '@/components/AcceptInviteForm'
+import { androidOpenAppEnabled, playStoreUrl } from '@/lib/app-links'
 
 export type InviteVariant = 'group' | 'partner' | 'link'
 
-const copy: Record<InviteVariant, { kicker: string; title: string; lede: string; steps: { title: string; body: string }[] }> = {
-  group: {
-    kicker: 'Group invite',
-    title: 'Join your accountability group',
-    lede: 'Someone you know invited you to their Remain Faithful group. Accept with the same email, then confirm that email.',
-    steps: [
-      {
-        title: 'Get the app',
-        body: 'Remain Faithful is on the App Store for iPhone (iOS 17+).',
-      },
-      {
-        title: 'Create your account with this email',
-        body: 'Sign up with the same email this invite was sent to, then open the confirmation email. You join the group as soon as you confirm.',
-      },
-      {
-        title: 'Already have an account',
-        body: 'Use the form on this page to sign in and accept the invite.',
-      },
-    ],
-  },
-  partner: {
-    kicker: 'Partner invite',
-    title: 'Accept your partner invite',
-    lede: 'Someone you know asked you to be their accountability partner. Accept with the same email, then confirm that email.',
-    steps: [
-      {
-        title: 'Get the app',
-        body: 'Remain Faithful is on the App Store for iPhone (iOS 17+).',
-      },
-      {
-        title: 'Create your account with this email',
-        body: 'Sign up with the same email this invite was sent to, then open the confirmation email. You are connected as soon as you confirm.',
-      },
-      {
-        title: 'Already have an account',
-        body: 'Use the form on this page to sign in and accept the invite.',
-      },
-    ],
-  },
-  link: {
+function getTheAppBody(): string {
+  return playStoreUrl()
+    ? 'Remain Faithful is on the App Store for iPhone and on Google Play for Android.'
+    : 'Remain Faithful is on the App Store for iPhone (iOS 17+).'
+}
+
+function inviteCopy(variant: InviteVariant) {
+  const getApp = { title: 'Get the app', body: getTheAppBody() }
+  if (variant === 'group') {
+    return {
+      kicker: 'Group invite',
+      title: 'Join your accountability group',
+      lede: 'Someone you know invited you to their Remain Faithful group. Accept with the same email, then confirm that email.',
+      steps: [
+        getApp,
+        {
+          title: 'Create your account with this email',
+          body: 'Sign up with the same email this invite was sent to, then open the confirmation email. You join the group as soon as you confirm.',
+        },
+        {
+          title: 'Already have an account',
+          body: 'Use the form on this page to sign in and accept the invite.',
+        },
+      ],
+    }
+  }
+  if (variant === 'partner') {
+    return {
+      kicker: 'Partner invite',
+      title: 'Accept your partner invite',
+      lede: 'Someone you know asked you to be their accountability partner. Accept with the same email, then confirm that email.',
+      steps: [
+        getApp,
+        {
+          title: 'Create your account with this email',
+          body: 'Sign up with the same email this invite was sent to, then open the confirmation email. You are connected as soon as you confirm.',
+        },
+        {
+          title: 'Already have an account',
+          body: 'Use the form on this page to sign in and accept the invite.',
+        },
+      ],
+    }
+  }
+  return {
     kicker: 'Groups',
     title: 'Join a Remain Faithful group',
     lede: 'Someone wants you in their corner, and they want to be in yours. Here is how to join them.',
     steps: [
-      {
-        title: 'Get the app',
-        body: 'Remain Faithful is on the App Store for iPhone (iOS 17+).',
-      },
+      getApp,
       {
         title: 'Ask to be invited by email',
         body: 'Send the person who shared this link the email address you will use. They invite you from the Group tab.',
@@ -61,17 +65,20 @@ const copy: Record<InviteVariant, { kicker: string; title: string; lede: string;
         body: 'Create the account with that email and confirm it. You join the group as soon as you accept the invite.',
       },
     ],
-  },
+  }
 }
 
 export default function InviteLanding({
   variant,
   token,
+  groupId,
 }: {
   variant: InviteVariant
   token?: string
+  groupId?: string
 }) {
-  const c = copy[variant]
+  const c = inviteCopy(variant)
+  const type = variant === 'group' ? 'group' : variant === 'partner' ? 'partner' : undefined
   return (
     <section className="sky-page pb-24 pt-28 lg:pt-32">
       <div className="shell max-w-3xl">
@@ -97,16 +104,17 @@ export default function InviteLanding({
           </ol>
 
           <p className="relative mt-8 text-center text-[0.95rem] leading-relaxed text-ink-faint">
-            You choose accountability for yourself, and you pick the apps to block on your own iPhone. Your images and screen
-            content stay on your phone, and they are never uploaded to the cloud.
+            You choose accountability for yourself, and you pick the apps to block on your own phone. Your images and screen
+            content stay on your phone.
           </p>
 
           {token && variant !== 'link' && (
             <AcceptInviteForm token={token} type={variant === 'group' ? 'group' : 'partner'} />
           )}
 
-          <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <AppStoreLink />
+          {androidOpenAppEnabled() ? <OpenAndroidApp token={token} type={type} groupId={groupId} /> : null}
+          <StoreLinks />
+          <div className="relative mt-4 flex justify-center">
             <Link href="/how-it-works" className="btn-ghost">
               How it works
             </Link>

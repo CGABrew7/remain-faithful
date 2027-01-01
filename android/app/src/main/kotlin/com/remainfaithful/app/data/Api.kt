@@ -331,6 +331,27 @@ class ApiClient(
         post("/panic", emptyMap())
     }
 
+    fun sendCheckIn(
+        status: String,
+        note: String,
+        shieldingOn: Boolean,
+        sessionShieldOn: Boolean,
+        scheduleOn: Boolean,
+        deepScanOn: Boolean,
+    ) {
+        postAny(
+            "/check-ins",
+            mapOf(
+                "status" to status,
+                "note" to note,
+                "shielding_on" to shieldingOn,
+                "session_shield_on" to sessionShieldOn,
+                "schedule_on" to scheduleOn,
+                "deep_scan_on" to deepScanOn,
+            ),
+        )
+    }
+
     fun feedback(fields: Map<String, String>) {
         post("/feedback", fields)
     }
